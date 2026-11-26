@@ -7,9 +7,14 @@ import { useI18n } from '@/i18n/I18nProvider';
  * No inventar empresas ni citas: el texto es nuestro, no una frase del cliente.
  * Sin espacios vacíos: se muestran solo las empresas reales.
  */
-type ClientText = { tipo: string; trajimos: string[]; texto: string };
+/** `fotoAlt`: qué se ve en la foto de obra (si hay foto). */
+type ClientText = { tipo: string; trajimos: string[]; texto: string; fotoAlt?: string };
 /** `en`: la misma ficha en inglés para /en/ (si falta, se muestra en español). */
-type Client = ClientText & { name: string; url: string; logo?: string; en?: ClientText };
+/**
+ * `foto`: foto REAL de la obra del cliente con lo que le trajimos (la pasa TECNO.BUILD), en public/clientes/.
+ * Nunca una foto de catálogo ni hecha con IA. Sin foto, la tarjeta queda como está.
+ */
+type Client = ClientText & { name: string; url: string; logo?: string; foto?: string; en?: ClientText };
 
 const CLIENTS: Client[] = [
   {
@@ -39,7 +44,7 @@ export function Clients() {
         </div>
         <ul className="cl-list">
           {CLIENTS.map((client) => { const c = { ...client, ...(locale === 'en' ? client.en : undefined) }; return (
-            <li key={c.name} className="cl-card">
+            <li key={c.name} className={`cl-card${c.foto ? ' has-foto' : ''}`}>
               <a className="cl-brand" href={c.url} target="_blank" rel="noopener noreferrer">
                 {c.logo ? <img src={publicUrl(c.logo)} alt={c.name} width={284} height={103} /> : <span className="cl-name">{c.name}</span>}
                 <span className="cl-tipo">{c.tipo}</span>
@@ -50,6 +55,11 @@ export function Clients() {
                 </ul>
                 <p>{c.texto}</p>
               </div>
+              {c.foto && (
+                <figure className="cl-foto">
+                  <img src={publicUrl(c.foto)} alt={c.fotoAlt ?? ''} loading="lazy" decoding="async" />
+                </figure>
+              )}
             </li>
           ); })}
         </ul>

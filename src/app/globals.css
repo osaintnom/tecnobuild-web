@@ -8,8 +8,8 @@
   --gris-linea:#7E7D77;
   /* Texto mono chico: piso de 12px y 13px para rótulos (antes 10.5–12px) */
   --mono-xs:.75rem; --mono-s:.8125rem;
-  --naranja:#D16B21; --naranja-txt:#E8843C; --naranja-btn:#BF5F1A; --naranja-hover:#A9520F;
-  /* Texto naranja chico sobre hueso o blanco: #BF5F1A no llega a 4.5:1 en letra chica; este sí (5.2:1) */
+  --naranja:#D16B21; --naranja-txt:#E8843C; --naranja-btn:#B5591A; --naranja-hover:#A9520F;
+  /* Texto naranja chico sobre hueso o blanco (5.2:1); el naranja de botón queda justo en letra chica */
   --naranja-osc:#A9520F;
   --display:var(--font-archivo),"Archivo","Helvetica Neue",Arial,sans-serif;
   --body:var(--font-inter),"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -162,7 +162,35 @@ button{font:inherit;color:inherit}
 /* La barra va al final de cada ítem: si el renglón se corta, no queda una "/" suelta al principio */
 .hero-cats li:not(:last-child)::after{content:"/";margin:0 14px;color:var(--gris-linea)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:2.6rem}
-.hero-sign{margin:clamp(56px,9vh,96px) 0 0;font:400 var(--mono-s)/1.6 var(--mono);letter-spacing:.06em;color:var(--gris)}
+.strip{margin-top:clamp(56px,9vh,96px)}
+.strip-hd{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px}
+.strip-k{margin:0;display:flex;align-items:center;gap:12px;font:500 var(--mono-s)/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.strip-k::before{content:"";width:18px;height:2px;background:var(--naranja)}
+.strip-all{font-size:.9rem;font-weight:600;text-decoration:none;border-bottom:2px solid var(--naranja);padding-bottom:2px}
+.strip-all:hover{color:var(--naranja-txt)}
+.strip-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.strip-item{display:grid;gap:4px;text-decoration:none;color:inherit}
+.strip-ph{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--carbon-2);margin-bottom:8px}
+.strip-ph.contain{background:#fff}
+.strip-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.strip-ph.contain img{object-fit:contain;padding:12%}
+/* La línea naranja de la marca aparece bajo la foto al pasar */
+.strip-ph::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--naranja);transition:width .4s var(--ease)}
+.strip-item:hover .strip-ph::after,.strip-item:focus-visible .strip-ph::after{width:100%}
+.strip-item:hover img{transform:scale(1.04)}
+.strip-cat{font:500 var(--mono-xs)/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+.strip-nm{font-size:.95rem;font-weight:600;line-height:1.3;color:var(--hueso)}
+.strip-item:hover .strip-nm{color:var(--naranja-txt)}
+@media (prefers-reduced-motion:reduce){.strip-ph img,.strip-ph::after{transition:none}.strip-item:hover img{transform:none}}
+/* Celular y tablet: fila que se desliza con el dedo, la quinta foto asomando */
+@media (max-width:900px){
+  .strip-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:calc(var(--gut) * -1);margin-right:calc(var(--gut-r) * -1);padding-left:var(--gut);padding-right:var(--gut-r);scroll-padding-left:var(--gut)}
+  .strip-list::-webkit-scrollbar{display:none}
+  .strip-list li{flex:none;width:min(42vw,220px);scroll-snap-align:start}
+}
+@media (max-width:560px){.strip-list li{width:40vw}.strip-hd{flex-direction:column;gap:10px}.strip-nm{font-size:.88rem}
+  .hs-places{display:block;margin-top:2px}.hs-sep{display:none}}
+.hero-sign{margin:clamp(40px,6vh,64px) 0 0;font:400 var(--mono-s)/1.6 var(--mono);letter-spacing:.06em;color:var(--gris)}
 
 /* Tramos fijados */
 .pin-on .pin{height:var(--pin-h)}
@@ -544,7 +572,12 @@ dialog.sheet::backdrop{background:rgba(28,28,28,.55)}
 .cl-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .cl-tags li{padding:6px 10px;border:1px solid var(--naranja);border-radius:2px;font:500 var(--mono-s)/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--naranja-osc)}
 .cl-body p{margin:0;font-size:1.08rem;line-height:1.6;color:var(--carbon);max-width:52ch}
-@media (max-width:760px){.cl-card{grid-template-columns:1fr}}
+/* Con foto de obra: marca · texto · foto */
+.cl-card.has-foto{grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,4fr)}
+.cl-foto{margin:0;position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--hueso-2)}
+.cl-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:1000px){.cl-card.has-foto{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.cl-foto{grid-column:1/-1}}
+@media (max-width:760px){.cl-card,.cl-card.has-foto{grid-template-columns:1fr}}
 
 /* Catálogo */
 .catalog{padding-block:calc(var(--hdr) + clamp(40px,7vh,72px)) clamp(64px,10vh,112px)}

@@ -53,10 +53,12 @@ export const en: Dict = {
 
   hero: {
     title: ['Built with', 'the world.'],
-    lead: 'We bring the finishes for your project straight from the factory, with one team responsible from purchase to installation in Greater Buenos Aires.',
+    lead: 'We bring the fit-out for your project straight from the factory, with a single point of responsibility from purchase to installation in Greater Buenos Aires.',
     kicker: 'Imported fit-out for new developments:',
     cats: ['Flooring & wall cladding', 'Doors', 'Kitchens', 'Bathrooms'],
     more: '+ More',
+    stripK: 'From the catalog',
+    stripAll: 'See the full catalog',
   },
 
   offices: [

@@ -54,6 +54,8 @@ export const es = {
     kicker: 'Importación de terminaciones de obra:',
     cats: ['Pisos y revestimientos', 'Puertas', 'Cocinas', 'Baños'],
     more: '+ Más',
+    stripK: 'Del catálogo',
+    stripAll: 'Ver el catálogo completo',
   },
 
   offices: [

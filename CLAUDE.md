@@ -28,15 +28,15 @@ Contexto y decisiones del proyecto. Leer antes de modificar el sitio. Si una tar
 
 - Garantía con años definidos, plazos en contrato, equipo propio de instalación (hoy hay subcontratistas: decir "nos hacemos cargo de la instalación", nunca "nuestro equipo de instaladores").
 - Obras, testimonios o cifras: no existen aún, salvo el cliente de abajo. Nunca poner frases entre comillas como si las dijera un cliente.
-- **Empresas que confiaron:** `src/sections/Clients.tsx`, una tarjeta por empresa, sin espacios vacíos. Primer y único cliente hasta ahora (26/11/2026): **Sentire** (desarrolladora, Buenos Aires, sentire.com.ar): les trajimos barandas y puertas y están muy conformes. Logo: `public/clientes/sentire.svg`, bajado de su sitio y pasado de blanco a carbón. Los nombres, lo que se les trajo y los logos los pasa TECNO.BUILD; nunca inventarlos.
+- **Empresas que confiaron:** `src/sections/Clients.tsx`, una tarjeta por empresa, sin espacios vacíos. Primer y único cliente hasta ahora (26/11/2026): **Sentire** (desarrolladora, Buenos Aires, sentire.com.ar): les trajimos barandas y puertas y están muy conformes. Logo: `public/clientes/sentire.svg`, bajado de su sitio y pasado de blanco a carbón. Los nombres, lo que se les trajo y los logos los pasa TECNO.BUILD; nunca inventarlos. La tarjeta acepta una foto real de la obra (`foto` y `fotoAlt` en `Clients.tsx`, archivo en `public/clientes/`); de Sentire todavía no hay (pedida el 26/11/2026). Nunca usar una foto de catálogo o de IA en su lugar.
 - Plazos concretos de cada etapa ("a definir").
 - Confirmación del formulario: "Recibimos tu consulta. Te contactamos para responder tus dudas y armar tu cotización." — **sin plazo** (no "en el día").
 - "Mejor precio" solo con cautela, sin números.
 
 ## Identidad visual
 
-- **Colores:** carbón `#1C1C1C`, naranja `#D16B21` (botones con texto blanco: `#BF5F1A` por contraste), hueso `#FAFAF5`, gris cálido `#ADADA8`.
-- **Texto chico (26/11/2026):** rótulos en IBM Plex Mono con piso de 12px (`--mono-xs`) y 13px (`--mono-s`). Gris de texto sobre claro `#5C5B55`; bordes sobre carbón `#7E7D77`. Texto naranja chico sobre hueso o blanco: `#A9520F` (`--naranja-osc`), porque `#BF5F1A` no llega a 4.5:1.
+- **Colores:** carbón `#1C1C1C`, naranja `#D16B21` (botones con texto blanco: `#B5591A`, 4.8:1; antes `#BF5F1A`, que daba 4.3:1 — cambiado el 26/11/2026), hueso `#FAFAF5`, gris cálido `#ADADA8`.
+- **Texto chico (26/11/2026):** rótulos en IBM Plex Mono con piso de 12px (`--mono-xs`) y 13px (`--mono-s`). Gris de texto sobre claro `#5C5B55`; bordes sobre carbón `#7E7D77`. Texto naranja chico sobre hueso o blanco: `#A9520F` (`--naranja-osc`), porque el naranja de botón no llega a 4.5:1 en letra chica sobre claro.
 - **Jerarquía de botones:** «Armá tu cotización» es el único botón lleno; «Contactanos» va como botón de texto con subrayado naranja y flecha (`.btn-text`).
 - **Tipografía:** Archivo expandida (títulos), Inter (texto), IBM Plex Mono (rótulos, códigos, cotas). Sin coordenadas geográficas en el sitio (sacadas el 26/11/2026).
 - **Recurso de marca:** la barra/línea naranja del logo es el hilo de toda la página.
@@ -47,7 +47,7 @@ Contexto y decisiones del proyecto. Leer antes de modificar el sitio. Si una tar
 El foco es el **servicio de importación**. Quiénes somos cuenta quiénes son y cómo trabajan; el catálogo es donde se elige y se cotiza.
 
 ### `/` Quiénes somos (corta)
-1. **Hero** (carbón) — "Construimos con el mundo." y, debajo, "Importación de terminaciones de obra:" seguido de las categorías con "+ Más" (sin rótulo arriba del título). Bajada de qué hacen. Botones: "Armá tu cotización" y "Contactanos". Fondo interactivo con TECNO.BUILD difuminado.
+1. **Hero** (carbón) — "Construimos con el mundo." y, debajo, "Importación de terminaciones de obra:" seguido de las categorías con "+ Más" (sin rótulo arriba del título). Bajada de qué hacen. Botones: "Armá tu cotización" y "Contactanos". Fondo interactivo con TECNO.BUILD difuminado. Debajo de los botones, franja «Del catálogo» con 5 fotos de producto (`src/components/ProductStrip.tsx`, fotos achicadas en `public/portada/`); cada foto abre su familia en el catálogo (`/catalogo/#TB-XX01`). Son fotos de producto, no obras.
 2. **Quiénes somos** (carbón) — qué hacen (origen, importación, obra) y dónde están: Hong Kong, Shenzhen (zona de fábricas), Miami (administración), Buenos Aires. El pie de página muestra los mismos cuatro lugares.
 3. **De la fábrica a tu obra** (carbón, fijado y horizontal en desktop, ~220 vh; un ícono de línea por etapa en `src/components/StageIcon.tsx` hasta tener fotos) — recorrido con seguimiento: Hong Kong (búsqueda) → Shenzhen (producción) → embarque en origen → tránsito → importación y despacho en Buenos Aires. Cada parada muestra el aviso que recibe el cliente. Llegada: "Llegamos a tu obra." (entrega e instalación).
 4. **Todas las terminaciones. Un solo responsable.** (hueso, fijado) — categorías + "Más" convergen en TECNO.BUILD. Botones: "Armá tu cotización" y "Contactanos".

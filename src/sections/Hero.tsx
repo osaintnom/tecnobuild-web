@@ -4,6 +4,7 @@ import { ScrollTrigger, useGSAP, gsap, MQ_ANIM } from '@/lib/motion';
 import Link from 'next/link';
 import { HeroBackground } from '@/components/HeroBackground';
 import { EtgLink } from '@/components/EtgLink';
+import { ProductStrip } from '@/components/ProductStrip';
 import { useI18n } from '@/i18n/I18nProvider';
 
 export function Hero() {
@@ -48,7 +49,8 @@ export function Hero() {
           <Link className="btn btn-primary" href={href('catalog')}>{t.common.buildYourProject}</Link>
           <a className="btn btn-text" href="#contacto">{t.common.contactUs}</a>
         </div>
-        <p className="hero-sign">TECNO.BUILD by <EtgLink /> &nbsp;·&nbsp; Hong Kong &nbsp;·&nbsp; Shenzhen &nbsp;·&nbsp; Buenos Aires</p>
+        <ProductStrip />
+        <p className="hero-sign">TECNO.BUILD by <EtgLink /><span className="hs-sep"> &nbsp;·&nbsp; </span><span className="hs-places">Hong Kong &nbsp;·&nbsp; Shenzhen &nbsp;·&nbsp; Buenos Aires</span></p>
       </div>
     </section>
   );
