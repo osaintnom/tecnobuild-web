@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { famById, publicUrl } from '@/content/catalog';
 import { useI18n } from '@/i18n/I18nProvider';
+import { familyPath } from '@/i18n/config';
 
 /**
  * Franja de fotos de producto bajo el hero: una por ambiente del edificio.
@@ -18,7 +19,7 @@ const ITEMS: { codigo: string; fit?: 'contain'; pos?: string }[] = [
 ];
 
 export function ProductStrip() {
-  const { t: { hero: t }, href, cat: ct } = useI18n();
+  const { t: { hero: t }, href, cat: ct, locale } = useI18n();
   const items = ITEMS.filter((i) => famById[i.codigo]);
   return (
     <div className="strip">
@@ -31,7 +32,7 @@ export function ProductStrip() {
           const f = famById[codigo];
           return (
             <li key={codigo}>
-              <Link className="strip-item" href={`${href('catalog')}#${codigo}`}>
+              <Link className="strip-item" href={familyPath(locale, codigo)}>
                 <span className={`strip-ph${fit === 'contain' ? ' contain' : ''}`}>
                   <img src={publicUrl(`/portada/${codigo}.jpg`)} alt="" loading="lazy" decoding="async" style={pos ? { objectPosition: pos } : undefined} />
                 </span>

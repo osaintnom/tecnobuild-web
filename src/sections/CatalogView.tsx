@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { familyPath } from '@/i18n/config';
-import { AMBIENTES, CATALOGO, COLOR_HEX, FAMILIAS, RUBROS, famById, type AmbId, type Familia } from '@/content/catalog';
+import { AMBIENTES, CATALOGO, COLOR_HEX, FAMILIAS, RUBROS, type AmbId, type Familia } from '@/content/catalog';
 import { useI18n } from '@/i18n/I18nProvider';
 import { floorsLabel } from '@/lib/building';
 import { useSelection } from '@/state/selection';
@@ -58,22 +58,6 @@ export function CatalogView() {
 
   useEffect(() => setLimit(PAGE), [filtro, color, ancho, query]);
 
-  // /catalogo/#TB-XX01 abre esa familia (lo usan las fotos de la portada)
-  useEffect(() => {
-    const open = () => {
-      const code = decodeURIComponent(location.hash.slice(1));
-      const f = famById[code];
-      if (!f) return;
-      setFiltro({ rubro: f.rubro, categoria: f.categoria });
-      openConfigurator(code);
-      // Se saca el #código de la dirección: si no, al recargar se volvería a abrir
-      history.replaceState(history.state, '', location.pathname + location.search);
-    };
-    open();
-    addEventListener('hashchange', open);
-    return () => removeEventListener('hashchange', open);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   // Ambiente encendido en el corte: el filtrado, o el único ambiente de la categoría o rubro elegido
   const activeAmb: AmbId | undefined = useMemo(() => {
