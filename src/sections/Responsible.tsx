@@ -61,16 +61,17 @@ export function Responsible() {
           <div className="r-text">
             <p className="eyebrow">{t.eyebrow}</p>
             <h2 className="h2">{t.title}</h2>
-            <div className="contrast">
-              <div className="c-many">
-                <h3>{t.manyTitle}</h3>
-                <ul>{t.many.map((x) => <li key={x}>{x}</li>)}</ul>
-              </div>
-              <div className="c-one">
-                <h3>{t.oneTitle}</h3>
-                <ul>{t.one.map((x) => <li key={x}>{x}</li>)}</ul>
-              </div>
-            </div>
+            {/* Comparación en tabla: cada fila enfrenta lo mismo con varios proveedores y con TECNO.BUILD */}
+            <table className="cmp">
+              <thead>
+                <tr><th scope="col">{t.manyTitle}</th><th scope="col" className="cmp-one">{t.oneTitle}</th></tr>
+              </thead>
+              <tbody>
+                {t.many.map((x, i) => (
+                  <tr key={x}><td className="cmp-many">{x}</td><td className="cmp-one">{t.one[i]}</td></tr>
+                ))}
+              </tbody>
+            </table>
             <p className="r-price">{t.price}</p>
             <div className="r-cta">
               <Link className="btn btn-primary" href={href('catalog')}>{common.buildYourProject}</Link>

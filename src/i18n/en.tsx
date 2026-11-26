@@ -74,13 +74,13 @@ export const en: Dict = {
     lead: (
       <>
         TECNO.BUILD is part of <EtgLink />, an importer with more than ten years in the trade.
-        We supply developers and builders with flooring and wall cladding, doors, kitchens, bathrooms and more.
+        We work with developers and builders.
       </>
     ),
     pillars: [
-      { k: 'Sourcing', title: 'We select the factories', body: 'Our Hong Kong team finds the factories; we visit them in Shenzhen and test samples before committing to volume.' },
-      { k: 'Import', title: 'We ship it direct', body: 'We buy at the source and ship straight from the factory to Argentina, handling the import and every bit of paperwork.' },
-      { k: 'Installation', title: 'We install it', body: 'We deliver to site and take care of installation across Greater Buenos Aires. One partner, start to finish.' },
+      { k: 'Sourcing', title: 'We select the factories', body: 'We find them from Hong Kong, visit them in Shenzhen and test samples before committing to volume.' },
+      { k: 'Import', title: 'We ship it direct', body: 'We buy at the source and ship straight from the factory to Argentina. The paperwork is on us.' },
+      { k: 'Installation', title: 'We install it', body: 'We deliver to site and take care of installation across Greater Buenos Aires.' },
     ],
     placesAria: 'Our offices',
   },

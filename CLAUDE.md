@@ -48,9 +48,9 @@ El foco es el **servicio de importación**. Quiénes somos cuenta quiénes son y
 
 ### `/` Quiénes somos (corta)
 1. **Hero** (carbón) — "Construimos con el mundo." y, debajo, "Importación de terminaciones de obra:" seguido de las categorías con "+ Más" (sin rótulo arriba del título). Después, la bajada de qué hacen (sin AMBA). Botones: "Armá tu cotización" y "Contactanos". Fondo interactivo con TECNO.BUILD difuminado. Debajo de los botones, franja «Del catálogo» con 5 fotos de producto (`src/components/ProductStrip.tsx`, fotos achicadas en `public/portada/`); cada foto lleva a la página de su familia (`/catalogo/tb-xx01/`). Son fotos de producto, no obras.
-2. **Quiénes somos** (carbón) — qué hacen (origen, importación, obra) y dónde están: Hong Kong, Shenzhen (zona de fábricas), Miami (administración), Buenos Aires. El pie de página muestra los mismos cuatro lugares.
-3. **De la fábrica a tu obra** (carbón, fijado y horizontal en desktop, ~220 vh; un ícono de línea por etapa en `src/components/StageIcon.tsx` hasta tener fotos) — recorrido con seguimiento: Hong Kong (búsqueda) → Shenzhen (producción) → embarque en origen → tránsito → importación y despacho en Buenos Aires. Cada parada muestra el aviso que recibe el cliente. Llegada: "Llegamos a tu obra." (entrega e instalación).
-4. **Todas las terminaciones. Un solo responsable.** (hueso, fijado) — categorías + "Más" convergen en TECNO.BUILD. Botones: "Armá tu cotización" y "Contactanos".
+2. **Quiénes somos** (carbón) — texto corto; qué hacen (origen, importación, obra; en mobile, tarjetas que se deslizan) y dónde están: Hong Kong, Shenzhen (zona de fábricas), Miami (administración), Buenos Aires. El pie de página muestra los mismos cuatro lugares.
+3. **De la fábrica a tu obra** (carbón, fijado y horizontal en desktop, ~220 vh; un ícono de línea por etapa en `src/components/StageIcon.tsx` hasta tener fotos) — recorrido con seguimiento: Hong Kong (búsqueda) → Shenzhen (producción) → embarque en origen → tránsito → importación y despacho en Buenos Aires. Cada parada muestra el aviso que recibe el cliente. En mobile, las etapas son tarjetas que se deslizan (sin lista vertical larga). Llegada: "Llegamos a tu obra." (entrega e instalación).
+4. **Todas las terminaciones. Un solo responsable.** (hueso, fijado) — categorías + "Más" convergen en TECNO.BUILD. La comparación es una tabla de dos columnas (varios proveedores / TECNO.BUILD, destacada); en mobile el dibujo va antes de la tabla. Botones: "Armá tu cotización" y "Contactanos".
 5. **El edificio** (hueso, fijado, ~200 vh) — solo para mostrar: se arma piso por piso al bajar y cada piso aparece con sus productos ya marcados (el último agregado, con glow). Sin un tramo extra para encender categorías. Botón "Armá tu cotización" al catálogo.
 6. **Empresas que confiaron en nosotros** — tarjeta por empresa: nombre o logo, qué les trajimos y una línea nuestra.
 7. **Tus dudas** — las tres objeciones, como desplegables, todas cerradas de entrada. "No los conozco": TECNO.BUILD es una empresa nueva que nace de Eurotechnologie Group para simplificar la búsqueda de proveedores y la importación, y bajar el costo de construir; trae "terminaciones de excelente calidad al mejor precio" (frase pedida por TECNO.BUILD el 26/11/2026, se usa solo ahí).
@@ -110,7 +110,7 @@ Decisión del 26/11/2026: **el sitio completo se traduce al inglés** (reemplaza
 
 - El movimiento acompaña la lectura, nunca la retiene. Tramos fijados máx. ~320 vh.
 - Con `prefers-reduced-motion`: sin secciones fijadas ni animaciones sincronizadas; todo estático y legible.
-- En mobile: sin scroll horizontal; edificio como miniatura fija arriba; configurador como hoja inferior.
+- En mobile: sin scroll horizontal de la página (las filas deslizables dentro de una sección sí: fotos, pasos, etapas); portada de ~8.300px (antes ~10.300); edificio como miniatura fija arriba; configurador como hoja inferior.
 - Sin WebGL ni video (no aportan hoy).
 
 ## Estado y pendientes

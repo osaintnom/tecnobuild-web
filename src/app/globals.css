@@ -230,6 +230,21 @@ button{font:inherit;color:inherit}
 :root:not(.pin-on) .o-dot{left:-36px;top:0}
 /* Lista vertical (mobile o sin movimiento): ícono más chico al lado del rótulo */
 :root:not(.pin-on) .o-ic{width:44px;height:44px}
+/* Mobile: las cinco etapas como tarjetas que se deslizan, igual que el recorrido horizontal de desktop.
+   La línea naranja va arriba de cada tarjeta. */
+@media (max-width:700px){
+  :root:not(.pin-on) .origin .pin-stick{padding-block:64px 56px}
+  :root:not(.pin-on) .o-intro{padding-bottom:32px;gap:18px}
+  :root:not(.pin-on) .o-stops{flex-direction:row;gap:10px;padding:8px var(--gut-r) 4px var(--gut);margin-left:calc(var(--gut) * -1);margin-right:calc(var(--gut-r) * -1);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gut);scrollbar-width:none}
+  :root:not(.pin-on) .o-stops::-webkit-scrollbar{display:none}
+  :root:not(.pin-on) .route{display:none}
+  :root:not(.pin-on) .o-stop{flex:none;width:80vw;max-width:330px;scroll-snap-align:start;padding:22px 18px 20px;gap:10px;background:var(--carbon-2);border:1px solid var(--carbon-line);border-top:2px solid var(--naranja)}
+  :root:not(.pin-on) .o-dot{left:14px;top:-8px}
+  :root:not(.pin-on) .o-ic{width:40px;height:40px}
+  :root:not(.pin-on) .o-stop .h3{font-size:1.35rem}
+  :root:not(.pin-on) .o-stop p:not(.coord){font-size:.95rem}
+}
+
 
 /* Transición: llegada a la obra (más baja: antes era una franja vacía de casi una pantalla) */
 .arrive{position:relative;height:clamp(420px,62vh,600px);background:linear-gradient(180deg,var(--carbon) 0%,var(--carbon) 22%,var(--hueso) 70%)}
@@ -239,6 +254,7 @@ button{font:inherit;color:inherit}
 .arr-txt{position:absolute;top:calc(64% + 28px);left:0;right:0;display:grid;gap:12px}
 .arr-txt .coord{color:var(--gris-osc)}
 .arr-txt .coord b{color:var(--naranja-osc)}
+@media (max-width:700px){.arrive{height:400px;background:linear-gradient(180deg,var(--carbon) 0%,var(--carbon) 12%,var(--hueso) 42%)}.arr-top{display:none}.arr-v{height:40%}.arr-h{top:40%}.arr-txt{top:calc(40% + 24px)}}
 
 /* 3 · El edificio */
 .b-note{display:inline-flex;gap:10px;align-items:center;margin:0;font:400 var(--mono-s)/1.4 var(--mono);letter-spacing:.04em;color:var(--gris-osc)}
@@ -294,15 +310,16 @@ button{font:inherit;color:inherit}
 :root:not(.pin-on) .resp .pin-stick{padding-block:96px}
 .r-grid{width:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
 .r-text{display:grid;gap:22px}
-.contrast{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:6px}
-.contrast h3{margin:0 0 10px;font:500 var(--mono-s)/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gris-osc)}
-.contrast ul{list-style:none;margin:0;padding:0}
-.contrast li{padding:9px 0;border-top:1px solid var(--hueso-line);font-size:.95rem}
-.c-many li{transition:opacity .4s}
-.c-one h3{color:var(--naranja-osc)}
-.c-one li{font-weight:600}
-/* Se apaga sin dejar de leerse (con .5 el texto quedaba en 3.3:1) */
-.resp.merged .c-many li{opacity:.74}
+.cmp{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:4px;font-size:.95rem;line-height:1.35}
+.cmp th{padding:0 14px 10px;text-align:left;vertical-align:bottom;font:500 var(--mono-s)/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gris-osc)}
+.cmp th:first-child,.cmp td:first-child{padding-left:0}
+.cmp td{padding:12px 14px;border-top:1px solid var(--hueso-line);vertical-align:top}
+/* Columna TECNO.BUILD destacada: fondo blanco, borde naranja y tilde */
+.cmp .cmp-one{background:#fff;border-left:3px solid var(--naranja)}
+.cmp th.cmp-one{color:var(--naranja-osc);padding-top:12px}
+.cmp td.cmp-one{font-weight:600;padding-left:36px;position:relative}
+.cmp td.cmp-one::before{content:"";position:absolute;left:14px;top:17px;width:9px;height:5px;border:solid var(--naranja-osc);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.cmp td.cmp-many{color:var(--gris-osc)}
 .r-price{margin:0;font-size:.92rem;color:var(--gris-osc);max-width:48ch}
 .conv{width:100%;height:auto;overflow:visible}
 .conv text{font-family:var(--body);font-size:12.5px;fill:var(--carbon)}
@@ -312,8 +329,14 @@ button{font:inherit;color:inherit}
 @media (max-width:700px){.conv .cat{font-size:22px}.conv .prov{font-size:18px}.conv .tb{font-size:22px}}
 .conv .gl{fill:none;stroke:var(--gris);stroke-width:1.6}
 .conv .ol{fill:none;stroke:var(--naranja);stroke-width:3;stroke-dasharray:1}
-@media (max-width:900px){.r-grid{grid-template-columns:1fr}}
-@media (max-width:480px){.contrast{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .r-grid{grid-template-columns:1fr;gap:24px}
+  /* Mobile: el dibujo va entre el título y la tabla, no suelto al final */
+  .r-text{display:contents}
+  .r-text .eyebrow{order:1}.r-text .h2{order:2}.r-fig{order:3}.cmp{order:4}.r-price{order:5}.r-cta{order:6}
+  .r-fig{max-width:460px}
+}
+@media (max-width:480px){.cmp{font-size:.88rem}.cmp th,.cmp td{padding-inline:10px}.cmp td.cmp-one{padding-left:30px}.cmp td.cmp-one::before{left:11px}}
 
 /* 5 · Cómo trabajamos */
 
@@ -514,6 +537,20 @@ dialog.sheet::backdrop{background:rgba(28,28,28,.55)}
 .ab-city{font-family:var(--display);font-stretch:110%;font-weight:600;font-size:1.35rem;letter-spacing:-.01em}
 .ab-role{font-size:.9rem;color:var(--gris)}
 @media (max-width:900px){.ab-pillars{grid-template-columns:1fr}.ab-places{grid-template-columns:1fr 1fr}}
+/* Mobile: los tres pasos como tarjetas que se deslizan (la siguiente asoma), oficinas compactas */
+@media (max-width:700px){
+  .about{padding-block:64px 48px}
+  .ab-pillars{display:flex;gap:10px;margin-top:36px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:calc(var(--gut) * -1);margin-right:calc(var(--gut-r) * -1);padding:0 var(--gut-r) 4px var(--gut);scroll-padding-left:var(--gut)}
+  .ab-pillars::-webkit-scrollbar{display:none}
+  .ab-pillars li{flex:none;width:78vw;max-width:320px;scroll-snap-align:start;padding:20px 18px 22px;background:var(--carbon-2);border:1px solid var(--carbon-line);border-top:2px solid var(--carbon-line)}
+  .ab-pillars li:first-child{border-top-color:var(--naranja)}
+  .ab-pillars .h3{font-size:1.4rem}
+  .ab-pillars p{font-size:.95rem}
+  .ab-places{margin-top:32px}
+  .ab-places li{padding:12px 12px 10px 0}
+  .ab-city{font-size:1.1rem}
+  .ab-role{font-size:.82rem}
+}
 
 /* Recorrido: más paradas y aviso de estado en cada una */
 .origin{--stopw:min(30vw,420px)}
@@ -551,7 +588,7 @@ dialog.sheet::backdrop{background:rgba(28,28,28,.55)}
 /* Mobile: menos aire entre secciones y el dibujo sin cotas, que a ese tamaño no se leen */
 @media (max-width:640px){
   :root:not(.pin-on) .showcase .pin-stick{padding-block:48px 56px}
-  :root:not(.pin-on) .resp .pin-stick{padding-block:72px 56px}
+  :root:not(.pin-on) .resp .pin-stick{padding-block:48px 56px}
   .clients{padding-top:56px}
   .bld .cota,.bld .cota text{display:none}
   .bld .lv{font-size:22px}

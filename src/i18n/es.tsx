@@ -71,13 +71,13 @@ export const es = {
     lead: (
       <>
         TECNO.BUILD es parte de <EtgLink />, un grupo que importa hace más de diez años.
-        Trabajamos con desarrolladoras y constructoras: pisos y revestimientos, puertas, cocinas, baños y más.
+        Trabajamos con desarrolladoras y constructoras.
       </>
     ),
     pillars: [
-      { k: 'Origen', title: 'Elegimos las fábricas', body: 'Desde Hong Kong buscamos fábricas y en Shenzhen las visitamos. Probamos muestras antes de comprar en volumen.' },
-      { k: 'Importación', title: 'Traemos el material', body: 'Compramos en origen y el material viaja directo de la fábrica a la Argentina. Nos ocupamos de la importación y de los trámites.' },
-      { k: 'Obra', title: 'Lo instalamos', body: 'Entregamos en tu obra y nos hacemos cargo de la instalación en el AMBA. Un solo responsable de punta a punta.' },
+      { k: 'Origen', title: 'Elegimos las fábricas', body: 'Las buscamos desde Hong Kong, las visitamos en Shenzhen y probamos muestras antes de comprar en volumen.' },
+      { k: 'Importación', title: 'Traemos el material', body: 'Compramos en origen y viaja directo de la fábrica a la Argentina. Los trámites corren por nuestra cuenta.' },
+      { k: 'Obra', title: 'Lo instalamos', body: 'Entregamos en tu obra y nos hacemos cargo de la instalación en el AMBA.' },
     ],
     placesAria: 'Dónde estamos',
   },
