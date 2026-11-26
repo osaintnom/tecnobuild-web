@@ -103,7 +103,7 @@ Decisión del 26/11/2026: **el sitio completo se traduce al inglés** (reemplaza
 - **Toggle ES | EN** en el encabezado (y en el menú mobile): el idioma activo queda relleno en naranja; el otro es el link a la misma página en ese idioma. La selección del catálogo sigue al cambiar de idioma.
 - **Inglés:** escrito como copy en inglés, no traducido frase por frase. Inglés americano. Mismos hechos y mismas restricciones que en español (nada de garantías, plazos ni equipo propio).
   - Vocabulario: terminaciones → **fit-out** (nunca "finishes"); obra → site / project; AMBA → Greater Buenos Aires; niveles → tiers; grifería → faucets; mampara → shower enclosure; familia → product line.
-  - Hero: "Built with the world." con el rótulo "Imported fit-out for new developments:". Botones: "Plan your fit-out" y "Get in touch"; en el encabezado "View catalog" y "Get a quote".
+  - Hero: "Built with the world." con el rótulo "Imported fit-out for new developments:". Botones: "Build your quote" y "Get in touch" (decidido el 26/11/2026; reemplaza "Plan your fit-out"); en el encabezado "View catalog" y "Get a quote".
 - Clientes (`src/sections/Clients.tsx`): cada empresa lleva su ficha `en`.
 
 ## Motion y accesibilidad
