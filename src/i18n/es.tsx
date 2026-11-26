@@ -50,7 +50,7 @@ export const es = {
 
   hero: {
     title: ['Construimos', 'con el mundo.'],
-    lead: 'Traemos las terminaciones de tu obra directo de fábrica, con un solo responsable desde la compra hasta la instalación en el AMBA.',
+    lead: 'Las traemos directo de fábrica, con un solo responsable desde la compra hasta la instalación.',
     kicker: 'Importación de terminaciones de obra:',
     cats: ['Pisos y revestimientos', 'Puertas', 'Cocinas', 'Baños'],
     more: '+ Más',

@@ -156,7 +156,7 @@ button{font:inherit;color:inherit}
 .anim .hero-line{animation:grow .8s .55s var(--ease) both}
 @keyframes grow{from{transform:scaleX(0)}}
 /* Bajada: qué hacemos, en texto normal y legible (el lema solo no lo dice) */
-.hero-lead{margin:1.8rem 0 0;max-width:46ch;font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.5;color:var(--gris-claro)}
+.hero-lead{margin:1.4rem 0 0;max-width:46ch;font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.5;color:var(--gris-claro)}
 .hero-kicker{margin:1.8rem 0 0;font:500 var(--mono-s)/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--hueso)}
 .hero-cats{list-style:none;margin:.7rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 0;font:500 var(--mono-s)/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
 /* La barra va al final de cada ítem: si el renglón se corta, no queda una "/" suelta al principio */

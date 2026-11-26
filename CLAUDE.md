@@ -17,8 +17,8 @@ Contexto y decisiones del proyecto. Leer antes de modificar el sitio. Si una tar
 
 ## Mensaje y tono
 
-- **Tagline:** "Construimos con el mundo." — lleva una bajada corta que dice qué hacen ("Traemos las terminaciones de tu obra directo de fábrica, con un solo responsable desde la compra hasta la instalación en el AMBA."; decidido el 26/11/2026). En inglés: "Built with the world." (decidido el 26/11/2026; reemplaza "We build with the world.").
-- **Rótulo de categoría en el hero:** "Importación de terminaciones de obra:", debajo del título y antes de las categorías.
+- **Tagline:** "Construimos con el mundo." — lleva una bajada corta que dice qué hacen. Orden del hero (26/11/2026): título → rótulo "Importación de terminaciones de obra:" con las categorías → bajada "Las traemos directo de fábrica, con un solo responsable desde la compra hasta la instalación." (así "terminaciones de obra" no se repite). La bajada no nombra el AMBA, para no acotar el público. En inglés: "Built with the world." (decidido el 26/11/2026; reemplaza "We build with the world.").
+- **Rótulo de categoría en el hero:** "Importación de terminaciones de obra:", debajo del título y antes de las categorías; la bajada va después de las categorías.
 - **Esencia interna (no publicar como claim):** "Nos hacemos cargo."
 - **Registro:** español rioplatense con **vos** ("Pedí tu cotización", "Contanos tu obra").
 - **Llamados a la acción (26/11/2026):** siempre los mismos dos botones: "Armá tu cotización" (lleva al configurador del catálogo) y "Contactanos" (lleva al formulario de contacto, para preguntar). No usar "Armá tu obra". En el encabezado: "Ver catálogo" y "Cotizar". En el catálogo, el formulario se titula "Pedí tu cotización." WhatsApp es canal secundario.
@@ -47,7 +47,7 @@ Contexto y decisiones del proyecto. Leer antes de modificar el sitio. Si una tar
 El foco es el **servicio de importación**. Quiénes somos cuenta quiénes son y cómo trabajan; el catálogo es donde se elige y se cotiza.
 
 ### `/` Quiénes somos (corta)
-1. **Hero** (carbón) — "Construimos con el mundo." y, debajo, "Importación de terminaciones de obra:" seguido de las categorías con "+ Más" (sin rótulo arriba del título). Bajada de qué hacen. Botones: "Armá tu cotización" y "Contactanos". Fondo interactivo con TECNO.BUILD difuminado. Debajo de los botones, franja «Del catálogo» con 5 fotos de producto (`src/components/ProductStrip.tsx`, fotos achicadas en `public/portada/`); cada foto lleva a la página de su familia (`/catalogo/tb-xx01/`). Son fotos de producto, no obras.
+1. **Hero** (carbón) — "Construimos con el mundo." y, debajo, "Importación de terminaciones de obra:" seguido de las categorías con "+ Más" (sin rótulo arriba del título). Después, la bajada de qué hacen (sin AMBA). Botones: "Armá tu cotización" y "Contactanos". Fondo interactivo con TECNO.BUILD difuminado. Debajo de los botones, franja «Del catálogo» con 5 fotos de producto (`src/components/ProductStrip.tsx`, fotos achicadas en `public/portada/`); cada foto lleva a la página de su familia (`/catalogo/tb-xx01/`). Son fotos de producto, no obras.
 2. **Quiénes somos** (carbón) — qué hacen (origen, importación, obra) y dónde están: Hong Kong, Shenzhen (zona de fábricas), Miami (administración), Buenos Aires. El pie de página muestra los mismos cuatro lugares.
 3. **De la fábrica a tu obra** (carbón, fijado y horizontal en desktop, ~220 vh; un ícono de línea por etapa en `src/components/StageIcon.tsx` hasta tener fotos) — recorrido con seguimiento: Hong Kong (búsqueda) → Shenzhen (producción) → embarque en origen → tránsito → importación y despacho en Buenos Aires. Cada parada muestra el aviso que recibe el cliente. Llegada: "Llegamos a tu obra." (entrega e instalación).
 4. **Todas las terminaciones. Un solo responsable.** (hueso, fijado) — categorías + "Más" convergen en TECNO.BUILD. Botones: "Armá tu cotización" y "Contactanos".
