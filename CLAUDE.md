@@ -9,7 +9,8 @@ Contexto y decisiones del proyecto. Leer antes de modificar el sitio. Si una tar
 - **Origen:** selección de fábricas en Asia. Shenzhen (China) es la zona donde están muchas de las fábricas con las que trabajan; no es una oficina. Visitan las fábricas y prueban muestras antes de comprar en volumen. No hay inspección pre-embarque ni certificaciones: no afirmarlas.
 - **Oficinas:** Hong Kong (búsqueda de fábricas), Miami (administración; **no** es centro de compras ni de logística: no mencionar logística en Miami), Buenos Aires (venta e instalación). El producto viaja **directo de la fábrica a la Argentina**.
 - **Alcance:** AMBA.
-- **Respaldo:** Eurotechnologie Group, grupo importador con más de 10 años (el año exacto está pendiente; usar "más de diez años").
+- **Respaldo:** Eurotechnologie Group, grupo que importa **productos de computación** hace más de 20 años (corregido el 30/11/2026: antes decía 10; el año exacto está pendiente; usar "más de veinte años" / "more than twenty years").
+- **Inicio de TECNO.BUILD:** la marca arrancó a mediados de 2026. Es nueva como nombre, pero la experiencia importando viene de Eurotechnologie (computación); así se responde "No los conozco".
 - **Link a Eurotechnologie Group:** cada vez que aparezca "Eurotechnologie Group" en el sitio (hero, quiénes somos, tus dudas, pie de las dos páginas y cualquier sección nueva) va como link a https://www.eurotechnologie.co/ en pestaña nueva. Usar el componente `EtgLink` (`src/components/EtgLink.tsx`); la URL está en `src/content/site.ts`.
 - **Cliente principal:** desarrolladoras y constructoras. Decide el dueño o director.
 - **Competencia:** fabricantes nacionales y distribuidores locales.
@@ -53,7 +54,7 @@ El foco es el **servicio de importación**. Quiénes somos cuenta quiénes son y
 4. **Todas las terminaciones. Un solo responsable.** (hueso, fijado) — categorías + "Más" convergen en TECNO.BUILD. La comparación es una tabla de dos columnas (varios proveedores / TECNO.BUILD, destacada); en mobile el dibujo va antes de la tabla. Botones: "Armá tu cotización" y "Contactanos".
 5. **El edificio** (hueso, fijado, ~200 vh) — solo para mostrar: se arma piso por piso al bajar y cada piso aparece con sus productos ya marcados (el último agregado, con glow). Sin un tramo extra para encender categorías. Botón "Armá tu cotización" al catálogo.
 6. **Empresas que confiaron en nosotros** — tarjeta por empresa: nombre o logo, qué les trajimos y una línea nuestra.
-7. **Tus dudas** — las tres objeciones, como desplegables, todas cerradas de entrada. "No los conozco": TECNO.BUILD es una empresa nueva que nace de Eurotechnologie Group para simplificar la búsqueda de proveedores y la importación, y bajar el costo de construir; trae "terminaciones de excelente calidad al mejor precio" (frase pedida por TECNO.BUILD el 26/11/2026, se usa solo ahí).
+7. **Tus dudas** — las tres objeciones, como desplegables, todas cerradas de entrada. "No los conozco": TECNO.BUILD es nueva como marca (arrancó a mediados de 2026), pero hace más de veinte años que importa con Eurotechnologie Group, trayendo productos de computación; ahora usa esa experiencia en la obra para simplificar la búsqueda de proveedores y la importación, y bajar el costo de construir; trae "terminaciones de excelente calidad al mejor precio" (frase pedida por TECNO.BUILD el 26/11/2026, se usa solo ahí).
 8. **Contacto** (carbón) — consulta corta (nombre, teléfono, empresa, obra) + mail y WhatsApp.
 
 ### `/catalogo/` Catálogo
