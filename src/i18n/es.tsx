@@ -7,7 +7,7 @@ const pl = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : man
 export const es = {
   meta: {
     homeTitle: 'TECNO.BUILD · Construimos con el mundo.',
-    homeDesc: 'Terminaciones de edificios: pisos y revestimientos, puertas, cocinas y baños. Elegimos en origen, importamos y nos hacemos cargo de la instalación en el AMBA.',
+    homeDesc: 'Terminaciones de edificios: pisos y revestimientos, puertas, cocinas y baños. Elegimos en origen e importamos directo de fábrica. Instalación opcional en el AMBA.',
     catalogTitle: 'Catálogo · TECNO.BUILD',
     catalogDesc: 'Elegí las terminaciones de tu obra sobre el corte del edificio, configuralas y pedí tu cotización.',
     ogLocale: 'es_AR',
@@ -50,7 +50,7 @@ export const es = {
 
   hero: {
     title: ['Construimos', 'con el mundo.'],
-    lead: 'Las traemos directo de fábrica, con un solo responsable desde la compra hasta la instalación.',
+    lead: 'Las traemos directo de fábrica, con un solo responsable desde la compra hasta tu obra.',
     kicker: 'Importación de terminaciones de obra:',
     cats: ['Pisos y revestimientos', 'Puertas', 'Cocinas', 'Baños'],
     more: '+ Más',
@@ -77,7 +77,7 @@ export const es = {
     pillars: [
       { k: 'Origen', title: 'Elegimos las fábricas', body: 'Las buscamos desde Hong Kong, las visitamos en Shenzhen y probamos muestras antes de comprar en volumen.' },
       { k: 'Importación', title: 'Traemos el material', body: 'Compramos en origen y viaja directo de la fábrica a la Argentina. Los trámites corren por nuestra cuenta.' },
-      { k: 'Obra', title: 'Lo instalamos', body: 'Entregamos en tu obra y nos hacemos cargo de la instalación en el AMBA.' },
+      { k: 'Obra', title: 'Lo llevamos a tu obra', body: 'Entregamos en tu obra. Si querés, también lo instalamos: trabajamos con especialistas en el AMBA.' },
     ],
     placesAria: 'Dónde estamos',
   },
@@ -99,7 +99,7 @@ export const es = {
     arriveTop: 'Hong Kong → Shenzhen → Buenos Aires · directo de fábrica',
     arrivePlace: 'Tu obra\u00a0 · \u00a0AMBA',
     arriveTitle: 'Llegamos a tu obra.',
-    arriveSub: 'Entregamos según el plan acordado y nos hacemos cargo de la instalación.',
+    arriveSub: 'Entregamos según el plan acordado. La instalación es opcional: si la sumás, nos hacemos cargo.',
   },
 
   responsible: {
@@ -108,7 +108,7 @@ export const es = {
     manyTitle: 'Con varios proveedores',
     many: ['Una cotización por rubro', 'Un plazo por rubro', 'Un equipo por rubro', 'Nadie responde por el conjunto'],
     oneTitle: 'Con TECNO.BUILD',
-    one: ['1 cotización', '1 plan de entrega', 'Instalación incluida', 'Un responsable de punta a punta'],
+    one: ['1 cotización', '1 plan de entrega', 'Instalación opcional', 'Un responsable de punta a punta'],
     price: 'Y como compramos en origen, la relación entre precio y calidad juega a favor de tu obra.',
     lines: ['Pisos', 'Puertas', 'Cocinas', 'Baños', '+ Más'],
     supplier: (n: number) => `Proveedor ${n}`,
@@ -150,7 +150,7 @@ export const es = {
       },
       {
         q: '¿Y si algo falla?',
-        a: <><b>Nos llamás a nosotros.</b> Vendemos e instalamos, así que no hay un proveedor del producto y otro de la instalación pasándose la responsabilidad.</>,
+        a: <><b>Nos llamás a nosotros.</b> Respondemos por lo que te traemos y, si también lo instalamos, por la instalación. No hay un proveedor del producto y otro de la instalación pasándose la responsabilidad.</>,
       },
     ],
   },
@@ -187,7 +187,7 @@ export const es = {
   quote: {
     eyebrow: 'Cotización',
     title: 'Pedí tu cotización.',
-    lead: 'Con estos datos te preparamos una cotización de producto e instalación.',
+    lead: 'Con estos datos te preparamos una cotización del producto y, si la pedís, de la instalación.',
     empty: <>Todavía no elegiste modelos. Podés cotizar igual o <a className="link" href="#catalogo">elegir modelos en el catálogo</a>.</>,
     phonePh: 'Ej.: 11 5555 0000',
     location: 'Ubicación de la obra',

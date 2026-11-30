@@ -4,7 +4,7 @@ Contexto y decisiones del proyecto. Leer antes de modificar el sitio. Si una tar
 
 ## La empresa (confirmado)
 
-- **TECNO.BUILD by Eurotechnologie Group.** Proveedor de terminaciones de edificios: producto importado + instalación, con un solo responsable.
+- **TECNO.BUILD by Eurotechnologie Group.** Proveedor de terminaciones de edificios: producto importado directo de fábrica, con un solo responsable. **La instalación es un servicio opcional** (decidido el 30/11/2026): se puede importar sin instalar; si el cliente la suma, la hacen especialistas en el AMBA. Nunca presentarla como incluida u obligatoria («Instalación opcional», «si querés, también lo instalamos»).
 - **Categorías:** pisos y revestimientos, puertas, cocinas, baños.
 - **Origen:** selección de fábricas en Asia. Shenzhen (China) es la zona donde están muchas de las fábricas con las que trabajan; no es una oficina. Visitan las fábricas y prueban muestras antes de comprar en volumen. No hay inspección pre-embarque ni certificaciones: no afirmarlas.
 - **Oficinas:** Hong Kong (búsqueda de fábricas), Miami (administración; **no** es centro de compras ni de logística: no mencionar logística en Miami), Buenos Aires (venta e instalación). El producto viaja **directo de la fábrica a la Argentina**.
@@ -18,7 +18,7 @@ Contexto y decisiones del proyecto. Leer antes de modificar el sitio. Si una tar
 
 ## Mensaje y tono
 
-- **Tagline:** "Construimos con el mundo." — lleva una bajada corta que dice qué hacen. Orden del hero (26/11/2026): título → rótulo "Importación de terminaciones de obra:" con las categorías → bajada "Las traemos directo de fábrica, con un solo responsable desde la compra hasta la instalación." (así "terminaciones de obra" no se repite). La bajada no nombra el AMBA, para no acotar el público. En inglés: "Built with the world." (decidido el 26/11/2026; reemplaza "We build with the world.").
+- **Tagline:** "Construimos con el mundo." — lleva una bajada corta que dice qué hacen. Orden del hero (26/11/2026): título → rótulo "Importación de terminaciones de obra:" con las categorías → bajada "Las traemos directo de fábrica, con un solo responsable desde la compra hasta tu obra." (30/11/2026: ya no dice «hasta la instalación», porque la instalación es opcional) (así "terminaciones de obra" no se repite). La bajada no nombra el AMBA, para no acotar el público. En inglés: "Built with the world." (decidido el 26/11/2026; reemplaza "We build with the world.").
 - **Rótulo de categoría en el hero:** "Importación de terminaciones de obra:", debajo del título y antes de las categorías; la bajada va después de las categorías.
 - **Esencia interna (no publicar como claim):** "Nos hacemos cargo."
 - **Registro:** español rioplatense con **vos** ("Pedí tu cotización", "Contanos tu obra").
@@ -27,7 +27,7 @@ Contexto y decisiones del proyecto. Leer antes de modificar el sitio. Si una tar
 
 ## Lo que NO se puede afirmar todavía
 
-- Garantía con años definidos, plazos en contrato, equipo propio de instalación (hoy hay subcontratistas: decir "nos hacemos cargo de la instalación", nunca "nuestro equipo de instaladores").
+- Garantía con años definidos, plazos en contrato, equipo propio de instalación (hoy hay subcontratistas: decir "trabajamos con especialistas" o "si la sumás, nos hacemos cargo de la instalación", nunca "nuestro equipo de instaladores").
 - Obras, testimonios o cifras: no existen aún, salvo el cliente de abajo. Nunca poner frases entre comillas como si las dijera un cliente.
 - **Empresas que confiaron:** `src/sections/Clients.tsx`, una tarjeta por empresa, sin espacios vacíos. Primer y único cliente hasta ahora (26/11/2026): **Sentire** (desarrolladora, Buenos Aires, sentire.com.ar): les trajimos barandas y puertas y están muy conformes. Logo: `public/clientes/sentire.svg`, bajado de su sitio y pasado de blanco a carbón. Los nombres, lo que se les trajo y los logos los pasa TECNO.BUILD; nunca inventarlos. La tarjeta acepta una foto real de la obra (`foto` y `fotoAlt` en `Clients.tsx`, archivo en `public/clientes/`); de Sentire todavía no hay (pedida el 26/11/2026). Nunca usar una foto de catálogo o de IA en su lugar.
 - Plazos concretos de cada etapa ("a definir").
@@ -50,7 +50,7 @@ El foco es el **servicio de importación**. Quiénes somos cuenta quiénes son y
 ### `/` Quiénes somos (corta)
 1. **Hero** (carbón) — "Construimos con el mundo." y, debajo, "Importación de terminaciones de obra:" seguido de las categorías con "+ Más" (sin rótulo arriba del título). Después, la bajada de qué hacen (sin AMBA). Botones: "Armá tu cotización" y "Contactanos". Fondo interactivo con TECNO.BUILD difuminado. Debajo de los botones, franja «Del catálogo» con 5 fotos de producto (`src/components/ProductStrip.tsx`, fotos achicadas en `public/portada/`); cada foto lleva a la página de su familia (`/catalogo/tb-xx01/`). Son fotos de producto, no obras.
 2. **Quiénes somos** (carbón) — texto corto; qué hacen (origen, importación, obra; en mobile, tarjetas que se deslizan) y dónde están: Hong Kong, Shenzhen (zona de fábricas), Miami (administración), Buenos Aires. El pie de página muestra los mismos cuatro lugares.
-3. **De la fábrica a tu obra** (carbón, fijado y horizontal en desktop, ~220 vh; un ícono de línea por etapa en `src/components/StageIcon.tsx` hasta tener fotos) — recorrido con seguimiento: Hong Kong (búsqueda) → Shenzhen (producción) → embarque en origen → tránsito → importación y despacho en Buenos Aires. Cada parada muestra el aviso que recibe el cliente. En mobile, las etapas son tarjetas que se deslizan (sin lista vertical larga). Llegada: "Llegamos a tu obra." (entrega e instalación).
+3. **De la fábrica a tu obra** (carbón, fijado y horizontal en desktop, ~220 vh; un ícono de línea por etapa en `src/components/StageIcon.tsx` hasta tener fotos) — recorrido con seguimiento: Hong Kong (búsqueda) → Shenzhen (producción) → embarque en origen → tránsito → importación y despacho en Buenos Aires. Cada parada muestra el aviso que recibe el cliente. En mobile, las etapas son tarjetas que se deslizan (sin lista vertical larga). Llegada: "Llegamos a tu obra." (entrega; instalación opcional).
 4. **Todas las terminaciones. Un solo responsable.** (hueso, fijado) — categorías + "Más" convergen en TECNO.BUILD. La comparación es una tabla de dos columnas (varios proveedores / TECNO.BUILD, destacada); en mobile el dibujo va antes de la tabla. Botones: "Armá tu cotización" y "Contactanos".
 5. **El edificio** (hueso, fijado, ~200 vh) — solo para mostrar: se arma piso por piso al bajar y cada piso aparece con sus productos ya marcados (el último agregado, con glow). Sin un tramo extra para encender categorías. Botón "Armá tu cotización" al catálogo.
 6. **Empresas que confiaron en nosotros** — tarjeta por empresa: nombre o logo, qué les trajimos y una línea nuestra.

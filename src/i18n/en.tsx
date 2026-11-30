@@ -10,7 +10,7 @@ const pl = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : man
 export const en: Dict = {
   meta: {
     homeTitle: 'TECNO.BUILD · Built with the world.',
-    homeDesc: 'Imported fit-out for developers and builders: flooring, doors, kitchens and bathrooms. Sourced at the factory, shipped direct and installed across Greater Buenos Aires.',
+    homeDesc: 'Imported fit-out for developers and builders: flooring, doors, kitchens and bathrooms. Sourced at the factory and shipped direct. Optional installation across Greater Buenos Aires.',
     catalogTitle: 'Catalog · TECNO.BUILD',
     catalogDesc: 'Specify the fit-out for your building floor by floor, configure each product and request a quote.',
     ogLocale: 'en_US',
@@ -53,7 +53,7 @@ export const en: Dict = {
 
   hero: {
     title: ['Built with', 'the world.'],
-    lead: 'Straight from the factory, with a single point of responsibility from purchase to installation.',
+    lead: 'Straight from the factory, with a single point of responsibility from purchase to your site.',
     kicker: 'Imported fit-out for new developments:',
     cats: ['Flooring & wall cladding', 'Doors', 'Kitchens', 'Bathrooms'],
     more: '+ More',
@@ -80,7 +80,7 @@ export const en: Dict = {
     pillars: [
       { k: 'Sourcing', title: 'We select the factories', body: 'We find them from Hong Kong, visit them in Shenzhen and test samples before committing to volume.' },
       { k: 'Import', title: 'We ship it direct', body: 'We buy at the source and ship straight from the factory to Argentina. The paperwork is on us.' },
-      { k: 'Installation', title: 'We install it', body: 'We deliver to site and take care of installation across Greater Buenos Aires.' },
+      { k: 'Site', title: 'We deliver to your site', body: 'We deliver to your site. Need it installed? We can do that too, working with specialists across Greater Buenos Aires.' },
     ],
     placesAria: 'Our offices',
   },
@@ -102,7 +102,7 @@ export const en: Dict = {
     arriveTop: 'Hong Kong → Shenzhen → Buenos Aires · factory direct',
     arrivePlace: 'Your site  ·  Greater Buenos Aires',
     arriveTitle: 'Delivered to your site.',
-    arriveSub: 'We deliver on the agreed schedule and take care of installation.',
+    arriveSub: 'We deliver on the agreed schedule. Installation is optional: add it and we take care of it.',
   },
 
   responsible: {
@@ -111,7 +111,7 @@ export const en: Dict = {
     manyTitle: 'With several suppliers',
     many: ['A quote for every trade', 'A schedule for every trade', 'A crew for every trade', 'No one accountable for the whole'],
     oneTitle: 'With TECNO.BUILD',
-    one: ['One quote', 'One delivery plan', 'Installation included', 'One partner, start to finish'],
+    one: ['One quote', 'One delivery plan', 'Optional installation', 'One partner, start to finish'],
     price: 'And because we buy at the source, the balance of price and quality works in your favor.',
     lines: ['Flooring', 'Doors', 'Kitchens', 'Bathrooms', '+ More'],
     supplier: (n: number) => `Supplier ${n}`,
@@ -153,7 +153,7 @@ export const en: Dict = {
       },
       {
         q: 'What if something goes wrong?',
-        a: <><b>You call us.</b> We supply and we install, so there’s no product supplier and installer blaming each other.</>,
+        a: <><b>You call us.</b> We answer for what we supply and, if we install it too, for the installation. No product supplier and installer blaming each other.</>,
       },
     ],
   },
@@ -190,7 +190,7 @@ export const en: Dict = {
   quote: {
     eyebrow: 'Quote',
     title: 'Request a quote.',
-    lead: 'Share a few details and we’ll prepare a quote covering supply and installation.',
+    lead: 'Share a few details and we’ll prepare a quote for the products and, if you want it, installation.',
     empty: <>You haven’t picked any models yet. You can still request a quote, or <a className="link" href="#catalogo">browse the catalog first</a>.</>,
     phonePh: 'e.g. +54 11 5555 0000',
     location: 'Project location',
