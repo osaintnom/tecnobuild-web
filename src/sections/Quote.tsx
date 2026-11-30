@@ -3,19 +3,22 @@ import { useEffect, useRef, useState } from 'react';
 import { AMBIENTES, type AmbId } from '@/content/catalog';
 import { useI18n } from '@/i18n/I18nProvider';
 import { CONTACT } from '@/content/site';
+import { fieldValue, formsEnabled, sendForm } from '@/lib/forms';
 import { useSelection } from '@/state/selection';
 import { SelectionList } from '@/components/SelectionList';
 
 type Required = 'nombre' | 'tel' | 'ubic';
 
-/** Pedí tu cotización: formulario con la selección precargada. Todavía no envía datos (falta backend). */
+/** Pedí tu cotización: formulario con la selección precargada (códigos TB). Se envía con lib/forms. */
 export function Quote() {
   const { selection, showToast } = useSelection();
-  const { t: { quote: t, forms: f, common }, cat: ct } = useI18n();
+  const { t: { quote: t, forms: f, common }, cat: ct, locale } = useI18n();
   const RULES: Record<Required, string> = { nombre: f.errName, tel: f.errPhone, ubic: f.errLocation };
   const [cats, setCats] = useState<Set<AmbId>>(new Set());
   const [errors, setErrors] = useState<Partial<Record<Required, string>>>({});
   const [sent, setSent] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const sentRef = useRef<HTMLDivElement>(null);
 
@@ -37,10 +40,28 @@ export function Quote() {
     return ok;
   }
 
-  function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (sending) return;
     const bad = (Object.keys(RULES) as Required[]).filter((k) => !check(k));
     if (bad.length) { (formRef.current?.elements.namedItem(bad[0]) as HTMLElement).focus(); return; }
+    const v = (n: string) => fieldValue(formRef.current, n);
+    setSending(true); setSendError(false);
+    try {
+      await sendForm({
+        tipo: 'Cotización', idioma: locale, pagina: location.href, _hp: v('_hp'),
+        nombre: v('nombre'), tel: v('tel'), empresa: v('empresa'), pisos: v('pisos'), link: v('link'),
+        ubic: v('ubic'), tam: v('tam'), msg: v('msg'),
+        // Para el equipo, siempre en español: ambientes y modelos con su código TB y la nota del cliente.
+        ambientes: AMBIENTES.filter((a) => cats.has(a.id)).map((a) => a.nombre).join(', '),
+        modelos: [...selection.values()].map((s) => [s.codigo, s.nombre, s.detalle, s.nota && `nota: ${s.nota}`].filter(Boolean).join(' · ')).join('\n'),
+      });
+    } catch {
+      setSendError(true);
+      return;
+    } finally {
+      setSending(false);
+    }
     const n = selection.size;
     const parts = [
       `${valueOf('nombre')}${valueOf('empresa') ? ', ' + valueOf('empresa') : ''}`,
@@ -113,6 +134,17 @@ export function Quote() {
               <label htmlFor="q-tam">{t.size} <span className="opt">{t.sizeHint}</span></label>
               <input id="q-tam" name="tam" placeholder={t.sizePh} />
             </div>
+            <div className="f-row">
+              <div className="field">
+                <label htmlFor="q-pisos">{f.floors} <span className="opt">{common.optional}</span></label>
+                <input id="q-pisos" name="pisos" placeholder={f.floorsPh} />
+              </div>
+              <div className="field">
+                <label htmlFor="q-link">{f.link} <span className="opt">{common.optional}</span></label>
+                <input id="q-link" name="link" type="url" inputMode="url" placeholder={f.linkPh} />
+              </div>
+            </div>
+            <input className="hp" name="_hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             <fieldset className="field">
               <legend>{t.rooms}</legend>
               <div className="chips">
@@ -131,10 +163,11 @@ export function Quote() {
             </div>
             <div className="f-send">
               <span className="send-wrap">
-                <button className="btn btn-primary" type="submit">{f.send}</button>
+                <button className="btn btn-primary" type="submit" disabled={sending} aria-busy={sending}>{sending ? f.sending : f.send}</button>
                 <span className="end-line" aria-hidden="true" />
               </span>
-              <p className="proto-note">{f.protoNote}</p>
+              {!formsEnabled && <p className="proto-note">{f.protoNote}</p>}
+              {sendError && <p className="send-err" role="alert">{f.errSend(CONTACT.email)}</p>}
             </div>
           </form>
 

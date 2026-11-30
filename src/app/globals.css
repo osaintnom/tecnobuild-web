@@ -724,3 +724,7 @@ a.etg:hover{color:var(--naranja-osc)}
 .o.off{opacity:.35}
 .cfg-mat{margin:0;font-size:.85rem;color:var(--gris-osc)}
 .cfg-mat b{color:var(--carbon);font-weight:500}
+
+/* Formularios: campo trampa para bots (invisible para personas y lectores de pantalla) y error de envío */
+.hp{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
+.send-err{margin:0;font-size:.88rem;color:#F08A78}

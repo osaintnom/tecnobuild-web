@@ -5,6 +5,13 @@ export const SITE_URL = 'https://tecno.build';
 
 export const EUROTECHNOLOGIE_URL = 'https://www.eurotechnologie.co/';
 
+/**
+ * Dirección del script de Google Apps Script que recibe los formularios (contacto y cotización):
+ * guarda cada consulta en una planilla de Google y manda un aviso por mail. Ver docs/formularios/.
+ * Mientras sea null, los formularios no envían nada y muestran el aviso de versión de prueba.
+ */
+export const FORMS_ENDPOINT: string | null = null;
+
 export const CONTACT = {
   email: 'facundo@tecno.build',
   whatsapp: null as string | null, // número a confirmar

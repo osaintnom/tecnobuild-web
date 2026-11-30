@@ -2,26 +2,42 @@
 import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { CONTACT } from '@/content/site';
+import { fieldValue, formsEnabled, sendForm } from '@/lib/forms';
 import { useSelection } from '@/state/selection';
 import { useI18n } from '@/i18n/I18nProvider';
 
-/** Contacto de quiénes somos: una consulta corta. La cotización detallada se arma en el catálogo. Todavía no envía datos. */
+/** Contacto de quiénes somos: una consulta corta. La cotización detallada se arma en el catálogo. Se envía con lib/forms. */
 export function Contact() {
   const { showToast } = useSelection();
-  const { t: { contact: t, forms: f, common }, href } = useI18n();
+  const { t: { contact: t, forms: f, common }, href, locale } = useI18n();
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState(false);
 
   const RULES: Record<string, string> = { nombre: f.errName, tel: f.errPhone };
   const val = (n: string) => (formRef.current?.elements.namedItem(n) as HTMLInputElement | null)?.value.trim() ?? '';
   const check = (n: string) => { const ok = val(n).length > 1; setErrors((e) => ({ ...e, [n]: ok ? undefined : RULES[n] })); return ok; };
 
-  function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (sending) return;
     const bad = Object.keys(RULES).filter((n) => !check(n));
     if (bad.length) { (formRef.current?.elements.namedItem(bad[0]) as HTMLElement).focus(); return; }
-    setSent(true);
+    const v = (n: string) => fieldValue(formRef.current, n);
+    setSending(true); setSendError(false);
+    try {
+      await sendForm({
+        tipo: 'Contacto', idioma: locale, pagina: location.href, _hp: v('_hp'),
+        nombre: v('nombre'), tel: v('tel'), empresa: v('empresa'), pisos: v('pisos'), link: v('link'), msg: v('msg'),
+      });
+      setSent(true);
+    } catch {
+      setSendError(true);
+    } finally {
+      setSending(false);
+    }
   }
 
   async function copyMail() {
@@ -57,20 +73,32 @@ export function Contact() {
                 </div>
               ))}
             </div>
-            <div className="field">
-              <label htmlFor="c-empresa">{f.company} <span className="opt">{common.optional}</span></label>
-              <input id="c-empresa" name="empresa" autoComplete="organization" />
+            <div className="f-row">
+              <div className="field">
+                <label htmlFor="c-empresa">{f.company} <span className="opt">{common.optional}</span></label>
+                <input id="c-empresa" name="empresa" autoComplete="organization" />
+              </div>
+              <div className="field">
+                <label htmlFor="c-pisos">{f.floors} <span className="opt">{common.optional}</span></label>
+                <input id="c-pisos" name="pisos" placeholder={f.floorsPh} />
+              </div>
             </div>
+            <div className="field">
+              <label htmlFor="c-link">{f.link} <span className="opt">{common.optional}</span></label>
+              <input id="c-link" name="link" type="url" inputMode="url" placeholder={f.linkPh} />
+            </div>
+            <input className="hp" name="_hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             <div className="field">
               <label htmlFor="c-msg">{t.project} <span className="opt">{common.optional}</span></label>
               <textarea id="c-msg" name="msg" placeholder={t.projectPh} />
             </div>
             <div className="f-send">
               <span className="send-wrap">
-                <button className="btn btn-primary" type="submit">{f.send}</button>
+                <button className="btn btn-primary" type="submit" disabled={sending} aria-busy={sending}>{sending ? f.sending : f.send}</button>
                 <span className="end-line" aria-hidden="true" />
               </span>
-              <p className="proto-note">{f.protoNote}</p>
+              {!formsEnabled && <p className="proto-note">{f.protoNote}</p>}
+              {sendError && <p className="send-err" role="alert">{f.errSend(CONTACT.email)}</p>}
             </div>
           </form>
           <div className="sent" hidden={!sent}>

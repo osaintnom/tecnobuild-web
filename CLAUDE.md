@@ -90,9 +90,9 @@ Elementos globales: encabezado con "Quiénes somos", "Catálogo", "Tu selección
 
 ## Formulario de cotización
 
-- **Cotización (catálogo):** nombre*, empresa, teléfono o WhatsApp*, ubicación de la obra*, tamaño aproximado (unidades o m²), ambientes (precargados desde la selección), mensaje. Lleva los códigos TB elegidos.
-- **Contacto (quiénes somos):** nombre*, teléfono o WhatsApp*, empresa, obra.
-- Hoy ninguno envía datos: falta definir backend o servicio.
+- **Cotización (catálogo):** nombre*, empresa, teléfono o WhatsApp*, ubicación de la obra*, tamaño aproximado (unidades o m²), pisos de la obra, link para ver el proyecto (web, renders, planos o Instagram), ambientes (precargados desde la selección), mensaje. Lleva los códigos TB elegidos.
+- **Contacto (quiénes somos):** nombre*, teléfono o WhatsApp*, empresa, pisos de la obra, link del proyecto, obra. Pisos y link se sumaron el 30/11/2026 para estimar el tamaño del cliente antes de llamar.
+- **Envío (30/11/2026):** Google Apps Script → planilla de Google (hoja «Consultas») + aviso a facundo@tecno.build. Script e instrucciones en `docs/formularios/`; la URL va en `FORMS_ENDPOINT` (`src/content/site.ts`) y el envío en `src/lib/forms.ts`. Mientras `FORMS_ENDPOINT` sea null, no envían y muestran «Versión de prueba». Campo trampa `_hp` contra bots.
 
 ## Versión en inglés (i18n)
 
