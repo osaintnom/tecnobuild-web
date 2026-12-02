@@ -10,7 +10,7 @@ export const EUROTECHNOLOGIE_URL = 'https://www.eurotechnologie.co/';
  * Mientras sea null, los formularios no envían nada y muestran el aviso de versión de prueba.
  */
 export const FORMS_ENDPOINT: string | null =
-  'https://script.google.com/macros/s/AKfycbxejt7nDJU6xqWsaEyY71QtK8QE9xnSJRAB-7yOcyf7KNtUCMij2KdxyLyE_L-bP9Q1fA/exec';
+  'https://script.google.com/macros/s/AKfycbxFK_eiHDtDOQqCKPYg-ZfR-ZFHQRS_3ZdLd0PMkq4wmsUpjoacUoknia-D-dLC8vmcoQ/exec';
 
 export const CONTACT = {
   email: 'facundo@tecno.build',
