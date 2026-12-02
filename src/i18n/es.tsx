@@ -184,7 +184,7 @@ export const es = {
   contact: {
     eyebrow: 'Contacto',
     title: 'Contanos tu obra.',
-    lead: 'Dejanos tus datos: te contactamos para responder tus dudas y armamos una cotización. Si ya sabés qué terminaciones necesitás, podés armarla vos en el catálogo.',
+    lead: 'Dejanos tus datos y te contactamos para responder tus dudas y armar tu cotización.',
     toCatalog: 'Armá tu cotización en el catálogo →',
     project: 'Tu obra',
     projectPh: 'Ubicación, etapa, tipologías, qué terminaciones buscás…',

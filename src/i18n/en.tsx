@@ -187,7 +187,7 @@ export const en: Dict = {
   contact: {
     eyebrow: 'Contact',
     title: 'Tell us about your project.',
-    lead: 'Leave your details: we’ll get in touch to answer your questions and prepare a quote. If you already know what you need, you can build it yourself in the catalog.',
+    lead: 'Leave your details and we’ll get in touch to answer your questions and put together your quote.',
     toCatalog: 'Build your quote in the catalog →',
     project: 'Your project',
     projectPh: 'Location, stage, unit types, the products you’re after…',

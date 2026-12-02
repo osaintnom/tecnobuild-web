@@ -409,6 +409,22 @@ fieldset.field{border:0;padding:0;margin:0}
 .sent p{margin:0;color:var(--gris-claro)}
 @media (max-width:900px){.q-grid{grid-template-columns:1fr}}
 @media (max-width:560px){.f-row{grid-template-columns:1fr}}
+/* Mobile: formulario más compacto; el mail y WhatsApp van después del formulario (contacto y cotización) */
+@media (max-width:700px){
+  .quote{padding-block:64px 56px}
+  .q-grid{gap:24px}
+  .q-side{gap:18px}
+  .form{padding:18px 16px;gap:12px}
+  .f-row{gap:12px}
+  .field{gap:5px}
+  .field input,.field textarea{padding:10px 12px}
+  .field textarea{min-height:76px}
+  .quote .q-side{display:contents}
+  .quote .q-grid>:not(.q-side){order:5}
+  .quote .q-alt{order:6}
+}
+/* Mobile: el hero arranca más arriba */
+@media (max-width:700px){.hero{padding-block:calc(var(--hdr) + 48px) 48px}}
 
 /* Lista de selección (resumen y formulario) */
 .sel-list{list-style:none;margin:0;padding:0;display:grid}
@@ -484,6 +500,16 @@ dialog.sheet::backdrop{background:rgba(28,28,28,.55)}
 .foot-bottom{margin-top:56px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font:400 var(--mono-s)/1.6 var(--mono);color:var(--gris)}
 .foot-bottom .lg{font-family:var(--display);font-stretch:115%;font-weight:700;font-size:.9rem;color:var(--hueso);letter-spacing:.03em}
 @media (max-width:760px){.offices{grid-template-columns:1fr 1fr}}
+/* Mobile: pie compacto (las oficinas ya se ven en Quiénes somos) */
+@media (max-width:700px){
+  .foot{padding-block:44px 28px}
+  .offices{gap:0 16px}
+  .office{padding:12px 0 10px}
+  .office h3{font-size:1.1rem}
+  .office p{margin-top:2px;font-size:.82rem}
+  .foot-bottom{margin-top:28px;flex-direction:column;gap:6px}
+  .foot-bottom>span:nth-child(2){display:none}
+}
 
 /* Otros */
 .fly{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--naranja);box-shadow:0 0 12px rgba(209,107,33,.7);pointer-events:none;z-index:9}

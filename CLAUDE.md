@@ -111,7 +111,7 @@ Decisión del 26/11/2026: **el sitio completo se traduce al inglés** (reemplaza
 
 - El movimiento acompaña la lectura, nunca la retiene. Tramos fijados máx. ~320 vh.
 - Con `prefers-reduced-motion`: sin secciones fijadas ni animaciones sincronizadas; todo estático y legible.
-- En mobile: sin scroll horizontal de la página (las filas deslizables dentro de una sección sí: fotos, pasos, etapas); portada de ~8.300px (antes ~10.300); edificio como miniatura fija arriba; configurador como hoja inferior.
+- En mobile: sin scroll horizontal de la página (las filas deslizables dentro de una sección sí: fotos, pasos, etapas); portada de ~7.200px (antes ~10.300); formularios compactos con mail y WhatsApp después del formulario; pie compacto; edificio como miniatura fija arriba; configurador como hoja inferior.
 - Sin WebGL ni video (no aportan hoy).
 
 ## Estado y pendientes
