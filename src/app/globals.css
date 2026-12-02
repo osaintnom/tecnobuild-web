@@ -99,6 +99,9 @@ button{font:inherit;color:inherit}
 .logo{position:relative;display:inline-flex;font:700 1.02rem/1 var(--display);font-stretch:115%;letter-spacing:.03em;text-decoration:none}
 .logo .dot{color:var(--naranja)}
 .logo::after{content:"";position:absolute;left:0;bottom:-7px;width:30px;height:2px;background:var(--naranja);box-shadow:0 0 10px rgba(209,107,33,.6)}
+.logo-tb{display:none;height:20px;width:auto}
+/* Mobile: el logo abreviado T.B; la línea naranja queda debajo de la T (02/12/2026) */
+@media (max-width:760px){.logo-full{display:none}.logo-tb{display:block}.logo::after{width:15px;bottom:-6px}}
 .hdr-nav{display:flex;gap:22px;font-size:.875rem}
 .hdr-nav a{text-decoration:none;opacity:.72;padding-block:6px}
 .hdr-nav a:hover{opacity:1}

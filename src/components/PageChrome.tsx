@@ -75,7 +75,14 @@ export function PageChrome({ page, chapters = [], langHrefs }: Props) {
     <>
       <header className="hdr" data-tone={hdrTone}>
         <div className="wrap hdr-in">
-          <Link className="logo" href={href('home')} aria-label={t.homeAria}>TECNO<span className="dot">.</span>BUILD</Link>
+          <Link className="logo" href={href('home')} aria-label={t.homeAria}>
+            <span className="logo-full">TECNO<span className="dot">.</span>BUILD</span>
+            {/* Logo abreviado T.B (public/marca/): solo en mobile */}
+            <svg className="logo-tb" viewBox="8 22 84 44" aria-hidden="true">
+              <path fillRule="evenodd" fill="currentColor" d="M8 22H40V31H29V66H19V31H8Z M56 22H78A10.5 10.5 0 0 1 78 43H80A11.5 11.5 0 0 1 80 66H56Z M66 31V39H78A4 4 0 0 0 78 31Z M66 47V57H80A5 5 0 0 0 80 47Z" />
+              <rect x="43" y="56" width="10" height="10" fill="var(--naranja)" />
+            </svg>
+          </Link>
           <nav className="hdr-nav" aria-label={t.navAria}>
             <Link href={href('home')} aria-current={page === 'home' ? 'page' : undefined}>{t.about}</Link>
             <Link href={href('catalog')} aria-current={page === 'catalog' ? 'page' : undefined}>{t.catalog}</Link>
