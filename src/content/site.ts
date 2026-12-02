@@ -10,7 +10,8 @@ export const EUROTECHNOLOGIE_URL = 'https://www.eurotechnologie.co/';
  * guarda cada consulta en una planilla de Google y manda un aviso por mail. Ver docs/formularios/.
  * Mientras sea null, los formularios no envían nada y muestran el aviso de versión de prueba.
  */
-export const FORMS_ENDPOINT: string | null = null;
+export const FORMS_ENDPOINT: string | null =
+  'https://script.google.com/macros/s/AKfycbxejt7nDJU6xqWsaEyY71QtK8QE9xnSJRAB-7yOcyf7KNtUCMij2KdxyLyE_L-bP9Q1fA/exec';
 
 export const CONTACT = {
   email: 'facundo@tecno.build',
