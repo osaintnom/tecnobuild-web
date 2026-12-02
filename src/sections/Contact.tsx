@@ -1,7 +1,7 @@
 'use client';
 import { useRef, useState } from 'react';
 import Link from 'next/link';
-import { CONTACT } from '@/content/site';
+import { CONTACT, whatsappUrl } from '@/content/site';
 import { fieldValue, formsEnabled, sendForm } from '@/lib/forms';
 import { useSelection } from '@/state/selection';
 import { useI18n } from '@/i18n/I18nProvider';
@@ -56,7 +56,9 @@ export function Contact() {
           <div className="q-alt">
             <span>{f.preferWrite}</span>
             <div className="row"><span className="val">{CONTACT.email}</span><button className="copy" type="button" onClick={copyMail}>{f.copyMail}</button></div>
-            <div className="row"><span>{f.whatsapp}</span><span className="val">{CONTACT.whatsapp ?? f.whatsappPending}</span></div>
+            <div className="row"><span>{f.whatsapp}</span>{CONTACT.whatsapp
+              ? <a className="val" href={whatsappUrl(CONTACT.whatsapp)} target="_blank" rel="noopener noreferrer">{CONTACT.whatsapp}</a>
+              : <span className="val">{f.whatsappPending}</span>}</div>
           </div>
         </div>
 

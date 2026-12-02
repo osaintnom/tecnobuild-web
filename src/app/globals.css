@@ -376,6 +376,7 @@ button{font:inherit;color:inherit}
 .q-alt{border-top:1px solid var(--carbon-line);padding-top:20px;display:grid;gap:10px;font-size:.95rem;color:var(--gris-claro)}
 .q-alt .row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .q-alt .val{font-family:var(--mono);font-size:.86rem;color:var(--hueso);user-select:all}
+.q-alt a.val{text-decoration:underline;text-decoration-color:var(--naranja);text-underline-offset:3px;user-select:auto}
 .copy{background:none;border:1px solid var(--carbon-line);color:var(--gris-claro);font:500 var(--mono-xs)/1 var(--mono);letter-spacing:.06em;padding:7px 9px;border-radius:2px;cursor:pointer}
 .copy:hover{border-color:var(--gris)}
 .form{background:var(--carbon-2);border:1px solid var(--carbon-line);padding:clamp(20px,3vw,36px);display:grid;gap:18px}

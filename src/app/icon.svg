@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#1C1C1C"/>
-  <path d="M14 13h36v8H36v24h-8V21H14z" fill="#FAFAF5"/>
-  <rect x="14" y="49" width="36" height="5" fill="#D16B21"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="T.B · TECNO.BUILD">
+  <rect width="100" height="100" rx="18" fill="#1C1C1C"/>
+  <path fill-rule="evenodd" fill="#FAFAF5" d="M8 22H40V31H29V66H19V31H8Z M56 22H78A10.5 10.5 0 0 1 78 43H80A11.5 11.5 0 0 1 80 66H56Z M66 31V39H78A4 4 0 0 0 78 31Z M66 47V57H80A5 5 0 0 0 80 47Z"/>
+  <rect x="43" y="56" width="10" height="10" fill="#D16B21"/>
+  <rect x="8" y="75" width="32" height="4" fill="#D16B21"/>
 </svg>

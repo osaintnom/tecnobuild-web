@@ -73,7 +73,7 @@ export const en: Dict = {
     title: 'Your building’s fit-out, sourced at the factory.',
     lead: (
       <>
-        TECNO.BUILD is part of <EtgLink />, which has been importing computer products for more than twenty years.
+        TECNO.BUILD is part of <EtgLink />, which has been importing computer products since 2001.
         We work with developers and builders.
       </>
     ),
@@ -139,8 +139,8 @@ export const en: Dict = {
         q: 'I haven’t heard of you.',
         a: (
           <>
-            That’s fair: TECNO.BUILD is a new name, launched in mid-2026. But <b>we’ve been importing with <EtgLink /> for more
-            than twenty years, bringing in computer products</b>. Now we’re putting that experience to work in construction, with a clear aim:
+            That’s fair: TECNO.BUILD is a new name, launched in mid-2026. But <b>we’ve been importing with <EtgLink /> since
+            2001, bringing in computer products</b>. Now we’re putting that experience to work in construction, with a clear aim:
             take the work out of finding suppliers and importing, and bring down the cost of building.
             We select the factories, test the samples and deliver <b>excellent-quality fit-out at the best price</b>,
             straight from the source to your site.

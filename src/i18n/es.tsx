@@ -70,7 +70,7 @@ export const es = {
     title: 'Importamos las terminaciones de tu obra.',
     lead: (
       <>
-        TECNO.BUILD es parte de <EtgLink />, un grupo que importa productos de computación hace más de veinte años.
+        TECNO.BUILD es parte de <EtgLink />, un grupo que importa productos de computación desde 2001.
         Trabajamos con desarrolladoras y constructoras.
       </>
     ),
@@ -136,7 +136,7 @@ export const es = {
         q: 'No los conozco.',
         a: (
           <>
-            Es razonable: somos nuevos como marca, TECNO.BUILD arrancó a mediados de 2026. Pero <b>hace más de veinte años que importamos
+            Es razonable: somos nuevos como marca, TECNO.BUILD arrancó a mediados de 2026. Pero <b>desde 2001 importamos
             con <EtgLink />, trayendo productos de computación</b>. Ahora usamos esa experiencia en la obra, con un objetivo:
             simplificar la búsqueda de proveedores y la importación para bajar el costo de construir.
             Elegimos las fábricas, probamos las muestras y te traemos <b>terminaciones de excelente calidad al mejor precio</b>,
