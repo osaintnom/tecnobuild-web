@@ -13,16 +13,20 @@ interface Props {
   onMouseOver?: (e: React.MouseEvent<SVGSVGElement>) => void;
 }
 
+/** Textos del corte en el idioma activo. */
+export function useBuildingText(): BuildingText {
+  const { locale, t: { building: t }, cat: ct } = useI18n();
+  return useMemo(() => locale === 'es' ? BUILDING_ES : {
+    ground: t.ground, floor: t.floor, roof: t.roof, decimal: t.decimal,
+    label: ct.categoria, short: (c) => CORTO_EN[c] ?? ct.categoria(c), amb: (id) => ct.amb(id).corto,
+  }, [locale, t, ct]);
+}
+
 /** Corte técnico del edificio (PB + 7 pisos + azotea). El dibujo sale de lib/building.ts. */
 export const BuildingSVG = forwardRef<SVGSVGElement, Props>(function BuildingSVG({ cat, className = '', onClick, onMouseOver }, ref) {
-  const { locale, t: { building: t }, cat: ct } = useI18n();
-  const svg = useMemo(() => {
-    const tx: BuildingText = locale === 'es' ? BUILDING_ES : {
-      ground: t.ground, floor: t.floor, roof: t.roof, decimal: t.decimal,
-      label: ct.categoria, short: (c) => CORTO_EN[c] ?? ct.categoria(c), amb: (id) => ct.amb(id).corto,
-    };
-    return buildingInner(tx);
-  }, [locale, t, ct]);
+  const { t: { building: t } } = useI18n();
+  const tx = useBuildingText();
+  const svg = useMemo(() => buildingInner(tx), [tx]);
   return (
     <svg
       ref={ref}

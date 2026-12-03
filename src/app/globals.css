@@ -279,7 +279,8 @@ button{font:inherit;color:inherit}
 .bld .hs path{stroke:#5E5D58;stroke-width:1.15;transition:stroke .35s,stroke-width .35s}
 .bld .hs path.f{fill:var(--hueso)}
 .bld .hs path.g{fill:#E4ECEC;fill-opacity:.55}
-.bld .hs path.hit{fill:transparent;stroke:none;pointer-events:all}
+/* Área de clic de cada producto: invisible siempre (antes las reglas de "encendido" le pintaban un recuadro naranja) */
+.bld .hs path.hit{fill:transparent;stroke:none!important;pointer-events:all}
 .bld .room{transition:opacity .45s var(--ease)}
 .bld[data-cat] .room{opacity:.32}
 .bld[data-cat="balcon"] .room[data-cat="balcon"],.bld[data-cat="cocina"] .room[data-cat="cocina"],.bld[data-cat="bano"] .room[data-cat="bano"],.bld[data-cat="vestidor"] .room[data-cat="vestidor"]{opacity:1}
@@ -600,7 +601,40 @@ dialog.sheet::backdrop{background:rgba(28,28,28,.55)}
 :root:not(.pin-on) .showcase .pin-stick{padding-block:88px}
 .sc-grid{height:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
 .sc-stage{display:flex;justify-content:center;height:calc(100svh - var(--hdr) - 48px);max-height:860px;padding:8px 0;background-image:linear-gradient(rgba(173,173,168,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(173,173,168,.16) 1px,transparent 1px);background-size:28px 28px;background-position:center}
-.sc-stage .bld{height:100%;width:auto;max-width:100%}
+.sc-stage .b3d{width:100%;height:100%}
+/* Edificio en 3D (CSS 3D, sin WebGL): una caja por nivel, abierta adelante como una maqueta */
+.b3d{position:relative;perspective:1900px;perspective-origin:50% 45%;overflow:hidden}
+.b3-rig{position:absolute;left:50%;top:50%;width:var(--w);height:var(--h);margin:calc(var(--h) / -2) 0 0 calc(var(--w) / -2);transform-style:preserve-3d;
+  transform:translateY(-2%) scale3d(var(--s,.7),var(--s,.7),var(--s,.7)) rotateX(-7deg) rotateY(var(--ry,-26deg))}
+.b3-rig i,.b3-rig svg,.b3-lv{position:absolute;display:block}
+.b3-fl{position:absolute;left:0;width:var(--w);transform-style:preserve-3d;transition:transform .7s var(--ease)}
+/* La opacidad va en cada cara: en el piso entero aplanaría el 3D */
+.b3-fl>*{transition:opacity .5s var(--ease)}
+.b3-back{left:0;top:0;overflow:hidden;background:#F2F1EB;transform:translateZ(calc(var(--d) / -2))}
+.b3-out{left:var(--w);top:0;overflow:visible}
+.b3-floor{left:0;width:var(--w);height:var(--d);top:calc(var(--fh) - 8px - var(--d) / 2);transform:rotateX(90deg);
+  background:linear-gradient(90deg,rgba(28,28,28,.04) 1px,transparent 1px) 0 0/28px 28px,#E9E7DF}
+.b3-side{top:0;height:100%;width:var(--d);left:calc((var(--w) - var(--d)) / 2);border-bottom:8px solid #CFCEC7}
+.b3-side.l{transform:rotateY(-90deg) translateZ(calc(var(--w) / 2));background:#E6E5DE}
+.b3-side.r{transform:rotateY(90deg) translateZ(calc(var(--w) / 2));
+  background:linear-gradient(90deg,#D8D7D0 0 6px,transparent 6px) 0 0/58px 100%,linear-gradient(#DEDDD6 0 16%,#C9D8D8 16% 74%,#DEDDD6 74%);box-shadow:inset 0 0 0 1px rgba(142,141,135,.55)}
+.b3-edge{left:0;bottom:0;width:var(--w);height:8px;transform:translateZ(calc(var(--d) / 2));border-block:1px solid #8E8D87;
+  background:repeating-linear-gradient(45deg,#C9C8C1 0 1px,#EAE9E2 1px 6px)}
+.b3-col{top:0;bottom:0;width:8px;background:#D6D5CE;box-shadow:inset 0 0 0 1px rgba(142,141,135,.6);transform:translateZ(calc(var(--d) / 2))}
+.b3-col.l{left:0}.b3-col.r{right:0}
+.roof .b3-side,.roof .b3-col{height:26px;top:auto;bottom:0}
+.roof .b3-side.r{background:#DEDDD6}
+.b3-lv{left:-46px;top:50%;margin-top:-8px;font:500 13px/16px var(--mono);color:var(--carbon);transform:translateZ(calc(var(--d) / 2))}
+.b3-ground{left:-160px;top:calc(var(--h) - var(--d) / 2 - 160px);width:calc(var(--w) + 320px);height:calc(var(--d) + 320px);transform:rotateX(90deg);
+  background:linear-gradient(var(--naranja),var(--naranja)) 160px calc(var(--d) + 160px)/var(--w) 2.5px no-repeat,
+    radial-gradient(closest-side,transparent 55%,var(--hueso) 100%),
+    linear-gradient(rgba(142,141,135,.22) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(142,141,135,.22) 1px,transparent 1px) 0 0/28px 28px}
+.b3d .bld .lv{display:none}
+/* Al bajar: los pisos bajan a su lugar uno por uno, con sus productos marcados; el último, con glow */
+.b3d.build .b3-fl:not(.on){transform:translateY(-140px)}
+.b3d.build .b3-fl:not(.on)>*{opacity:0}
+.b3d.build .b3-fl.on .hs path:not(.hit){stroke:var(--naranja);stroke-width:1.5}
+.b3d.build .b3-fl.cur .hs{filter:url(#bglow)}
 .sc-text{display:grid;gap:22px;align-content:center}
 .sc-cats{list-style:none;margin:0;padding:0;border-top:1px solid var(--hueso-line)}
 .sc-cats li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--hueso-line);font-weight:600;color:var(--gris-osc);transition:color .3s}
@@ -608,12 +642,6 @@ dialog.sheet::backdrop{background:rgba(28,28,28,.55)}
 .sc-cats li.on{color:var(--carbon)}
 .sc-cats li.on small{color:var(--naranja-osc)}
 .sc-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
-/* Pisos que todavía no se levantaron */
-.anim .bld.build .fl:not(.on){opacity:.06;transform:translateY(16px)}
-.bld.build .fl{transition:opacity .45s var(--ease),transform .45s var(--ease)}
-/* Cada piso aparece con sus productos marcados; el último agregado, con glow */
-.bld.build .fl.on .hs path{stroke:var(--naranja);stroke-width:1.5}
-.bld.build .fl.cur .hs{filter:url(#bglow)}
 @media (max-width:900px){.sc-grid{grid-template-columns:1fr}.sc-stage{height:400px}}
 /* Mobile: el edificio y la lista de pisos solo están en el catálogo; acá queda el texto y el botón que lleva ahí (30/11/2026) */
 @media (max-width:760px){.showcase .sc-stage,.showcase .sc-cats{display:none}}

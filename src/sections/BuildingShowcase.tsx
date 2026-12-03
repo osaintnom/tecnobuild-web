@@ -4,22 +4,22 @@ import Link from 'next/link';
 import { AMBIENTES, type AmbId } from '@/content/catalog';
 import { useI18n } from '@/i18n/I18nProvider';
 import { floorsLabel } from '@/lib/building';
-import { BuildingSVG } from '@/components/BuildingSVG';
+import { Building3D } from '@/components/Building3D';
 import { ScrollTrigger, useGSAP, gsap, MQ_PIN } from '@/lib/motion';
 
 /**
- * El edificio en quiénes somos: solo para mostrar. Al bajar se arma piso por piso y cada piso
+ * El edificio en quiénes somos, en 3D: solo para mostrar. Al bajar se arma piso por piso y cada piso
  * aparece con sus productos ya marcados (el último, con glow). Invita a armar la cotización en el
  * catálogo, donde es interactivo.
  */
 export function BuildingShowcase() {
   const ref = useRef<HTMLElement>(null);
-  const bldRef = useRef<SVGSVGElement>(null);
+  const bldRef = useRef<HTMLDivElement>(null);
   const [cat, setCat] = useState<AmbId | undefined>();
   const { t: { showcase: t, common, building: tb }, href, cat: ct } = useI18n();
 
   useGSAP(() => {
-    const floors = [...bldRef.current!.querySelectorAll<SVGGElement>('.fl')];
+    const floors = [...bldRef.current!.querySelectorAll<HTMLDivElement>('.b3-fl')];
     const build = (p: number) => {
       // Los pisos se levantan de abajo hacia arriba (la azotea es el último grupo); termina al 85 %
       const k = Math.min(floors.length, Math.floor((p / 0.85) * floors.length + 0.0001));
@@ -31,12 +31,14 @@ export function BuildingShowcase() {
     const mm = gsap.matchMedia();
     mm.add(MQ_PIN, () => {
       bldRef.current!.classList.add('build');
+      // Además, el edificio gira de a poco mientras se arma
+      const turn = (p: number) => bldRef.current?.style.setProperty('--ry', `${-36 + 18 * p}deg`);
       const st = ScrollTrigger.create({
         trigger: ref.current, start: 'top top', end: 'bottom bottom',
-        onUpdate: ({ progress }) => build(progress),
-        onRefresh: ({ progress }) => build(progress),
+        onUpdate: ({ progress }) => { build(progress); turn(progress); },
+        onRefresh: ({ progress }) => { build(progress); turn(progress); },
       });
-      return () => { st.kill(); bldRef.current?.classList.remove('build'); setCat(undefined); };
+      return () => { st.kill(); bldRef.current?.classList.remove('build'); bldRef.current?.style.removeProperty('--ry'); setCat(undefined); };
     });
   }, { scope: ref });
 
@@ -45,7 +47,7 @@ export function BuildingShowcase() {
       <div className="pin-stick">
         <div className="wrap sc-grid">
           <Link className="sc-stage" href={href('catalog')} aria-label={t.stageAria}>
-            <BuildingSVG ref={bldRef} className="up" />
+            <Building3D ref={bldRef} />
           </Link>
           <div className="sc-text">
             <p className="eyebrow">{t.eyebrow}</p>

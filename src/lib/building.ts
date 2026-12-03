@@ -144,30 +144,40 @@ function floorSpots(n: number, fl: number, ce: number): { ctx: string[]; spots: 
   return { ctx, spots };
 }
 
+const DEFS = `<defs><pattern id="bhatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="#C9C8C1" stroke-width="1"/></pattern>` +
+  `<filter id="bglow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b"/>` +
+  `<feFlood flood-color="#E8843C" flood-opacity=".75"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+
+/** Un nivel del corte (0 = PB … 7, 8 = azotea): el grupo .fl, sus rótulos y su cota. */
+function levelMarkup(nivel: number, tx: BuildingText): { g: string; lbl: string; cota: string } {
+  const cota = (y: number, t: string) => `<path d="${L(40, y, 50, y)}"/><text x="36" y="${y + 3.5}" text-anchor="end">${t}</text>`;
+  if (nivel === 8) {
+    const g = `<g class="fl" style="--i:8"><path class="slab" d="${R(W0, 176, W1 - W0, 8)}"/><path class="wall" d="${R(W0, 158, 8, 18)}"/><path class="wall" d="${R(W1 - 8, 158, 8, 18)}"/>` +
+      G([R(404, 122, 96, 38), L(404, 134, 500, 134), L(414, 160, 414, 176), L(490, 160, 490, 176), R(176, 140, 60, 36), L(60, 166, 140, 166), L(80, 158, 80, 176), L(100, 158, 100, 176), L(120, 158, 120, 176)], 'ctx') +
+      `<text class="lv" x="36" y="168" text-anchor="end">${tx.roof}</text></g>`;
+    return { g, lbl: '', cota: cota(176, `+23${tx.decimal}70`) };
+  }
+  const amb = FLOORS.find((f) => f.nivel === nivel)!.amb;
+  const { fl, ce } = level(nivel);
+  const walls = nivel === 0
+    ? `<path class="wall" d="${R(W0, ce, 8, fl - ce)}"/><path class="wall" d="${R(W1 - 8, ce, 8, 20)}"/><path class="wall" d="${R(W1 - 8, ce + 86, 8, 16)}"/>` + G([L(W1 - 4, ce + 20, W1 - 4, ce + 86)], 'glass')
+    : `<path class="wall" d="${R(W0, ce, 8, 84)}"/><path class="wall" d="${R(W1 - 8, ce, 8, 14)}"/><path class="wall" d="${R(W1 - 8, ce + 64, 8, 20)}"/>` + G([L(W1 - 4, ce + 14, W1 - 4, ce + 64), L(W1 - 7, ce + 39, W1 - 1, ce + 39)], 'glass');
+  const { ctx, spots } = floorSpots(nivel, fl, ce);
+  const drawn = spots.map((s) => spot(amb, s, tx));
+  const g = `<g class="fl" style="--i:${nivel}"><path class="slab" d="${R(W0, fl, W1 - W0, 8)}"/>${walls}` +
+    `<g class="room" data-cat="${amb}">${G([L(IN0, ce, IN0, fl), L(IN1, ce, IN1, fl), ...ctx], 'ctx')}${drawn.map((d) => d.g).join('')}</g>` +
+    `<text class="lv" x="36" y="${(ce + fl) / 2 + 4}" text-anchor="end">${floorName(nivel, tx)}</text></g>`;
+  return { g, lbl: drawn.map((d) => d.lbl).join(''), cota: cota(fl, nivel === 0 ? `±0${tx.decimal}00` : '+' + (3.4 + 2.9 * (nivel - 1)).toFixed(2).replace('.', tx.decimal)) };
+}
+
 /** Contenido interno del <svg class="bld">: defs, cotas, pisos, rótulos y llaves por ambiente. */
 export function buildingInner(tx: BuildingText = BUILDING_ES): string {
   labeled.clear();
   let floors = '', labels = '', cotas = '';
-  const cota = (y: number, t: string) => `<path d="${L(40, y, 50, y)}"/><text x="36" y="${y + 3.5}" text-anchor="end">${t}</text>`;
-
-  FLOORS.forEach(({ nivel, amb }) => {
-    const { fl, ce } = level(nivel);
-    const walls = nivel === 0
-      ? `<path class="wall" d="${R(W0, ce, 8, fl - ce)}"/><path class="wall" d="${R(W1 - 8, ce, 8, 20)}"/><path class="wall" d="${R(W1 - 8, ce + 86, 8, 16)}"/>` + G([L(W1 - 4, ce + 20, W1 - 4, ce + 86)], 'glass')
-      : `<path class="wall" d="${R(W0, ce, 8, 84)}"/><path class="wall" d="${R(W1 - 8, ce, 8, 14)}"/><path class="wall" d="${R(W1 - 8, ce + 64, 8, 20)}"/>` + G([L(W1 - 4, ce + 14, W1 - 4, ce + 64), L(W1 - 7, ce + 39, W1 - 1, ce + 39)], 'glass');
-    const { ctx, spots } = floorSpots(nivel, fl, ce);
-    const drawn = spots.map((s) => spot(amb, s, tx));
-    floors += `<g class="fl" style="--i:${nivel}"><path class="slab" d="${R(W0, fl, W1 - W0, 8)}"/>${walls}` +
-      `<g class="room" data-cat="${amb}">${G([L(IN0, ce, IN0, fl), L(IN1, ce, IN1, fl), ...ctx], 'ctx')}${drawn.map((d) => d.g).join('')}</g>` +
-      `<text class="lv" x="36" y="${(ce + fl) / 2 + 4}" text-anchor="end">${floorName(nivel, tx)}</text></g>`;
-    labels += drawn.map((d) => d.lbl).join('');
-    cotas += cota(fl, nivel === 0 ? `±0${tx.decimal}00` : '+' + (3.4 + 2.9 * (nivel - 1)).toFixed(2).replace('.', tx.decimal));
-  });
-
-  floors += `<g class="fl" style="--i:8"><path class="slab" d="${R(W0, 176, W1 - W0, 8)}"/><path class="wall" d="${R(W0, 158, 8, 18)}"/><path class="wall" d="${R(W1 - 8, 158, 8, 18)}"/>` +
-    G([R(404, 122, 96, 38), L(404, 134, 500, 134), L(414, 160, 414, 176), L(490, 160, 490, 176), R(176, 140, 60, 36), L(60, 166, 140, 166), L(80, 158, 80, 176), L(100, 158, 100, 176), L(120, 158, 120, 176)], 'ctx') +
-    `<text class="lv" x="36" y="168" text-anchor="end">${tx.roof}</text></g>`;
-  cotas += cota(176, `+23${tx.decimal}70`);
+  for (let n = 0; n <= 8; n++) {
+    const m = levelMarkup(n, tx);
+    floors += m.g; labels += m.lbl; cotas += m.cota;
+  }
 
   // Llaves laterales: qué pisos ocupa cada ambiente
   let brackets = '';
@@ -184,11 +194,22 @@ export function buildingInner(tx: BuildingText = BUILDING_ES): string {
   for (let x = -10; x < 700; x += 14) hatch += `<path class="hatch" d="${L(x, 958, x + 12, 942)}"/>`;
   const piles = G([L(100, 938, 100, 974), L(310, 938, 310, 974), L(520, 938, 520, 974)], 'ctx');
 
-  const defs = `<defs><pattern id="bhatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="#C9C8C1" stroke-width="1"/></pattern>` +
-    `<filter id="bglow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b"/>` +
-    `<feFlood flood-color="#E8843C" flood-opacity=".75"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  return `${DEFS}${hatch}${piles}<path class="ground" d="${L(-20, 938, 700, 938)}"/><g class="cota">${cotas}</g>${floors}${brackets}${labels}`;
+}
 
-  return `${defs}${hatch}${piles}<path class="ground" d="${L(-20, 938, 700, 938)}"/><g class="cota">${cotas}</g>${floors}${brackets}${labels}`;
+/** Ancho del corte (de muro a muro) y borde derecho del dibujo (el balcón sale de la fachada). */
+export const BLD_X0 = W0, BLD_W = W1 - W0, BLD_X1 = 640;
+
+/** Caja vertical de cada nivel para el edificio en 3D: desde el techo hasta abajo de su losa. */
+export function levelBox(nivel: number): { y0: number; y1: number } {
+  if (nivel === 8) return { y0: 110, y1: 184 };
+  const { fl, ce } = level(nivel);
+  return { y0: ce, y1: fl + 8 };
+}
+
+/** Un solo nivel como contenido de <svg> (sin rótulos ni cotas), para las paredes del edificio en 3D. */
+export function levelInner(nivel: number, tx: BuildingText = BUILDING_ES): string {
+  return `${DEFS}${levelMarkup(nivel, tx).g}`;
 }
 
 /** Pisos de un ambiente, por ejemplo "P2, P3 y P4". */
