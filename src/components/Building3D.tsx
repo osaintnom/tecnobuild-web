@@ -1,8 +1,9 @@
 'use client';
 import { forwardRef, useEffect, useMemo, useRef } from 'react';
-import { BLD_W, BLD_X0, FLOORS, levelBox, levelInner } from '@/lib/building';
+import { BLD_W, FLOORS, levelBox } from '@/lib/building';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useBuildingText } from './BuildingSVG';
+import { Box, sceneItems } from './Building3DScenes';
 import './building3d.css';
 
 /** Medidas en unidades del corte (1 unidad = 1 px antes de escalar). */
@@ -11,25 +12,9 @@ const W = BLD_W, D = 170, SLAB = 8, COL = 12, TOP = 110, BOTTOM = 938;
 type Css = React.CSSProperties & Record<`--${string}`, string | number>;
 
 /**
- * Caja 3D: un contenedor y sus seis caras (<i>). La clase da el material; cada cara lleva su
- * sombreado (.tp arriba, .ft frente, .rt derecha…) para que la luz venga de arriba a la izquierda.
- */
-function Box({ x, y, z = 0, w, h, d, cls, faces = 'ft bk lt rt tp bt' }: {
-  x: number; y: number; z?: number; w: number; h: number; d: number; cls: string; faces?: string;
-}) {
-  const style: Css = { left: x, top: y, width: w, height: h, '--bw': `${w}px`, '--bh': `${h}px`, '--bd': `${d}px`, transform: `translateZ(${z}px)` };
-  return (
-    <b className={`bx ${cls}`} style={style}>
-      {faces.split(' ').map((f) => <i key={f} className={f} />)}
-    </b>
-  );
-}
-
-/**
  * El edificio de quiénes somos en 3D, hecho con CSS 3D (sin WebGL), como una maqueta abierta adelante:
  * losas con espesor, columnas, medianera, fachada vidriada, balcón en voladizo y azotea con tanque.
- * Los productos de cada piso salen del corte (lib/building.ts) y se paran adentro, delante de la pared
- * del fondo, con las mismas clases (.fl, .room, .hs) que el dibujo plano.
+ * Los productos de cada piso son volúmenes (Building3DScenes.tsx) con las categorías del corte.
  */
 export const Building3D = forwardRef<HTMLDivElement, { className?: string }>(function Building3D({ className = '' }, ref) {
   const { t: { building: t } } = useI18n();
@@ -39,7 +24,7 @@ export const Building3D = forwardRef<HTMLDivElement, { className?: string }>(fun
   const levels = useMemo(() => Array.from({ length: 9 }, (_, n) => {
     const { y0, y1 } = levelBox(n);
     return {
-      n, y0, h: y1 - y0, svg: n < 8 ? levelInner(n, tx) : '',
+      n, y0, h: y1 - y0, items: n < 8 ? sceneItems(n, y1 - y0 - SLAB, D) : [],
       amb: FLOORS.find((f) => f.nivel === n)?.amb ?? 'roof',
       name: n === 0 ? tx.ground : n === 8 ? tx.roof : tx.floor(n),
     };
@@ -64,7 +49,7 @@ export const Building3D = forwardRef<HTMLDivElement, { className?: string }>(fun
       <div className="b3-rig" style={{ '--w': `${W}px`, '--h': `${BOTTOM - TOP}px`, '--d': `${D}px` } as Css}>
         <i className="b3-ground" />
         <i className="b3-shadow" />
-        {levels.map(({ n, y0, h, svg, amb, name }) => {
+        {levels.map(({ n, y0, h, items, amb, name }) => {
           const room = h - SLAB; // alto libre del piso
           return (
             <div key={n} className={`b3-fl a-${amb}${n === 8 ? ' roof' : ''}`} data-n={n} style={{ top: y0 - TOP, height: h, '--fh': `${h}px`, '--rh': `${room}px` } as Css}>
@@ -73,8 +58,14 @@ export const Building3D = forwardRef<HTMLDivElement, { className?: string }>(fun
               {n < 8 ? (
                 <>
                   <i className="b3-bk" />
-                  <svg className="bld up b3-prod" viewBox={`${BLD_X0} ${y0} ${W} ${h}`} width={W} height={h} aria-hidden="true"
-                    dangerouslySetInnerHTML={{ __html: svg }} />
+                  {/* Productos en volumen; .room y data-catg como en el corte plano */}
+                  <b className="room" data-cat={amb}>
+                    {items.map((it, i) => (
+                      <b key={i} className={it.catg ? 'hs3' : 'ctx3'} data-catg={it.catg}>
+                        {it.boxes.map((bx, j) => <Box key={j} {...bx} />)}
+                      </b>
+                    ))}
+                  </b>
                   <i className="b3-med" />
                   <i className="b3-fac" />
                   <Box x={0} y={0} z={D / 2 - COL / 2} w={COL} h={room} d={COL} cls="col" faces="ft lt rt" />

@@ -38,9 +38,34 @@
 .b3-bk{left:0;top:0;width:var(--w);height:var(--rh);transform:translateZ(calc(var(--d) / -2));
   background:radial-gradient(ellipse 34% 95% at 28% 0,rgba(255,238,206,.85),rgba(255,238,206,0) 75%),radial-gradient(ellipse 34% 95% at 72% 0,rgba(255,238,206,.85),rgba(255,238,206,0) 75%),linear-gradient(#F3F1EA,#E2DFD6);
   box-shadow:inset 0 -16px 18px -12px rgba(40,30,20,.22),inset 18px 0 22px -16px rgba(40,30,20,.2),inset -18px 0 22px -16px rgba(40,30,20,.2)}
-/* Productos: parados adentro, delante de la pared del fondo, con su sombra */
-.b3-prod{left:0;top:0;overflow:visible;transform:translateZ(calc(var(--d) / -2 + 46px));filter:drop-shadow(9px 7px 5px rgba(40,30,20,.18))}
-.b3-prod .slab,.b3-prod .wall,.b3-prod .glass,.b3-prod .lv,.b3-prod .ctx path:nth-child(-n+2){display:none}
+/* Productos en volumen (Building3DScenes.tsx): cada cara con un filo fino, como el dibujo de línea */
+.b3-fl .room,.hs3,.ctx3{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.room .bx>i{box-shadow:inset 0 0 0 1px rgba(80,78,72,.32)}
+.cab>.ft{background:#F4F2EC}.cab>.tp{background:#F9F8F3}.cab>.rt{background:#DEDCD4}
+.cab2>.ft{background:#EEEBE3}.cab2>.tp{background:#F6F4EE}.cab2>.rt{background:#D9D6CD}
+.door>.ft{background:linear-gradient(90deg,transparent 46%,rgba(80,78,72,.45) 46% 54%,transparent 54%) center 40%/100% 3px no-repeat,#F1EEE7}
+.steel>i{background:linear-gradient(100deg,#D9DDDE,#C3C9CB 45%,#E4E7E8 60%,#BEC4C6)}.steel>.rt{background:#AEB5B7}
+.stone>.tp{background:linear-gradient(115deg,#5E5D58,#4A4945 60%,#5A5954)}.stone>i{background:#4E4D49}
+.sink>.tp{background:radial-gradient(ellipse at 50% 55%,#8F989A,#B9C1C3 70%);box-shadow:inset 0 0 0 1px rgba(60,62,62,.55)!important}
+.drain>.tp{background:repeating-linear-gradient(90deg,#C8CED0 0 3px,#A9B1B3 3px 4px)}
+.sinkw>.tp{background:radial-gradient(ellipse at 50% 55%,#D8DCDC,#F7F7F4 75%);box-shadow:inset 0 0 0 1px rgba(80,82,82,.45)!important}
+.chrome>i{background:linear-gradient(90deg,#E9ECED,#9DA6A8 50%,#DCE1E2)}
+.wire>.ft{background:repeating-linear-gradient(90deg,rgba(110,116,118,.85) 0 1px,transparent 1px 5px),linear-gradient(rgba(110,116,118,.85) 0 1px,transparent 1px calc(100% - 1px),rgba(110,116,118,.85) 0),rgba(235,238,238,.5)}
+.wire>.tp{background:rgba(110,116,118,.5)}
+.carousel>.ft{background:radial-gradient(ellipse 34% 60% at 25% 50%,transparent 60%,rgba(110,116,118,.8) 62% 66%,transparent 68%),radial-gradient(ellipse 34% 60% at 75% 50%,transparent 60%,rgba(110,116,118,.8) 62% 66%,transparent 68%),#F1EEE7}
+.spice>.ft{background:repeating-linear-gradient(transparent 0 7px,rgba(110,116,118,.8) 7px 8px),#ECE9E1}
+.bin>.ft{background:linear-gradient(90deg,#8F8E88,#75746E)}.bin>.rt{background:#65645F}.bin>.tp{background:#5A5954}
+.ceramic>.ft{background:#FBFBF8}.ceramic>.tp{background:#FFFFFD}.ceramic>.rt{background:#E7E7E2}
+.mirror>i{background:linear-gradient(125deg,#EEF4F5 0 20%,#C6D4D6 40%,#E2EBEC 60%,#B5C6C8)}
+.glass3>i{background:linear-gradient(116deg,rgba(255,255,255,.55),rgba(180,205,207,.28) 40%,rgba(255,255,255,.2) 60%,rgba(180,205,207,.38));box-shadow:inset 0 0 0 1px rgba(100,120,122,.6)!important}
+.dark>i{background:#55544F}
+.stair>.ft{background:#E3E1D9}.stair>.tp{background:#EEECE5}.stair>.rt{background:#CFCDC5}
+.rail3>i{background:#77766F}
+.furn>.ft{background:#CDC4B4}.furn>.tp{background:#D9D1C2}.furn>.rt{background:#B8AF9F}
+.wood3>.ft,.wood3>.tp{background:linear-gradient(90deg,#C49A6C,#B48A5D)}.wood3>.rt{background:#9E774E}
+.cloth>i{background:var(--c,#C9BFAE)}
+.cloth.k0{--c:#C9BFAE}.cloth.k1{--c:#8E8D87}.cloth.k2{--c:#E7E1D3}.cloth.k3{--c:#B5A58C}.cloth.k4{--c:#6F7C80}.cloth.k5{--c:#D8CFC0}
+
 /* Medianera (izquierda, se ve de adentro) */
 .b3-med{top:0;height:var(--rh);width:var(--d);left:calc((var(--w) - var(--d)) / 2);transform:rotateY(-90deg) translateZ(calc(var(--w) / 2));
   background:linear-gradient(90deg,rgba(40,30,20,.16),rgba(40,30,20,0) 45%),linear-gradient(#E8E6DF,#DCDAD2)}
@@ -93,8 +118,9 @@
 /* Al bajar: cada piso baja a su lugar con sus productos marcados; el último, con glow */
 .b3d.build .b3-fl:not(.on){transform:translateY(-150px)}
 .b3d.build .b3-fl:not(.on) i,.b3d.build .b3-fl:not(.on) svg,.b3d.build .b3-fl:not(.on) .b3-lv{opacity:0}
-.b3d.build .b3-fl.on .hs path:not(.hit){stroke:var(--naranja);stroke-width:1.5}
-.b3d.build .b3-fl.cur .hs{filter:url(#bglow)}
+/* Productos del piso marcados con filo naranja; los del último piso agregado, además con brillo */
+.b3d.build .b3-fl.on .hs3 .bx>i{box-shadow:inset 0 0 0 1.2px var(--naranja)!important}
+.b3d.build .b3-fl.cur .hs3 .bx>i{box-shadow:inset 0 0 0 1.4px var(--naranja),0 0 7px rgba(232,132,60,.55)!important}
 .b3d.build .b3-fl.on .rail>i,.b3d.build .b3-fl.on .post>i{background:var(--naranja)}
 .b3d.build .b3-fl.cur .rail>i,.b3d.build .b3-fl.cur .post>i{box-shadow:0 0 8px rgba(232,132,60,.8)}
 .b3d.build .b3-fl.on .alero>i{border-color:var(--naranja)}

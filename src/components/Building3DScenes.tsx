@@ -1,0 +1,114 @@
+// Productos de cada piso del edificio en 3D (quiénes somos), armados con cajas.
+// Siguen al corte de lib/building.ts: mismas categorías del catálogo (data-catg) y mismas posiciones en x.
+// Medidas en unidades del corte. x: como en el dibujo (se le resta el borde del muro); b: altura desde el
+// piso; z: distancia desde la pared del fondo.
+import { BLD_X0 } from '@/lib/building';
+
+type Css = React.CSSProperties & Record<`--${string}`, string | number>;
+
+export interface BoxProps {
+  x: number; y: number; z?: number; w: number; h: number; d: number; cls: string; faces?: string;
+  /** Giro en el plano del frente (grados), desde el borde izquierdo: pasamanos. */
+  rz?: number;
+}
+
+/** Caja 3D: un contenedor y sus caras (<i>). La clase da el material. */
+export function Box({ x, y, z = 0, w, h, d, cls, faces = 'ft bk lt rt tp bt', rz }: BoxProps) {
+  const style: Css = {
+    left: x, top: y, width: w, height: h, '--bw': `${w}px`, '--bh': `${h}px`, '--bd': `${d}px`,
+    transform: `translateZ(${z}px)${rz ? ` rotateZ(${rz}deg)` : ''}`, ...(rz ? { transformOrigin: '0 50%' } : {}),
+  };
+  return (
+    <b className={`bx ${cls}`} style={style}>
+      {faces.split(' ').map((f) => <i key={f} className={f} />)}
+    </b>
+  );
+}
+
+const FACES = 'ft rt tp';
+
+/** Arma las cajas de un piso: P(x, b, w, h, d, cls, desdeElFondo). */
+function maker(F: number, D: number) {
+  return (x: number, b: number, w: number, h: number, d: number, cls: string, back = 0, faces = FACES): BoxProps => ({
+    x: x - BLD_X0, y: F - b - h, z: -D / 2 + back + d / 2, w, h, d, cls, faces,
+  });
+}
+
+interface Item { catg?: string; boxes: BoxProps[] }
+
+/** Productos (y el mobiliario de contexto) de un nivel. F: alto libre del piso; D: profundidad. */
+export function sceneItems(n: number, F: number, D: number): Item[] {
+  const P = maker(F, D);
+  const it: Item[] = [];
+  switch (n) {
+    case 0: { // Hall: escalera con pasamanos y puerta de vidrio corrediza
+      // Escalones como en el corte: cada uno sube 17 y avanza 28; el último llega a la losa
+      it.push({ catg: 'Escaleras', boxes: [...Array.from({ length: 5 }, (_, i) => P(108 + 28 * i, 0, 28, 17 * (i + 1), 62, 'stair', 0)), P(248, 0, 14, 102, 62, 'stair', 0)] });
+      it.push({ catg: 'Pasamanos y accesorios', boxes: [
+        { ...P(92, 0, 178, 3, 3, 'rail3', 64, 'ft tp rt'), y: 896 - 828, rz: -30.6 },
+        ...([[108, 17], [164, 51], [220, 85]] as const).map(([x, b]) => P(x, b, 3, 26, 3, 'rail3', 64, 'ft rt')),
+      ] });
+      it.push({ catg: 'Herrajes de puertas de vidrio y corredizas', boxes: [
+        P(400, 80, 120, 4, 6, 'dark', 0, 'ft tp rt'),
+        P(404, 0, 56, 80, 3, 'glass3', 1, 'ft rt'), P(452, 0, 56, 78, 3, 'glass3', 6, 'ft rt'),
+        P(414, 80, 6, 6, 8, 'dark', 0), P(494, 80, 6, 6, 8, 'dark', 0),
+      ] });
+      it.push({ boxes: [P(330, 0, 46, 30, 26, 'cab', 70)] }); // mostrador de recepción
+      break;
+    }
+    case 1: { // Balcón: adentro, un sillón (la baranda y el deck están afuera, en Building3D)
+      it.push({ boxes: [P(100, 0, 80, 14, 36, 'furn', 6), P(100, 14, 80, 20, 8, 'furn', 6), P(100, 14, 8, 8, 36, 'furn', 6), P(172, 14, 8, 8, 36, 'furn', 6)] });
+      it.push({ boxes: [P(220, 0, 30, 12, 30, 'wood3', 50)] }); // mesa ratona
+      break;
+    }
+    case 2: { // Cocina: bajo mesada, mesada de acero con bacha y escurridor, grifería y canastos
+      it.push({ boxes: [P(152, 0, 266, 30, 42, 'cab', 0)] });
+      it.push({ catg: 'Mesadas de acero', boxes: [P(150, 30, 270, 4, 46, 'steel', 0)] });
+      it.push({ catg: 'Bachas con escurridor', boxes: [P(224, 33.5, 36, 1, 30, 'sink', 6, 'tp'), P(266, 34, 34, 1, 30, 'drain', 6, 'tp')] });
+      it.push({ catg: 'Grifería de cocina', boxes: [P(242, 34, 4, 22, 4, 'chrome', 4, 'ft rt tp'), P(242, 52, 14, 3, 4, 'chrome', 4, 'ft rt tp')] });
+      it.push({ catg: 'Canastos bajo mesada', boxes: [P(332, 16, 80, 10, 4, 'wire', 42, 'ft tp'), P(332, 3, 80, 10, 4, 'wire', 42, 'ft tp')] });
+      it.push({ boxes: [P(150, 56, 120, 22, 26, 'cab', 0)] }); // alacena de contexto
+      break;
+    }
+    case 3: { // Cocina: alacenas, columna extraíble y despensero
+      it.push({ boxes: [P(152, 0, 200, 30, 42, 'cab', 0), P(150, 30, 204, 4, 46, 'stone', 0)] });
+      it.push({ catg: 'Alacenas', boxes: [P(150, 38, 150, 24, 28, 'cab2', 0), P(150, 38, 74, 24, 1, 'door', 28, 'ft'), P(226, 38, 74, 24, 1, 'door', 28, 'ft')] });
+      it.push({ catg: 'Columnas y laterales extraíbles', boxes: [P(372, 0, 32, 78, 46, 'cab2', 0), ...[0, 1, 2, 3].map((i) => P(376, 8 + i * 18, 24, 12, 3, 'wire', 46, 'ft tp'))] });
+      it.push({ catg: 'Despenseros', boxes: [P(414, 0, 50, 78, 46, 'cab2', 0), ...[0, 1, 2, 3].map((i) => P(420, 8 + i * 18, 38, 12, 3, 'wire', 46, 'ft tp'))] });
+      break;
+    }
+    case 4: { // Lavadero y bajo mesada: esquinero, especiero, cestos y pileta de lavar
+      it.push({ boxes: [P(152, 0, 166, 30, 42, 'cab', 0), P(150, 30, 170, 4, 46, 'stone', 0)] });
+      it.push({ catg: 'Esquineros', boxes: [P(156, 3, 76, 24, 3, 'carousel', 42, 'ft')] });
+      it.push({ catg: 'Especieros', boxes: [P(240, 2, 18, 26, 3, 'spice', 42, 'ft tp')] });
+      it.push({ catg: 'Cestos de residuos', boxes: [P(268, 0, 20, 22, 22, 'bin', 46), P(292, 0, 20, 22, 22, 'bin', 46)] });
+      it.push({ catg: 'Lavadero', boxes: [P(430, 28, 70, 22, 40, 'ceramic', 0), P(436, 49.5, 58, 1, 30, 'sinkw', 5, 'tp'), P(432, 0, 4, 28, 4, 'chrome', 4), P(494, 0, 4, 28, 4, 'chrome', 4), P(432, 0, 4, 28, 4, 'chrome', 32), P(494, 0, 4, 28, 4, 'chrome', 32)] });
+      break;
+    }
+    case 5: { // Baño: vanitory con bacha y grifería, espejo e inodoro
+      it.push({ boxes: [P(248, 40, 44, 26, 2, 'mirror', 0, 'ft rt'), P(470, 0, 22, 14, 30, 'ceramic', 6), P(468, 14, 26, 16, 8, 'ceramic', 0)] });
+      it.push({ catg: 'Bachas de baño', boxes: [P(238, 22, 64, 18, 40, 'cab2', 0), P(240, 40, 60, 6, 34, 'ceramic', 2), P(250, 45.5, 40, 1, 22, 'sinkw', 8, 'tp')] });
+      it.push({ catg: 'Grifería de baño', boxes: [P(268, 46, 4, 12, 4, 'chrome', 4, 'ft rt tp'), P(268, 55, 10, 3, 4, 'chrome', 4, 'ft rt tp')] });
+      break;
+    }
+    case 6: { // Baño: ducha con mampara y herrajes
+      it.push({ boxes: [P(228, 0, 68, 4, 64, 'ceramic', 0), P(256, 60, 10, 3, 14, 'chrome', 0, 'ft tp')] });
+      it.push({ catg: 'Mamparas de baño', boxes: [P(230, 4, 64, 72, 2, 'glass3', 62, 'ft'), P(294, 4, 2, 72, 62, 'glass3', 0, 'rt'), P(230, 74, 66, 2, 64, 'chrome', 0, 'ft tp')] });
+      it.push({ catg: 'Herrajes de mampara', boxes: [P(228, 56, 6, 10, 5, 'chrome', 60), P(228, 12, 6, 10, 5, 'chrome', 60)] });
+      break;
+    }
+    case 7: { // Vestidor: barral con ropa, estantes, canastos y cajonera
+      const x0 = 150, d = 48;
+      const b: BoxProps[] = [P(x0, 0, 300, 78, 2, 'cab2', 0, 'ft'), P(x0, 76, 300, 2, d, 'cab2', 0, 'ft tp'), P(x0, 0, 300, 3, d, 'cab2', 0, 'ft tp')];
+      [0, 100, 200, 298].forEach((dx) => b.push(P(x0 + dx, 0, 2, 78, d, 'cab2', 0, 'ft rt')));
+      b.push(P(x0 + 6, 62, 90, 2, 2, 'chrome', 24, 'ft tp'));
+      ['#C9BFAE', '#8E8D87', '#E7E1D3', '#B5A58C', '#6F7C80', '#D8CFC0'].forEach((c, i) => b.push({ ...P(x0 + 12 + i * 14, 30, 8, 30, 28, 'cloth', 10, 'ft rt'), cls: `cloth k${i}` }));
+      for (let y = 14; y < 74; y += 16) b.push(P(x0 + 102, y, 96, 2, d, 'cab2', 0, 'ft tp'));
+      b.push(P(x0 + 206, 58, 88, 12, 3, 'wire', d - 3, 'ft tp'), P(x0 + 206, 42, 88, 12, 3, 'wire', d - 3, 'ft tp'));
+      for (let y = 4; y < 36; y += 9) b.push(P(x0 + 204, y, 92, 8, 2, 'door', d - 2, 'ft'));
+      it.push({ catg: 'Vestidor', boxes: b });
+      break;
+    }
+  }
+  return it;
+}
