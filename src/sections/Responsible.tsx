@@ -37,10 +37,15 @@ export function Responsible() {
     const mm = gsap.matchMedia();
     // Desktop: la convergencia se dibuja mientras la sección queda fijada.
     mm.add(MQ_PIN, () => {
+      // Arranca en el estado de la posición actual (antes de la sección: separados). Sin esto, la
+      // primera vez se veía ya unido hasta entrar, porque onUpdate solo corre cuando cambia el avance.
+      const at = (progress: number) => draw(clamp((progress - 0.06) / 0.72));
       const st = ScrollTrigger.create({
         trigger: ref.current, start: 'top top', end: 'bottom bottom',
-        onUpdate: ({ progress }) => draw(clamp((progress - 0.06) / 0.72)),
+        onUpdate: ({ progress }) => at(progress),
+        onRefresh: ({ progress }) => at(progress),
       });
+      at(st.progress);
       return () => { st.kill(); draw(1); };
     });
     // Mobile: se dibuja al cruzar la pantalla, sin fijar.

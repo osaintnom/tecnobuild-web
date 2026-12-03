@@ -51,16 +51,19 @@ export function Origin() {
 
     // Llegada: la línea baja y se vuelve el suelo.
     mm.add(MQ_ANIM, () => {
+      const line = (p: number) => {
+        arrive.style.setProperty('--pv', clamp(p * 1.7).toFixed(3));
+        arrive.style.setProperty('--ph', clamp(p * 1.7 - 0.7).toFixed(3));
+      };
       const st = ScrollTrigger.create({
         trigger: arrive,
         start: 'top bottom',
         end: () => `+=${arrive.offsetHeight + innerHeight * 0.15}`,
         invalidateOnRefresh: true,
-        onUpdate: ({ progress: p }) => {
-          arrive.style.setProperty('--pv', clamp(p * 1.7).toFixed(3));
-          arrive.style.setProperty('--ph', clamp(p * 1.7 - 0.7).toFixed(3));
-        },
+        onUpdate: ({ progress }) => line(progress),
+        onRefresh: ({ progress }) => line(progress),
       });
+      line(st.progress); // desde la posición actual, no dibujada de entrada
       return () => { st.kill(); arrive.style.removeProperty('--pv'); arrive.style.removeProperty('--ph'); };
     });
   }, { scope });

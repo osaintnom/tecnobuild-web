@@ -1,0 +1,100 @@
+/* Edificio en 3D de quiénes somos (src/components/Building3D.tsx). CSS 3D, sin WebGL.
+   Luz de arriba a la izquierda: caras de arriba claras, frentes medios, caras derechas más oscuras. */
+
+.b3d{position:relative;perspective:1900px;perspective-origin:50% 45%;overflow:hidden}
+.b3-rig{position:absolute;left:50%;top:50%;width:var(--w);height:var(--h);margin:calc(var(--h) / -2) 0 0 calc(var(--w) / -2);transform-style:preserve-3d;
+  transform:translateY(-1%) scale3d(var(--s,.7),var(--s,.7),var(--s,.7)) rotateX(-8deg) rotateY(var(--ry,-26deg))}
+.b3-rig i,.b3-rig svg,.b3-lv{position:absolute;display:block;pointer-events:none}
+.b3-rig svg{pointer-events:auto}
+.b3-fl,.bx,.b3-bal,.b3-alero{position:absolute;transform-style:preserve-3d}
+.b3-fl{left:0;width:var(--w);transition:transform .8s var(--ease)}
+.b3-bal,.b3-alero{width:0;height:0}
+/* La opacidad va en cada cara: en un contenedor aplanaría el 3D */
+.b3-fl i,.b3-fl svg,.b3-lv{transition:opacity .5s var(--ease),background-color .4s,box-shadow .4s}
+
+/* Caja genérica: seis caras */
+.bx>i{left:0;top:0;width:var(--bw);height:var(--bh)}
+.bx>.ft{transform:translateZ(calc(var(--bd) / 2))}
+.bx>.bk{transform:rotateY(180deg) translateZ(calc(var(--bd) / 2))}
+.bx>.rt,.bx>.lt{width:var(--bd);left:calc((var(--bw) - var(--bd)) / 2)}
+.bx>.rt{transform:rotateY(90deg) translateZ(calc(var(--bw) / 2))}
+.bx>.lt{transform:rotateY(-90deg) translateZ(calc(var(--bw) / 2))}
+.bx>.tp,.bx>.bt{height:var(--bd);top:calc(var(--bd) / -2)}
+.bx>.tp{transform:rotateX(90deg)}
+.bx>.bt{top:calc(var(--bh) - var(--bd) / 2);transform:rotateX(-90deg)}
+
+/* Losas: canto de hormigón; arriba el solado de cada ambiente; abajo el cielorraso con luz */
+.slab>.ft,.slab>.bk,.slab>.lt{background:#D7D5CD;box-shadow:inset 0 1px 0 #ECEAE3,inset 0 -1px 0 #A9A7A0}
+.slab>.rt{background:#C9C7BF;box-shadow:inset 0 -1px 0 #A09E97}
+.slab>.tp{background:#E4E1D8}
+.slab>.bt{background:radial-gradient(ellipse 16% 34% at 28% 50%,#FFF6E2 0,rgba(255,246,226,0) 100%),radial-gradient(ellipse 16% 34% at 72% 50%,#FFF6E2 0,rgba(255,246,226,0) 100%),#E7E5DE}
+.a-balcon .slab>.tp{background:linear-gradient(90deg,rgba(120,116,106,.22) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(rgba(120,116,106,.22) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#D9D5CB,#E2DED4)}
+.a-cocina .slab>.tp{background:linear-gradient(90deg,rgba(120,116,106,.16) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(rgba(120,116,106,.16) 1px,transparent 1px) 0 0/30px 30px,#ECE8DF}
+.a-bano .slab>.tp{background:linear-gradient(90deg,rgba(110,128,128,.18) 1px,transparent 1px) 0 0/15px 15px,linear-gradient(rgba(110,128,128,.18) 1px,transparent 1px) 0 0/15px 15px,#E3EAE9}
+.a-vestidor .slab>.tp{background:repeating-linear-gradient(90deg,rgba(90,60,30,.18) 0 1px,transparent 1px 26px),linear-gradient(90deg,#CFAE84,#C4A177 50%,#CDAA80)}
+.roof .slab>.tp{background:radial-gradient(rgba(90,88,80,.16) 1px,transparent 1.4px) 0 0/7px 7px,#CFCDC4}
+
+/* Interior: pared del fondo con luz cálida desde el techo y sombra en los rincones */
+.b3-bk{left:0;top:0;width:var(--w);height:var(--rh);transform:translateZ(calc(var(--d) / -2));
+  background:radial-gradient(ellipse 34% 95% at 28% 0,rgba(255,238,206,.85),rgba(255,238,206,0) 75%),radial-gradient(ellipse 34% 95% at 72% 0,rgba(255,238,206,.85),rgba(255,238,206,0) 75%),linear-gradient(#F3F1EA,#E2DFD6);
+  box-shadow:inset 0 -16px 18px -12px rgba(40,30,20,.22),inset 18px 0 22px -16px rgba(40,30,20,.2),inset -18px 0 22px -16px rgba(40,30,20,.2)}
+/* Productos: parados adentro, delante de la pared del fondo, con su sombra */
+.b3-prod{left:0;top:0;overflow:visible;transform:translateZ(calc(var(--d) / -2 + 46px));filter:drop-shadow(9px 7px 5px rgba(40,30,20,.18))}
+.b3-prod .slab,.b3-prod .wall,.b3-prod .glass,.b3-prod .lv,.b3-prod .ctx path:nth-child(-n+2){display:none}
+/* Medianera (izquierda, se ve de adentro) */
+.b3-med{top:0;height:var(--rh);width:var(--d);left:calc((var(--w) - var(--d)) / 2);transform:rotateY(-90deg) translateZ(calc(var(--w) / 2));
+  background:linear-gradient(90deg,rgba(40,30,20,.16),rgba(40,30,20,0) 45%),linear-gradient(#E8E6DF,#DCDAD2)}
+/* Fachada vidriada (derecha): carpintería, parasol de losa y reflejos */
+.b3-fac{top:0;height:var(--rh);width:var(--d);left:calc((var(--w) - var(--d)) / 2);transform:rotateY(90deg) translateZ(calc(var(--w) / 2 - 1px));
+  background:linear-gradient(90deg,#55544F 0 3px,transparent 3px) 0 0/43px 100%,
+    linear-gradient(#55544F 0 4px,transparent 4px calc(100% - 4px),#55544F calc(100% - 4px)),
+    linear-gradient(transparent 62%,rgba(85,84,79,.9) 62% calc(62% + 2px),transparent 0),
+    linear-gradient(116deg,rgba(255,255,255,.55) 0 12%,rgba(255,255,255,0) 24% 50%,rgba(255,255,255,.3) 56%,rgba(255,255,255,0) 68%),
+    linear-gradient(#8FA7AB,#BCCDCF 55%,#A4B8BA)}
+.a-balcon[data-n="0"] .b3-fac{background:linear-gradient(90deg,#55544F 0 3px,transparent 3px) 0 0/56px 100%,linear-gradient(#55544F 0 4px,transparent 4px calc(100% - 4px),#55544F calc(100% - 4px)),
+  linear-gradient(116deg,rgba(255,255,255,.6) 0 14%,rgba(255,255,255,0) 26% 50%,rgba(255,255,255,.32) 56%,rgba(255,255,255,0) 70%),linear-gradient(#93ABAF,#C3D2D3 55%,#A9BCBE)}
+/* Columnas de hormigón */
+.col>.ft{background:#DCDAD2;box-shadow:inset 0 0 0 1px rgba(150,148,140,.35)}
+.col>.lt{background:#D2D0C8}
+.col>.rt{background:#C3C1B9}
+
+/* Azotea: parapeto, sala de máquinas y tanque */
+.par>.ft,.par>.bk{background:#DAD8D0}.par>.lt,.par>.rt{background:#C9C7BF}.par>.tp{background:#ECEAE3}
+.sm>.ft{background:#D9D7CF}.sm>.rt{background:#C5C3BB}.sm>.tp{background:#E6E4DC}
+.tank>.ft{background:linear-gradient(90deg,#C3CBCC,#9BA7A9)}.tank>.rt{background:#8D999B}.tank>.tp{background:#D3D9DA}
+
+/* Balcón: losa en voladizo, deck de madera y baranda de vidrio */
+.deck>.tp{background:repeating-linear-gradient(0deg,#B98F61 0 12px,#A27A50 12px 13px)}
+.deck>.ft,.deck>.bk{background:#D7D5CD}.deck>.rt{background:#C6C4BC}.deck>.bt{background:#CFCDC5}
+.b3-bal .gl{top:-35px;height:35px;border:1px solid rgba(110,130,132,.55);
+  background:linear-gradient(116deg,rgba(255,255,255,.6),rgba(180,205,207,.3) 38%,rgba(255,255,255,.22) 58%,rgba(180,205,207,.42))}
+.b3-bal .gl.f,.b3-bal .gl.b{left:0;width:70px}
+.b3-bal .gl.f{transform:translateZ(68px)}
+.b3-bal .gl.b{transform:translateZ(-68px)}
+.b3-bal .gl.s{left:0;width:136px;transform:translateX(0) rotateY(90deg)}
+.rail>i,.post>i{background:#77766F}
+.rail>.tp{background:#9A9992}
+/* Alero de vidrio con tensores */
+.alero>i{background:rgba(170,196,199,.55);border:1px solid rgba(100,120,122,.6)}
+.b3-alero .tie{left:0;top:-30px;width:72px;height:2px;background:#6B6A64;transform-origin:0 50%}
+.b3-alero .tie.f{transform:translateZ(55px) rotate(24.8deg)}
+.b3-alero .tie.b{transform:translateZ(-55px) rotate(24.8deg)}
+
+/* Terreno: vereda con juntas, sombra del edificio y la línea naranja de la marca al frente */
+.b3-ground{left:-170px;top:calc(var(--h) - var(--d) / 2 - 170px);width:calc(var(--w) + 340px);height:calc(var(--d) + 340px);transform:rotateX(90deg);
+  background:linear-gradient(var(--naranja),var(--naranja)) 170px calc(var(--d) + 172px)/var(--w) 2.5px no-repeat,
+    radial-gradient(closest-side,rgba(250,250,245,0) 50%,var(--hueso) 100%),
+    linear-gradient(rgba(142,141,135,.24) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,rgba(142,141,135,.24) 1px,transparent 1px) 0 0/34px 34px,#ECEAE3}
+.b3-shadow{left:-10px;top:calc(var(--h) - var(--d) / 2 - 40px);width:calc(var(--w) + 110px);height:calc(var(--d) + 80px);transform:rotateX(90deg) translateZ(1px);
+  background:radial-gradient(ellipse 50% 50% at 52% 46%,rgba(45,36,26,.3),rgba(45,36,26,0) 100%)}
+
+.b3-lv{left:-48px;top:50%;margin-top:-8px;font:500 13px/16px var(--mono);color:var(--carbon);transform:translateZ(calc(var(--d) / 2))}
+
+/* Al bajar: cada piso baja a su lugar con sus productos marcados; el último, con glow */
+.b3d.build .b3-fl:not(.on){transform:translateY(-150px)}
+.b3d.build .b3-fl:not(.on) i,.b3d.build .b3-fl:not(.on) svg,.b3d.build .b3-fl:not(.on) .b3-lv{opacity:0}
+.b3d.build .b3-fl.on .hs path:not(.hit){stroke:var(--naranja);stroke-width:1.5}
+.b3d.build .b3-fl.cur .hs{filter:url(#bglow)}
+.b3d.build .b3-fl.on .rail>i,.b3d.build .b3-fl.on .post>i{background:var(--naranja)}
+.b3d.build .b3-fl.cur .rail>i,.b3d.build .b3-fl.cur .post>i{box-shadow:0 0 8px rgba(232,132,60,.8)}
+.b3d.build .b3-fl.on .alero>i{border-color:var(--naranja)}
