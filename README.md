@@ -1,7 +1,7 @@
 # TECNO.BUILD — sitio web
 
 Sitio en Next.js + TypeScript, con GSAP/ScrollTrigger y Lenis. Dos páginas: **quiénes somos** (`/`) y **catálogo** (`/catalogo/`, edificio interactivo, grilla filtrable y cotización), en español y en inglés (`/en/`, `/en/catalog/`).
-Contexto, tono y decisiones del proyecto: ver [`CLAUDE.md`](CLAUDE.md).
+Reglas del proyecto: [`CLAUDE.md`](CLAUDE.md). Detalle por tema: `docs/`.
 
 ## Trabajar en local
 
@@ -48,4 +48,4 @@ Genera `src/content/catalogo.json` y `public/catalogo/modelos/*.json`. Fotos opc
 
 ## Pendientes
 
-Catálogo 2026 real, backend del formulario, número de WhatsApp, logo en vector, fotos, medidas y detalles de modelos en inglés (columnas en el maestro).
+Ver [`CLAUDE.md`](CLAUDE.md).

@@ -7,3 +7,6 @@ next-env.d.ts
 .DS_Store
 # El maestro tiene datos internos (proveedor, costos): nunca va al repo público
 data/*.xlsx
+
+# Notas internas y archivos personales: el repo es público
+CLAUDE.local.md
