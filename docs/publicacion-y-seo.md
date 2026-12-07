@@ -7,3 +7,5 @@
 - **Archivos:** `src/app/robots.ts`, `src/app/sitemap.ts`, favicon `src/app/icon.svg` + `apple-icon.png`, imagen para compartir `og.png` por idioma (`src/lib/og.tsx`; baja las fuentes de Google Fonts en el build), JSON-LD en `src/components/StructuredData.tsx` (Organization con Eurotechnologie como `parentOrganization`, `foundingDate`, WebSite y FAQPage desde «Tus dudas»).
 - Página o pregunta nueva → sumarla al sitemap o al schema.
 - Revisión de diseño y SEO: `revision/2026-11-26-revision-diseno-seo.md`.
+- **Asistentes de IA:** `src/app/llms.txt/route.ts` genera `llms.txt` en el build desde «Tus dudas» y el catálogo. Los datos de la empresa están escritos ahí: si cambia un hecho, actualizarlo.
+- **Títulos de página:** llevan las palabras por las que se busca (importación, terminaciones, rubros), no la tagline. Las páginas de familia comparten su foto y el catálogo publica la lista de familias en el JSON-LD.

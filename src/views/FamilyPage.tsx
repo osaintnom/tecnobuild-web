@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { OG_SIZE } from '@/lib/og';
 import { familyAlternates, familyPath, LOCALES, ROUTES, type Locale } from '@/i18n/config';
 import { I18nProvider } from '@/i18n/I18nProvider';
 import { catalogText } from '@/i18n/catalog-text';
@@ -18,7 +19,7 @@ import { Toast } from '@/components/Toast';
 import { Footer } from '@/components/Footer';
 import { ModelPreview } from '@/components/ModelPreview';
 import { FamilyActions } from '@/components/FamilyActions';
-import { JsonLd } from '@/components/StructuredData';
+import { JsonLd, siteNodes } from '@/components/StructuredData';
 import './family.css';
 
 // Página propia de cada familia del catálogo, generada en el build: así buscadores y asistentes de IA
@@ -46,10 +47,24 @@ export function familyMetadata(locale: Locale, slug: string): Metadata {
   const t = dict(locale).family;
   const ct = catalogText(locale);
   const tr = ct.fam(f);
+  const title = t.metaTitle(tr.nombre, ct.categoria(f.categoria));
+  const description = t.metaDesc(tr.descripcion ?? '', f.modelos);
   return {
-    title: t.metaTitle(tr.nombre, ct.categoria(f.categoria)),
-    description: t.metaDesc(tr.descripcion ?? '', f.modelos),
+    title,
+    description,
     alternates: familyAlternates(locale, f.codigo),
+    // Al compartir, la foto del producto; sin foto, la imagen general del sitio.
+    openGraph: {
+      type: 'website',
+      siteName: 'TECNO.BUILD',
+      locale: dict(locale).meta.ogLocale,
+      url: familyPath(locale, f.codigo),
+      title,
+      description,
+      images: f.foto
+        ? [{ url: f.foto, alt: tr.nombre }]
+        : [{ url: locale === 'en' ? '/en/og.png' : '/og.png', ...OG_SIZE, alt: tr.nombre }],
+    },
   };
 }
 
@@ -90,6 +105,7 @@ export function FamilyPage({ locale, slug }: { locale: Locale; slug: string }) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
+      ...siteNodes(locale),
       {
         '@type': 'ItemPage',
         url: SITE_URL + familyPath(locale, f.codigo),

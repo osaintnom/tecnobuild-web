@@ -9,10 +9,10 @@ const pl = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : man
 
 export const en: Dict = {
   meta: {
-    homeTitle: 'TECNO.BUILD · Built with the world.',
+    homeTitle: 'Imported building fit-out for Argentina · TECNO.BUILD',
     homeDesc: 'Imported fit-out for developers and builders: flooring, doors, kitchens and bathrooms. Sourced at the factory and shipped direct. Optional installation across Greater Buenos Aires.',
-    catalogTitle: 'Catalog · TECNO.BUILD',
-    catalogDesc: 'Specify the fit-out for your building floor by floor, configure each product and request a quote.',
+    catalogTitle: 'Catalog: sinks, faucets, hardware, shower enclosures and railings · TECNO.BUILD',
+    catalogDesc: 'Sinks, faucets, kitchen and closet hardware, shower enclosures and railings, shipped direct from the factory. Configure each model and request a quote.',
     ogLocale: 'en_US',
   },
 

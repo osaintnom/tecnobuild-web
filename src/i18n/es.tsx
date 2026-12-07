@@ -6,10 +6,10 @@ const pl = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : man
 
 export const es = {
   meta: {
-    homeTitle: 'TECNO.BUILD · Construimos con el mundo.',
-    homeDesc: 'Terminaciones de edificios: pisos y revestimientos, puertas, cocinas y baños. Elegimos en origen e importamos directo de fábrica. Instalación opcional en el AMBA.',
-    catalogTitle: 'Catálogo · TECNO.BUILD',
-    catalogDesc: 'Elegí las terminaciones de tu obra sobre el corte del edificio, configuralas y pedí tu cotización.',
+    homeTitle: 'Importación de terminaciones de obra en Argentina · TECNO.BUILD',
+    homeDesc: 'Importamos directo de fábrica terminaciones para desarrolladoras y constructoras: pisos y revestimientos, puertas, cocinas y baños. Instalación opcional en el AMBA.',
+    catalogTitle: 'Catálogo: bachas, grifería, herrajes, mamparas y barandas · TECNO.BUILD',
+    catalogDesc: 'Bachas, grifería, herrajes de cocina y vestidor, mamparas y barandas importados directo de fábrica. Configurá cada modelo y pedí tu cotización.',
     ogLocale: 'es_AR',
   },
 
