@@ -1,5 +1,6 @@
 'use client';
-import { forwardRef, useEffect, useMemo, useRef } from 'react';
+import { forwardRef, memo, useEffect, useMemo, useRef } from 'react';
+import Link from 'next/link';
 import { BLD_W, FLOORS, levelBox } from '@/lib/building';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useBuildingText } from './BuildingSVG';
@@ -16,7 +17,20 @@ type Css = React.CSSProperties & Record<`--${string}`, string | number>;
  * losas con espesor, columnas, medianera, fachada vidriada, balcón en voladizo y azotea con tanque.
  * Los productos de cada piso son volúmenes (Building3DScenes.tsx) con las categorías del corte.
  */
-export const Building3D = forwardRef<HTMLDivElement, { className?: string }>(function Building3D({ className = '' }, ref) {
+interface Props {
+  className?: string;
+  /** Si está, cada producto es un enlace a su categoría en el catálogo (filtrada con ?cat=, ya en los resultados). */
+  catalogHref?: string;
+}
+
+/** Producto: enlace a su categoría, o grupo sin enlace. Fuera del orden de tabulación: el botón de la sección lleva al catálogo. */
+function Product({ catg, catalogHref, children }: { catg: string; catalogHref?: string; children: React.ReactNode }) {
+  return catalogHref
+    ? <Link className="hs3" href={`${catalogHref}?cat=${encodeURIComponent(catg)}#cat-results`} data-catg={catg} tabIndex={-1} prefetch={false}>{children}</Link>
+    : <b className="hs3" data-catg={catg}>{children}</b>;
+}
+
+export const Building3D = memo(forwardRef<HTMLDivElement, Props>(function Building3D({ className = '', catalogHref }, ref) {
   const { t: { building: t } } = useI18n();
   const tx = useBuildingText();
   const stage = useRef<HTMLDivElement>(null);
@@ -44,7 +58,7 @@ export const Building3D = forwardRef<HTMLDivElement, { className?: string }>(fun
   }, []);
 
   return (
-    <div className={`b3d ${className}`} role="img" aria-label={t.aria}
+    <div className={`b3d${catalogHref ? ' links' : ''} ${className}`} role="img" aria-label={t.aria}
       ref={(el) => { stage.current = el; if (typeof ref === 'function') ref(el); else if (ref) ref.current = el; }}>
       <div className="b3-rig" style={{ '--w': `${W}px`, '--h': `${BOTTOM - TOP}px`, '--d': `${D}px` } as Css}>
         <i className="b3-ground" />
@@ -60,11 +74,9 @@ export const Building3D = forwardRef<HTMLDivElement, { className?: string }>(fun
                   <i className="b3-bk" />
                   {/* Productos en volumen; .room y data-catg como en el corte plano */}
                   <b className="room" data-cat={amb}>
-                    {items.map((it, i) => (
-                      <b key={i} className={it.catg ? 'hs3' : 'ctx3'} data-catg={it.catg}>
-                        {it.boxes.map((bx, j) => <Box key={j} {...bx} />)}
-                      </b>
-                    ))}
+                    {items.map((it, i) => it.catg
+                      ? <Product key={i} catg={it.catg} catalogHref={catalogHref}>{it.boxes.map((bx, j) => <Box key={j} {...bx} />)}</Product>
+                      : <b key={i} className="ctx3">{it.boxes.map((bx, j) => <Box key={j} {...bx} />)}</b>)}
                   </b>
                   <i className="b3-med" />
                   <i className="b3-fac" />
@@ -86,21 +98,21 @@ export const Building3D = forwardRef<HTMLDivElement, { className?: string }>(fun
               )}
               {n === 1 && (
                 /* Balcón en voladizo sobre la fachada: losa con deck de madera y baranda de vidrio con pasamanos */
-                <b className="b3-bal" style={{ left: W, top: room } as Css}>
+                <b className="b3-bal" style={{ left: W, top: room } as Css}><Product catg="Barandas de vidrio" catalogHref={catalogHref}>
                   <Box x={0} y={0} w={70} h={SLAB} d={140} cls="deck" faces="ft rt bk tp bt" />
                   <i className="gl f" /><i className="gl b" /><i className="gl s" />
                   <Box x={0} y={-38} z={70 - 2} w={70} h={3} d={4} cls="rail" faces="ft tp rt" />
                   <Box x={0} y={-38} z={-70 + 2} w={70} h={3} d={4} cls="rail" faces="ft tp rt" />
                   <Box x={68} y={-38} w={4} h={3} d={140} cls="rail" faces="ft tp rt" />
                   {[-70, -23, 23, 70].map((z) => <Box key={z} x={66} y={-38} z={z === 70 ? 68 : z === -70 ? -68 : z} w={4} h={38} d={4} cls="post" faces="ft rt" />)}
-                </b>
+                </Product></b>
               )}
               {n === 0 && (
                 /* Alero de vidrio sobre el acceso, con tensores */
-                <b className="b3-alero" style={{ left: W, top: 24 } as Css}>
+                <b className="b3-alero" style={{ left: W, top: 24 } as Css}><Product catg="Fachadas y aleros de vidrio" catalogHref={catalogHref}>
                   <Box x={0} y={0} w={60} h={3} d={130} cls="alero" faces="ft rt tp bt" />
                   <i className="tie f" /><i className="tie b" />
-                </b>
+                </Product></b>
               )}
               <span className="b3-lv" aria-hidden="true">{name}</span>
             </div>
@@ -109,4 +121,4 @@ export const Building3D = forwardRef<HTMLDivElement, { className?: string }>(fun
       </div>
     </div>
   );
-});
+}));

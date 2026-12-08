@@ -116,7 +116,6 @@ export const es = {
   },
 
   showcase: {
-    stageAria: 'Abrir el catálogo para armar tu cotización',
     eyebrow: 'Catálogo',
     title: 'Tu edificio, piso por piso.',
     lead: 'En el catálogo elegís cada terminación sobre el corte del edificio, la configurás y la sumás a tu cotización.',

@@ -36,9 +36,23 @@ function maker(F: number, D: number) {
 
 interface Item { catg?: string; boxes: BoxProps[] }
 
+/** Decoración (no es producto): plantas, alfombras, luces, cuadros, revestimientos y electrodomésticos. */
+function decor(P: ReturnType<typeof maker>, F: number) {
+  return {
+    /** Maceta con follaje; b: altura de apoyo (piso o mesada). */
+    plant: (x: number, back: number, h = 28, b = 0) => [
+      P(x, b, 12, 10, 12, 'pot', back), P(x - 5, b + 9, 22, h * 0.55, 22, 'leaf', back - 5), P(x - 1, b + 8 + h * 0.5, 14, h * 0.5, 14, 'leaf2', back - 1),
+    ],
+    rug: (x: number, w: number, d: number, back: number, cls = 'rug') => P(x, 0, w, 1, d, cls, back, 'tp'),
+    /** Panel sobre la pared del fondo: cuadro, revestimiento o espejo. Hasta media altura: más arriba lo tapa la losa del piso de arriba. */
+    wall: (x: number, b: number, w: number, h: number, cls: string) => P(x, b, w, h, 1, cls, 0.5, 'ft'),
+  };
+}
+
 /** Productos (y el mobiliario de contexto) de un nivel. F: alto libre del piso; D: profundidad. */
 export function sceneItems(n: number, F: number, D: number): Item[] {
   const P = maker(F, D);
+  const dc = decor(P, F);
   const it: Item[] = [];
   switch (n) {
     case 0: { // Hall: escalera con pasamanos y puerta de vidrio corrediza
@@ -53,12 +67,23 @@ export function sceneItems(n: number, F: number, D: number): Item[] {
         P(404, 0, 56, 80, 3, 'glass3', 1, 'ft rt'), P(452, 0, 56, 78, 3, 'glass3', 6, 'ft rt'),
         P(414, 80, 6, 6, 8, 'dark', 0), P(494, 80, 6, 6, 8, 'dark', 0),
       ] });
-      it.push({ boxes: [P(330, 0, 46, 30, 26, 'cab', 70)] }); // mostrador de recepción
+      it.push({ boxes: [P(330, 0, 46, 30, 26, 'cab', 70), P(328, 30, 50, 2, 28, 'wood3', 69)] }); // mostrador de recepción
+      it.push({ boxes: [
+        dc.wall(296, 32, 64, 26, 'art'), dc.wall(366, 34, 16, 20, 'art2'),
+        dc.rug(300, 100, 44, 104, 'rug'), ...dc.plant(536, 24, 34),
+      ] });
       break;
     }
     case 1: { // Balcón: adentro, un sillón (la baranda y el deck están afuera, en Building3D)
       it.push({ boxes: [P(100, 0, 80, 14, 36, 'furn', 6), P(100, 14, 80, 20, 8, 'furn', 6), P(100, 14, 8, 8, 36, 'furn', 6), P(172, 14, 8, 8, 36, 'furn', 6)] });
       it.push({ boxes: [P(220, 0, 30, 12, 30, 'wood3', 50)] }); // mesa ratona
+      it.push({ boxes: [
+        dc.rug(86, 190, 76, 34),
+        P(118, 34, 10, 8, 4, 'cushion', 10), P(152, 34, 10, 8, 4, 'cushion k1', 10),
+        P(196, 0, 10, 2, 10, 'dark', 10), P(200, 2, 2, 54, 2, 'dark', 14, 'ft rt'), P(194, 56, 14, 11, 14, 'shadeL', 8),
+        P(320, 0, 110, 22, 22, 'wood3', 0), P(334, 22, 8, 12, 8, 'vase', 6), P(394, 22, 22, 3, 14, 'book', 4),
+        ...dc.plant(470, 22, 34), dc.wall(334, 24, 82, 18, 'art'),
+      ] });
       break;
     }
     case 2: { // Cocina: bajo mesada, mesada de acero con bacha y escurridor, grifería y canastos
@@ -68,6 +93,10 @@ export function sceneItems(n: number, F: number, D: number): Item[] {
       it.push({ catg: 'Grifería de cocina', boxes: [P(242, 34, 4, 22, 4, 'chrome', 4, 'ft rt tp'), P(242, 52, 14, 3, 4, 'chrome', 4, 'ft rt tp')] });
       it.push({ catg: 'Canastos bajo mesada', boxes: [P(332, 16, 80, 10, 4, 'wire', 42, 'ft tp'), P(332, 3, 80, 10, 4, 'wire', 42, 'ft tp')] });
       it.push({ boxes: [P(150, 56, 120, 22, 26, 'cab', 0)] }); // alacena de contexto
+      it.push({ boxes: [
+        dc.wall(150, 34, 270, 22, 'tile'), P(440, 0, 36, 78, 44, 'fridge', 0),
+        ...dc.plant(396, 6, 14, 34), dc.rug(180, 200, 22, 64, 'runner'),
+      ] });
       break;
     }
     case 3: { // Cocina: alacenas, columna extraíble y despensero
@@ -75,6 +104,10 @@ export function sceneItems(n: number, F: number, D: number): Item[] {
       it.push({ catg: 'Alacenas', boxes: [P(150, 38, 150, 24, 28, 'cab2', 0), P(150, 38, 74, 24, 1, 'door', 28, 'ft'), P(226, 38, 74, 24, 1, 'door', 28, 'ft')] });
       it.push({ catg: 'Columnas y laterales extraíbles', boxes: [P(372, 0, 32, 78, 46, 'cab2', 0), ...[0, 1, 2, 3].map((i) => P(376, 8 + i * 18, 24, 12, 3, 'wire', 46, 'ft tp'))] });
       it.push({ catg: 'Despenseros', boxes: [P(414, 0, 50, 78, 46, 'cab2', 0), ...[0, 1, 2, 3].map((i) => P(420, 8 + i * 18, 38, 12, 3, 'wire', 46, 'ft tp'))] });
+      it.push({ boxes: [
+        P(476, 0, 36, 78, 44, 'fridge', 0), P(310, 34, 20, 4, 12, 'board', 6), P(190, 34, 12, 3, 12, 'bowl', 8),
+        dc.rug(170, 170, 22, 62, 'runner'),
+      ] });
       break;
     }
     case 4: { // Lavadero y bajo mesada: esquinero, especiero, cestos y pileta de lavar
@@ -82,17 +115,32 @@ export function sceneItems(n: number, F: number, D: number): Item[] {
       it.push({ catg: 'Esquineros', boxes: [P(156, 3, 76, 24, 3, 'carousel', 42, 'ft')] });
       it.push({ catg: 'Especieros', boxes: [P(240, 2, 18, 26, 3, 'spice', 42, 'ft tp')] });
       it.push({ catg: 'Cestos de residuos', boxes: [P(268, 0, 20, 22, 22, 'bin', 46), P(292, 0, 20, 22, 22, 'bin', 46)] });
+      it.push({ boxes: [
+        dc.wall(150, 34, 170, 22, 'tile'), P(334, 0, 38, 42, 40, 'washer', 2),
+        P(430, 64, 70, 2, 18, 'cab2', 0), P(436, 66, 8, 12, 6, 'bottle', 4), P(448, 66, 8, 9, 6, 'bottle k1', 4), P(478, 66, 14, 8, 10, 'basket', 3),
+        P(516, 0, 24, 16, 18, 'basket', 40), ...dc.plant(200, 8, 12, 34),
+      ] });
       it.push({ catg: 'Lavadero', boxes: [P(430, 28, 70, 22, 40, 'ceramic', 0), P(436, 49.5, 58, 1, 30, 'sinkw', 5, 'tp'), P(432, 0, 4, 28, 4, 'chrome', 4), P(494, 0, 4, 28, 4, 'chrome', 4), P(432, 0, 4, 28, 4, 'chrome', 32), P(494, 0, 4, 28, 4, 'chrome', 32)] });
       break;
     }
     case 5: { // Baño: vanitory con bacha y grifería, espejo e inodoro
-      it.push({ boxes: [P(248, 40, 44, 26, 2, 'mirror', 0, 'ft rt'), P(470, 0, 22, 14, 30, 'ceramic', 6), P(468, 14, 26, 16, 8, 'ceramic', 0)] });
+      it.push({ boxes: [
+        dc.wall(150, 0, 380, 50, 'tileB'),
+        P(248, 40, 44, 26, 2, 'mirror', 1, 'ft rt'), P(470, 0, 22, 14, 30, 'ceramic', 6), P(468, 14, 26, 16, 8, 'ceramic', 0),
+        P(350, 0, 90, 24, 42, 'ceramic', 1), P(356, 23.5, 78, 1, 30, 'water', 7, 'tp'), P(392, 24, 4, 12, 4, 'chrome', 2, 'ft rt tp'),
+        P(318, 30, 14, 22, 3, 'towel', 1, 'ft rt'), dc.rug(250, 40, 18, 52, 'mat'), ...dc.plant(186, 18, 26),
+      ] });
       it.push({ catg: 'Bachas de baño', boxes: [P(238, 22, 64, 18, 40, 'cab2', 0), P(240, 40, 60, 6, 34, 'ceramic', 2), P(250, 45.5, 40, 1, 22, 'sinkw', 8, 'tp')] });
       it.push({ catg: 'Grifería de baño', boxes: [P(268, 46, 4, 12, 4, 'chrome', 4, 'ft rt tp'), P(268, 55, 10, 3, 4, 'chrome', 4, 'ft rt tp')] });
       break;
     }
     case 6: { // Baño: ducha con mampara y herrajes
-      it.push({ boxes: [P(228, 0, 68, 4, 64, 'ceramic', 0), P(256, 60, 10, 3, 14, 'chrome', 0, 'ft tp')] });
+      it.push({ boxes: [
+        dc.wall(220, 4, 84, 76, 'tileB'), P(228, 0, 68, 4, 64, 'ceramic', 0), P(256, 60, 10, 3, 14, 'chrome', 1, 'ft tp'),
+        P(330, 46, 34, 2, 3, 'chrome', 1, 'ft tp'), P(334, 26, 26, 20, 3, 'towel k1', 2, 'ft rt'),
+        P(390, 0, 54, 14, 20, 'wood3', 12), P(398, 14, 12, 4, 10, 'towel', 16),
+        dc.rug(236, 54, 18, 70, 'mat'), ...dc.plant(480, 18, 32),
+      ] });
       it.push({ catg: 'Mamparas de baño', boxes: [P(230, 4, 64, 72, 2, 'glass3', 62, 'ft'), P(294, 4, 2, 72, 62, 'glass3', 0, 'rt'), P(230, 74, 66, 2, 64, 'chrome', 0, 'ft tp')] });
       it.push({ catg: 'Herrajes de mampara', boxes: [P(228, 56, 6, 10, 5, 'chrome', 60), P(228, 12, 6, 10, 5, 'chrome', 60)] });
       break;
@@ -107,6 +155,10 @@ export function sceneItems(n: number, F: number, D: number): Item[] {
       b.push(P(x0 + 206, 58, 88, 12, 3, 'wire', d - 3, 'ft tp'), P(x0 + 206, 42, 88, 12, 3, 'wire', d - 3, 'ft tp'));
       for (let y = 4; y < 36; y += 9) b.push(P(x0 + 204, y, 92, 8, 2, 'door', d - 2, 'ft'));
       it.push({ catg: 'Vestidor', boxes: b });
+      it.push({ boxes: [
+        dc.rug(190, 220, 54, 62, 'rugV'), P(276, 0, 44, 14, 24, 'furn', 84), P(486, 0, 26, 72, 3, 'mirror', 24, 'ft rt'),
+        ...dc.plant(100, 24, 32),
+      ] });
       break;
     }
   }

@@ -119,7 +119,6 @@ export const en: Dict = {
   },
 
   showcase: {
-    stageAria: 'Open the catalog to build your quote',
     eyebrow: 'Catalog',
     title: 'Your building, floor by floor.',
     lead: 'In the catalog you pick each product on a section of the building, configure it and add it to your quote.',

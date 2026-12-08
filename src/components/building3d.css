@@ -124,3 +124,39 @@
 .b3d.build .b3-fl.on .rail>i,.b3d.build .b3-fl.on .post>i{background:var(--naranja)}
 .b3d.build .b3-fl.cur .rail>i,.b3d.build .b3-fl.cur .post>i{box-shadow:0 0 8px rgba(232,132,60,.8)}
 .b3d.build .b3-fl.on .alero>i{border-color:var(--naranja)}
+
+/* Decoración de los pisos (no son productos) */
+.pot>.ft{background:linear-gradient(90deg,#B86A43,#A35B38)}.pot>.rt{background:#8A4C2F}.pot>.tp{background:#5B4632}
+.leaf>i{background:radial-gradient(circle at 30% 30%,#7E9C6E,#5C7B52 60%,#4B6644)}.leaf>.rt{background:#46613F}
+.leaf2>i{background:radial-gradient(circle at 40% 30%,#91AD7E,#6A8A5C 70%)}.leaf2>.rt{background:#55744B}
+.shadeL>.ft{background:#F3E6CC;box-shadow:0 0 18px 4px rgba(255,220,160,.6)!important}.shadeL>.rt{background:#E2D2B2}.shadeL>.tp{background:#FBF2DE}
+.rug>.tp{background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 2px,transparent 2px 14px),linear-gradient(90deg,#B9AE98,#C7BCA6 50%,#B4A993);box-shadow:inset 0 0 0 3px #A39780!important}
+.rugV>.tp{background:radial-gradient(ellipse at center,#D9CFC0,#C5B9A5);box-shadow:inset 0 0 0 4px #B3A690!important}
+.runner>.tp{background:repeating-linear-gradient(90deg,#8E9A96 0 6px,#A9B3AF 6px 12px);box-shadow:inset 0 0 0 2px #7C8884!important}
+.mat>.tp{background:repeating-linear-gradient(90deg,#E9EEEE 0 3px,#D6DEDE 3px 6px);box-shadow:inset 0 0 0 1px #BFC9C9!important}
+.art>.ft{background:radial-gradient(circle at 70% 35%,#D9A066 0 16%,transparent 17%),linear-gradient(160deg,#E7DCC8 0 55%,#8E9C93 55% 75%,#5F6E69 75%);box-shadow:inset 0 0 0 2px #3A3935,0 3px 6px rgba(40,30,20,.18)!important}
+.art2>.ft{background:linear-gradient(90deg,#EFE7D8 0 40%,#C9B79A 40% 60%,#EFE7D8 60%);box-shadow:inset 0 0 0 2px #8E7A5A!important}
+.tile>.ft{background:linear-gradient(90deg,rgba(150,146,136,.35) 1px,transparent 1px) 0 0/12px 6px,linear-gradient(rgba(150,146,136,.35) 1px,transparent 1px) 0 0/12px 6px,#F1EFE9}
+.tileB>.ft{background:linear-gradient(90deg,rgba(110,128,128,.28) 1px,transparent 1px) 0 0/14px 14px,linear-gradient(rgba(110,128,128,.28) 1px,transparent 1px) 0 0/14px 14px,#E6EDEC}
+.room .tile>i,.room .tileB>i{box-shadow:none!important}
+.fridge>.ft{background:linear-gradient(transparent 36%,rgba(80,84,86,.5) 36% calc(36% + 1px),transparent 0),linear-gradient(90deg,transparent 84%,#8D9597 84% 88%,transparent 88%) 0 10%/100% 22% no-repeat,linear-gradient(100deg,#E1E5E6,#CBD1D3 50%,#E6E9EA)}
+.fridge>.rt{background:#B3BBBD}.fridge>.tp{background:#D8DDDE}
+.washer>.ft{background:radial-gradient(circle at 50% 58%,#B9C6C8 0 26%,#8C9799 27% 31%,transparent 32%),linear-gradient(transparent 18%,rgba(80,84,86,.3) 18% calc(18% + 1px),transparent 0),#F7F7F4}
+.washer>.rt{background:#DEDFDB}.washer>.tp{background:#FBFBF9}
+.towel>i{background:repeating-linear-gradient(#E8DFCF 0 4px,#DDD2BF 4px 5px)}.towel.k1>i{background:repeating-linear-gradient(#B9C7C4 0 4px,#A8B7B3 4px 5px)}
+.water>.tp{background:linear-gradient(115deg,#CFE0E2,#B3CBCE 50%,#D9E7E8)}
+.cushion>i{background:#D8C3A2}.cushion.k1>i{background:#9AA7A3}
+.vase>i{background:linear-gradient(90deg,#3E4A47,#2E3735)}.book>i{background:linear-gradient(90deg,#B05A3C 0 30%,#E1D6C3 30% 60%,#5F6E69 60%)}
+.board>i{background:#C49A6C}.bowl>i{background:#E9E4DA}
+.bottle>i{background:#7FA6B0}.bottle.k1>i{background:#E6CF8C}
+.basket>.ft{background:repeating-linear-gradient(45deg,#C9AE85 0 3px,#B3976D 3px 5px)}.basket>.rt{background:#A88C63}.basket>.tp{background:#7E6A4C}
+
+/* Productos clickeables (sección quiénes somos): un tono naranja suave siempre; al pasar, más fuerte y con brillo */
+.b3d.links .hs3{cursor:pointer}
+.b3d.links .hs3 i{pointer-events:auto}
+.b3d.links.build .b3-fl:not(.on) .hs3 i{pointer-events:none}
+.b3d .hs3 .bx>i{box-shadow:inset 0 0 0 1.2px var(--naranja),inset 0 0 0 999px rgba(209,107,33,.06)!important}
+.b3d.build .b3-fl.on .hs3 .bx>i{box-shadow:inset 0 0 0 1.2px var(--naranja),inset 0 0 0 999px rgba(209,107,33,.06)!important}
+.b3d.build .b3-fl.cur .hs3 .bx>i{box-shadow:inset 0 0 0 1.4px var(--naranja),inset 0 0 0 999px rgba(209,107,33,.1),0 0 7px rgba(232,132,60,.55)!important}
+.b3d.links .b3-fl .hs3:hover .bx>i,.b3d.links .b3-fl .hs3:hover>i{box-shadow:inset 0 0 0 1.8px var(--naranja),inset 0 0 0 999px rgba(209,107,33,.26),0 0 12px rgba(232,132,60,.75)!important}
+.b3d.links .b3-fl .hs3:hover .rail>i,.b3d.links .b3-fl .hs3:hover .post>i{background:var(--naranja-osc,#A9520F)}

@@ -1,6 +1,7 @@
 'use client';
 import { useRef, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { AMBIENTES, type AmbId } from '@/content/catalog';
 import { useI18n } from '@/i18n/I18nProvider';
 import { floorsLabel } from '@/lib/building';
@@ -16,7 +17,17 @@ export function BuildingShowcase() {
   const ref = useRef<HTMLElement>(null);
   const bldRef = useRef<HTMLDivElement>(null);
   const [cat, setCat] = useState<AmbId | undefined>();
+  const [tip, setTip] = useState<{ text: string; x: number; y: number } | null>(null);
+  const router = useRouter();
   const { t: { showcase: t, common, building: tb }, href, cat: ct } = useI18n();
+
+  /** Rótulo que sigue al puntero sobre un producto. */
+  function onMove(e: React.PointerEvent<HTMLDivElement>) {
+    const el = (e.target as Element).closest<HTMLElement>('.hs3[data-catg]');
+    if (!el) { setTip(null); return; }
+    const r = e.currentTarget.getBoundingClientRect();
+    setTip({ text: ct.categoria(el.dataset.catg!), x: e.clientX - r.left, y: e.clientY - r.top });
+  }
 
   useGSAP(() => {
     const floors = [...bldRef.current!.querySelectorAll<HTMLDivElement>('.b3-fl')];
@@ -46,9 +57,12 @@ export function BuildingShowcase() {
     <section className="pin showcase" id="edificio" data-tone="light" data-ch="edificio" style={{ '--pin-h': '200vh' } as React.CSSProperties} ref={ref}>
       <div className="pin-stick">
         <div className="wrap sc-grid">
-          <Link className="sc-stage" href={href('catalog')} aria-label={t.stageAria}>
-            <Building3D ref={bldRef} />
-          </Link>
+          {/* Fuera de los productos, el edificio lleva al catálogo; con teclado, el botón de la sección */}
+          <div className="sc-stage" onPointerMove={onMove} onPointerLeave={() => setTip(null)}
+            onClick={(e) => { if (!(e.target as Element).closest('a')) router.push(href('catalog')); }}>
+            <Building3D ref={bldRef} catalogHref={href('catalog')} />
+            {tip && <span className="sc-tip" style={{ left: tip.x, top: tip.y }} aria-hidden="true">{tip.text}<b>→</b></span>}
+          </div>
           <div className="sc-text">
             <p className="eyebrow">{t.eyebrow}</p>
             <h2 className="h2">{t.title}</h2>

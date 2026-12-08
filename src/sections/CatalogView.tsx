@@ -58,6 +58,14 @@ export function CatalogView() {
 
   useEffect(() => setLimit(PAGE), [filtro, color, ancho, query]);
 
+  // ?cat=<categoría> (desde el edificio de quiénes somos): llega con esa categoría filtrada
+  useEffect(() => {
+    const catg = new URLSearchParams(location.search).get('cat');
+    const f = catg ? FAMILIAS.find((x) => x.categoria === catg) : undefined;
+    if (f) setFiltro({ rubro: f.rubro, categoria: f.categoria });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
 
   // Ambiente encendido en el corte: el filtrado, o el único ambiente de la categoría o rubro elegido
   const activeAmb: AmbId | undefined = useMemo(() => {
