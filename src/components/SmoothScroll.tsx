@@ -6,6 +6,12 @@ import { setLenis } from '@/lib/smooth';
 
 const MQ_WIDE = '(min-width: 900px)';
 
+// Para distinguir la navegación entre páginas (por un enlace) de la primera carga y de Atrás/Adelante,
+// donde el navegador ya deja el scroll donde corresponde.
+let loaded = false;
+let historyNav = false;
+if (typeof window !== 'undefined') window.addEventListener('popstate', () => { historyNav = true; });
+
 /**
  * Modos globales y scroll suave:
  * - html.pin-on → tramos fijados (desktop sin "reducir movimiento")
@@ -39,6 +45,14 @@ export function SmoothScroll() {
       ScrollTrigger.refresh();
     }
     apply();
+    // Al llegar por un enlace, la página empieza arriba (o en su ancla): si no, hereda el scroll de la anterior.
+    if (loaded && !historyNav) {
+      const anchor = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+      ScrollTrigger.clearScrollMemory();
+      window.scrollTo({ top: anchor ? anchor.getBoundingClientRect().top + window.scrollY - 64 : 0, behavior: 'instant' });
+    }
+    loaded = true;
+    historyNav = false;
     [mqReduce, mqPin, mqWide].forEach((m) => m.addEventListener('change', apply));
     // Las fuentes cambian alturas: recalcular los tramos cuando terminan de cargar.
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
