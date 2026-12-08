@@ -602,6 +602,7 @@ dialog.sheet::backdrop{background:rgba(28,28,28,.55)}
 .sc-grid{height:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
 .sc-stage{display:flex;justify-content:center;height:calc(100svh - var(--hdr) - 48px);max-height:860px;padding:8px 0;background-image:linear-gradient(rgba(173,173,168,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(173,173,168,.16) 1px,transparent 1px);background-size:28px 28px;background-position:center}
 .sc-stage .b3d{width:100%;height:100%}
+.sc-stage .b3gl{width:100%!important;height:100%!important}
 .sc-stage{position:relative;cursor:pointer}
 .sc-tip{position:absolute;z-index:2;transform:translate(14px,-130%);pointer-events:none;white-space:nowrap;padding:6px 10px;background:var(--carbon);color:var(--hueso);font:500 var(--mono-xs,12px)/1.2 var(--mono);letter-spacing:.04em;border-left:2px solid var(--naranja)}
 .sc-tip b{margin-left:8px;color:var(--naranja)}
