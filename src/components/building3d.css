@@ -27,6 +27,7 @@
 .slab>.ft,.slab>.bk,.slab>.lt{background:#D7D5CD;box-shadow:inset 0 1px 0 #ECEAE3,inset 0 -1px 0 #A9A7A0}
 .slab>.rt{background:#C9C7BF;box-shadow:inset 0 -1px 0 #A09E97}
 .slab>.tp{background:#E4E1D8}
+.b3-fl:not(.roof) .slab>.tp{box-shadow:inset 0 0 46px rgba(40,30,20,.2),inset -110px 0 90px -60px rgba(255,251,240,.7)}
 .slab>.bt{background:radial-gradient(ellipse 16% 34% at 28% 50%,#FFF6E2 0,rgba(255,246,226,0) 100%),radial-gradient(ellipse 16% 34% at 72% 50%,#FFF6E2 0,rgba(255,246,226,0) 100%),#E7E5DE}
 .a-balcon .slab>.tp{background:linear-gradient(90deg,rgba(120,116,106,.22) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(rgba(120,116,106,.22) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#D9D5CB,#E2DED4)}
 .a-cocina .slab>.tp{background:linear-gradient(90deg,rgba(120,116,106,.16) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(rgba(120,116,106,.16) 1px,transparent 1px) 0 0/30px 30px,#ECE8DF}
@@ -37,10 +38,26 @@
 /* Interior: pared del fondo con luz cálida desde el techo y sombra en los rincones */
 .b3-bk{left:0;top:0;width:var(--w);height:var(--rh);transform:translateZ(calc(var(--d) / -2));
   background:radial-gradient(ellipse 34% 95% at 28% 0,rgba(255,238,206,.85),rgba(255,238,206,0) 75%),radial-gradient(ellipse 34% 95% at 72% 0,rgba(255,238,206,.85),rgba(255,238,206,0) 75%),linear-gradient(#F3F1EA,#E2DFD6);
-  box-shadow:inset 0 -16px 18px -12px rgba(40,30,20,.22),inset 18px 0 22px -16px rgba(40,30,20,.2),inset -18px 0 22px -16px rgba(40,30,20,.2)}
-/* Productos en volumen (Building3DScenes.tsx): cada cara con un filo fino, como el dibujo de línea */
+  box-shadow:inset 0 18px 22px -14px rgba(40,30,20,.26),inset 0 -18px 20px -12px rgba(40,30,20,.24),inset 22px 0 26px -16px rgba(40,30,20,.24),inset -70px 0 70px -40px rgba(255,251,240,.75)}
+/* Volúmenes (Building3DScenes.tsx): sin contorno; sombreado suave por cara (frente con filo de luz arriba y
+   oclusión abajo, laterales en sombra, tapas más claras), como luz de ambiente */
 .b3-fl .room,.hs3,.ctx3{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
-.room .bx>i{box-shadow:inset 0 0 0 1px rgba(80,78,72,.32)}
+.room .bx>.ft,.room .bx>.bk{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 999px rgba(30,24,18,.03),inset 0 -14px 16px -12px rgba(40,30,20,.32)}
+.room .bx>.rt,.room .bx>.lt{box-shadow:inset 0 0 0 999px rgba(30,24,18,.17),inset 0 -12px 14px -12px rgba(40,30,20,.3)}
+.room .bx>.tp{box-shadow:inset 0 0 0 999px rgba(255,255,255,.1),inset 0 0 0 .5px rgba(255,255,255,.5)}
+.room .bx>.bt{box-shadow:inset 0 0 0 999px rgba(30,24,18,.12)}
+/* Sombras de contacto en el piso y en la pared del fondo */
+/* Sin filter ni border-radius: en 3D, Chrome deja de dibujarlas */
+.room .cs{background:radial-gradient(ellipse 52% 58% at 50% 48%,rgba(40,30,18,.42) 70%,rgba(40,30,18,0))}
+.room .ws{background:radial-gradient(ellipse 50% 50% at 45% 55%,rgba(40,30,18,.2) 60%,rgba(40,30,18,0))}
+/* Formas más suaves: follaje redondeado, macetas, tapizados y sanitarios con cantos */
+.leaf>i,.leaf2>i{border-radius:46%}
+.leaf>i{background:radial-gradient(circle at 32% 28%,#8FAE7E,#5C7B52 55%,#41593A)!important}
+.leaf2>i{background:radial-gradient(circle at 35% 25%,#A3BF90,#6A8A5C 60%,#4E6A44)!important}
+.pot>i{border-radius:2px 2px 5px 5px}
+.furn>i,.cushion>i{border-radius:4px}
+.ceramic>i,.washer>i,.fridge>i,.bin>i{border-radius:2.5px}
+.wood3>i,.cab>i,.cab2>i{border-radius:1px}
 .cab>.ft{background:#F4F2EC}.cab>.tp{background:#F9F8F3}.cab>.rt{background:#DEDCD4}
 .cab2>.ft{background:#EEEBE3}.cab2>.tp{background:#F6F4EE}.cab2>.rt{background:#D9D6CD}
 .door>.ft{background:linear-gradient(90deg,transparent 46%,rgba(80,78,72,.45) 46% 54%,transparent 54%) center 40%/100% 3px no-repeat,#F1EEE7}

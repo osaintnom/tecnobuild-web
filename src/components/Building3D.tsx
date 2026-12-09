@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { BLD_W, FLOORS, levelBox } from '@/lib/building';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useBuildingText } from './BuildingSVG';
-import { Box, sceneItems } from './Building3DScenes';
+import { Box, sceneItems, type BoxProps } from './Building3DScenes';
 import './building3d.css';
 
 /** Medidas en unidades del corte (1 unidad = 1 px antes de escalar). */
@@ -17,6 +17,30 @@ type Css = React.CSSProperties & Record<`--${string}`, string | number>;
  * losas con espesor, columnas, medianera, fachada vidriada, balcón en voladizo y azotea con tanque.
  * Los productos de cada piso son volúmenes (Building3DScenes.tsx) con las categorías del corte.
  */
+/**
+ * Sombras de contacto: cada volumen apoyado en el piso deja una sombra difusa en el solado (asoma adelante
+ * y a la derecha, porque la vista es casi de frente) y, si está contra la pared del fondo, otra en la pared.
+ * Paneles finos (alfombras, cuadros, revestimientos) no hacen sombra.
+ */
+function Shadows({ boxes, room }: { boxes: BoxProps[]; room: number }) {
+  return (
+    <>
+      {boxes.flatMap((b, i) => {
+        if (b.rz || Math.min(b.w, b.d) <= 2 || b.h < 4) return [];
+        const z = b.z ?? 0, out: React.ReactNode[] = [];
+        if (Math.abs(b.y + b.h - room) < 0.8) {
+          const p = Math.min(24, 8 + b.h * 0.24);
+          out.push(<i key={`f${i}`} className="cs" style={{ left: b.x - p + 5, top: room - (b.d + 2 * p) / 2, width: b.w + 2 * p, height: b.d + 2 * p, transform: `translateZ(${z + p * 0.45}px) translateY(-1px) rotateX(90deg)` }} />);
+        }
+        if (z - b.d / 2 <= -D / 2 + 3 && b.h >= 8) {
+          out.push(<i key={`w${i}`} className="ws" style={{ left: b.x + 3, top: b.y + 4, width: b.w + 8, height: Math.min(b.h + 6, room - b.y - 4), transform: `translateZ(${-D / 2 + 0.6}px)` }} />);
+        }
+        return out;
+      })}
+    </>
+  );
+}
+
 interface Props {
   className?: string;
   /** Si está, cada producto es un enlace a su categoría en el catálogo (filtrada con ?cat=, ya en los resultados). */
@@ -74,6 +98,7 @@ export const Building3D = memo(forwardRef<HTMLDivElement, Props>(function Buildi
                   <i className="b3-bk" />
                   {/* Productos en volumen; .room y data-catg como en el corte plano */}
                   <b className="room" data-cat={amb}>
+                    {items.map((it, i) => <Shadows key={`s${i}`} boxes={it.boxes} room={room} />)}
                     {items.map((it, i) => it.catg
                       ? <Product key={i} catg={it.catg} catalogHref={catalogHref}>{it.boxes.map((bx, j) => <Box key={j} {...bx} />)}</Product>
                       : <b key={i} className="ctx3">{it.boxes.map((bx, j) => <Box key={j} {...bx} />)}</b>)}
