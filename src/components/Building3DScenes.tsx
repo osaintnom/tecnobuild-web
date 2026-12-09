@@ -39,10 +39,12 @@ interface Item { catg?: string; boxes: BoxProps[] }
 /** Decoración (no es producto): plantas, alfombras, luces, cuadros, revestimientos y electrodomésticos. */
 function decor(P: ReturnType<typeof maker>, F: number) {
   return {
-    /** Maceta con follaje; b: altura de apoyo (piso o mesada). */
-    plant: (x: number, back: number, h = 28, b = 0) => [
-      P(x, b, 12, 10, 12, 'pot', back), P(x - 5, b + 9, 22, h * 0.55, 22, 'leaf', back - 5), P(x - 1, b + 8 + h * 0.5, 14, h * 0.5, 14, 'leaf2', back - 1),
-    ],
+    /** Planta en maceta: dos planos cruzados con un dibujo de hojas (plantA: hojas largas; plantB: árbol de interior).
+     *  x: centro de la maceta menos 6; b: altura de apoyo (piso o mesada); h: alto del follaje. */
+    plant: (x: number, back: number, h = 28, b = 0, v: 'A' | 'B' = h > 30 ? 'B' : 'A') => {
+      const H = h + 14, W = H * 0.625;
+      return [P(x + 6 - W / 2, b, W, H, W, `plant${v}`, back + 6 - W / 2, 'px pz')];
+    },
     rug: (x: number, w: number, d: number, back: number, cls = 'rug') => P(x, 0, w, 1, d, cls, back, 'tp'),
     /** Panel sobre la pared del fondo: cuadro, revestimiento o espejo. Hasta media altura: más arriba lo tapa la losa del piso de arriba. */
     wall: (x: number, b: number, w: number, h: number, cls: string) => P(x, b, w, h, 1, cls, 0.5, 'ft'),
@@ -79,8 +81,10 @@ export function sceneItems(n: number, F: number, D: number): Item[] {
       it.push({ boxes: [P(220, 0, 30, 12, 30, 'wood3', 50)] }); // mesa ratona
       it.push({ boxes: [
         dc.rug(86, 190, 76, 34),
-        P(118, 34, 10, 8, 4, 'cushion', 10), P(152, 34, 10, 8, 4, 'cushion k1', 10),
-        P(196, 0, 10, 2, 10, 'dark', 10), P(200, 2, 2, 54, 2, 'dark', 14, 'ft rt'), P(194, 56, 14, 11, 14, 'shadeL', 8),
+        // Almohadones apoyados en el asiento, contra el respaldo
+        P(112, 14, 14, 12, 5, 'cushion', 14), P(150, 14, 14, 12, 5, 'cushion k1', 14),
+        // Mesa auxiliar con lámpara de mesa encendida
+        P(188, 0, 20, 18, 18, 'wood3', 10), P(196, 18, 4, 8, 4, 'vase', 17), P(190, 26, 16, 10, 16, 'shadeL', 11),
         P(320, 0, 110, 22, 22, 'wood3', 0), P(334, 22, 8, 12, 8, 'vase', 6), P(394, 22, 22, 3, 14, 'book', 4),
         ...dc.plant(470, 22, 34), dc.wall(334, 24, 82, 18, 'art'),
       ] });
@@ -95,7 +99,7 @@ export function sceneItems(n: number, F: number, D: number): Item[] {
       it.push({ boxes: [P(150, 56, 120, 22, 26, 'cab', 0)] }); // alacena de contexto
       it.push({ boxes: [
         dc.wall(150, 34, 270, 22, 'tile'), P(440, 0, 36, 78, 44, 'fridge', 0),
-        ...dc.plant(396, 6, 14, 34), dc.rug(180, 200, 22, 64, 'runner'),
+        ...dc.plant(396, 6, 14, 34),
       ] });
       break;
     }
@@ -106,7 +110,6 @@ export function sceneItems(n: number, F: number, D: number): Item[] {
       it.push({ catg: 'Despenseros', boxes: [P(414, 0, 50, 78, 46, 'cab2', 0), ...[0, 1, 2, 3].map((i) => P(420, 8 + i * 18, 38, 12, 3, 'wire', 46, 'ft tp'))] });
       it.push({ boxes: [
         P(476, 0, 36, 78, 44, 'fridge', 0), P(310, 34, 20, 4, 12, 'board', 6), P(190, 34, 12, 3, 12, 'bowl', 8),
-        dc.rug(170, 170, 22, 62, 'runner'),
       ] });
       break;
     }
@@ -116,11 +119,18 @@ export function sceneItems(n: number, F: number, D: number): Item[] {
       it.push({ catg: 'Especieros', boxes: [P(240, 2, 18, 26, 3, 'spice', 42, 'ft tp')] });
       it.push({ catg: 'Cestos de residuos', boxes: [P(268, 0, 20, 22, 22, 'bin', 46), P(292, 0, 20, 22, 22, 'bin', 46)] });
       it.push({ boxes: [
-        dc.wall(150, 34, 170, 22, 'tile'), P(334, 0, 38, 42, 40, 'washer', 2),
+        dc.wall(150, 34, 170, 22, 'tile'), dc.wall(424, 30, 82, 44, 'tile'), P(334, 0, 38, 42, 40, 'washer', 2),
         P(430, 64, 70, 2, 18, 'cab2', 0), P(436, 66, 8, 12, 6, 'bottle', 4), P(448, 66, 8, 9, 6, 'bottle k1', 4), P(478, 66, 14, 8, 10, 'basket', 3),
         P(516, 0, 24, 16, 18, 'basket', 40), ...dc.plant(200, 8, 12, 34),
       ] });
-      it.push({ catg: 'Lavadero', boxes: [P(430, 28, 70, 22, 40, 'ceramic', 0), P(436, 49.5, 58, 1, 30, 'sinkw', 5, 'tp'), P(432, 0, 4, 28, 4, 'chrome', 4), P(494, 0, 4, 28, 4, 'chrome', 4), P(432, 0, 4, 28, 4, 'chrome', 32), P(494, 0, 4, 28, 4, 'chrome', 32)] });
+      // Pileta de lavar sobre patas de acero: batea cerámica con borde, cuba honda, grifo cuello de cisne y estante abajo
+      it.push({ catg: 'Lavadero', boxes: [
+        P(432, 30, 66, 20, 38, 'ceramic', 1), P(430, 48, 70, 3, 42, 'ceramic', 0),
+        P(437, 50.6, 56, 1, 28, 'sinkw', 6, 'tp'),
+        ...([[434, 4], [494, 4], [434, 34], [494, 34]] as const).map(([x, bk]) => P(x, 0, 2.5, 30, 2.5, 'chrome', bk, 'ft rt')),
+        P(434, 9, 63, 2, 33, 'wire', 4, 'ft tp'),
+        P(463, 51, 3, 16, 3, 'chrome', 2, 'ft rt tp'), P(463, 64, 3, 3, 12, 'chrome', 2, 'ft rt tp'),
+      ] });
       break;
     }
     case 5: { // Baño: vanitory con bacha y grifería, espejo e inodoro

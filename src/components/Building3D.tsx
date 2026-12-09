@@ -22,18 +22,33 @@ type Css = React.CSSProperties & Record<`--${string}`, string | number>;
  * y a la derecha, porque la vista es casi de frente) y, si está contra la pared del fondo, otra en la pared.
  * Paneles finos (alfombras, cuadros, revestimientos) no hacen sombra.
  */
-function Shadows({ boxes, room }: { boxes: BoxProps[]; room: number }) {
+function Shadows({ boxes, room, whole }: { boxes: BoxProps[]; room: number; whole?: boolean }) {
+  const solid = boxes.filter((b) => !b.rz && Math.min(b.w, b.d) > 2 && b.h >= 2);
+  // Un producto es una pieza: una sombra para todo (si no, cada pata dejaba la suya)
+  const parts: BoxProps[] = whole && solid.length
+    ? (() => {
+      const x0 = Math.min(...solid.map((b) => b.x)), x1 = Math.max(...solid.map((b) => b.x + b.w));
+      const z0 = Math.min(...solid.map((b) => (b.z ?? 0) - b.d / 2)), z1 = Math.max(...solid.map((b) => (b.z ?? 0) + b.d / 2));
+      const y0 = Math.min(...solid.map((b) => b.y));
+      const grounded = boxes.some((b) => Math.abs(b.y + b.h - room) < 0.8);
+      return [{ x: x0, y: y0, w: x1 - x0, h: grounded ? room - y0 : 0, d: z1 - z0, z: (z0 + z1) / 2, cls: '' }];
+    })()
+    : solid.filter((b) => Math.min(b.w, b.d) >= 6);
   return (
     <>
-      {boxes.flatMap((b, i) => {
-        if (b.rz || Math.min(b.w, b.d) <= 2 || b.h < 4) return [];
+      {parts.flatMap((b, i) => {
+        if (b.h < 4) return [];
         const z = b.z ?? 0, out: React.ReactNode[] = [];
+        // Plantas: la sombra es la de la maceta, no la del follaje
+        const w = b.cls.startsWith('plant') ? b.w * 0.5 : b.w, x = b.x + (b.w - w) / 2, d = b.cls.startsWith('plant') ? b.d * 0.5 : b.d;
         if (Math.abs(b.y + b.h - room) < 0.8) {
-          const p = Math.min(24, 8 + b.h * 0.24);
-          out.push(<i key={`f${i}`} className="cs" style={{ left: b.x - p + 5, top: room - (b.d + 2 * p) / 2, width: b.w + 2 * p, height: b.d + 2 * p, transform: `translateZ(${z + p * 0.45}px) translateY(-1px) rotateX(90deg)` }} />);
+          const plant = b.cls.startsWith('plant');
+          const p = plant ? 5 : Math.min(24, 8 + Math.min(b.h, 60) * 0.24);
+          const dx = plant ? 2 : 5, dz = plant ? 2 : p * 0.45;
+          out.push(<i key={`f${i}`} className="cs" style={{ left: x - p + dx, top: room - (d + 2 * p) / 2, width: w + 2 * p, height: d + 2 * p, transform: `translateZ(${z + dz}px) translateY(-1px) rotateX(90deg)` }} />);
         }
-        if (z - b.d / 2 <= -D / 2 + 3 && b.h >= 8) {
-          out.push(<i key={`w${i}`} className="ws" style={{ left: b.x + 3, top: b.y + 4, width: b.w + 8, height: Math.min(b.h + 6, room - b.y - 4), transform: `translateZ(${-D / 2 + 0.6}px)` }} />);
+        if (z - d / 2 <= -D / 2 + 3 && b.h >= 8 && !b.cls.startsWith('plant')) {
+          out.push(<i key={`w${i}`} className="ws" style={{ left: x + 3, top: b.y + 4, width: w + 8, height: Math.min(b.h + 6, room - b.y - 4), transform: `translateZ(${-D / 2 + 0.6}px)` }} />);
         }
         return out;
       })}
@@ -98,7 +113,7 @@ export const Building3D = memo(forwardRef<HTMLDivElement, Props>(function Buildi
                   <i className="b3-bk" />
                   {/* Productos en volumen; .room y data-catg como en el corte plano */}
                   <b className="room" data-cat={amb}>
-                    {items.map((it, i) => <Shadows key={`s${i}`} boxes={it.boxes} room={room} />)}
+                    {items.map((it, i) => <Shadows key={`s${i}`} boxes={it.boxes} room={room} whole={!!it.catg} />)}
                     {items.map((it, i) => it.catg
                       ? <Product key={i} catg={it.catg} catalogHref={catalogHref}>{it.boxes.map((bx, j) => <Box key={j} {...bx} />)}</Product>
                       : <b key={i} className="ctx3">{it.boxes.map((bx, j) => <Box key={j} {...bx} />)}</b>)}
