@@ -13,7 +13,7 @@ export function Origin() {
   const { t: { origin: t } } = useI18n();
   const STOPS = t.stops.map((s, i) => ({ ...s, n: String(i + 1).padStart(2, '0') }));
   const row = useRef<HTMLDivElement>(null);
-  const loop = useAutoCarousel(row, 700, 6);
+  const loop = useAutoCarousel(row, 700, 5);
 
   useGSAP(() => {
     const root = scope.current!;

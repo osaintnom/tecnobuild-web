@@ -9,7 +9,7 @@ export function About() {
   const PILLARS = t.pillars;
   const PLACES = offices;
   const row = useRef<HTMLOListElement>(null);
-  const loop = useAutoCarousel(row, 700, 6);
+  const loop = useAutoCarousel(row, 700, 5);
   // Pantallas anchas: los tres pasos están a la vista y solo avanza la línea naranja de arriba.
   const [step, setStep] = useState(0);
   const [seen, setSeen] = useState(false);
