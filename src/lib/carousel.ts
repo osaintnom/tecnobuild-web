@@ -5,7 +5,7 @@ import { type RefObject, useEffect, useState } from 'react';
  * Carrusel que pasa solo en pantallas angostas: avanza una tarjeta cada `seconds`, solo mientras
  * la fila está a la vista y nadie la está tocando. Es infinito: cuando `loop` es true, el componente
  * dibuja los elementos dos veces y, al llegar a la copia, la fila vuelve al principio sin que se note.
- * Con "reducir movimiento" no se activa: queda la fila que se desliza con el dedo.
+ * Pasa también con "reducir movimiento" activado (pedido para estas tres filas, 09/12/2026).
  * Debajo de la fila agrega una barra que se llena hasta el siguiente paso.
  * Cada elemento de la fila lleva `data-slide`.
  */
@@ -13,7 +13,7 @@ export function useAutoCarousel(ref: RefObject<HTMLElement | null>, maxWidth: nu
   const [loop, setLoop] = useState(false);
 
   useEffect(() => {
-    const mq = matchMedia(`(max-width: ${maxWidth}px) and (prefers-reduced-motion: no-preference)`);
+    const mq = matchMedia(`(max-width: ${maxWidth}px)`);
     const sync = () => setLoop(mq.matches);
     sync();
     mq.addEventListener('change', sync);
