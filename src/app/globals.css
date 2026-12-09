@@ -195,6 +195,12 @@ button{font:inherit;color:inherit}
   .hs-places{display:block;margin-top:2px}.hs-sep{display:none}}
 .hero-sign{margin:clamp(40px,6vh,64px) 0 0;font:400 var(--mono-s)/1.6 var(--mono);letter-spacing:.06em;color:var(--gris)}
 
+/* Carruseles de mobile: la barra se llena hasta el siguiente paso (src/lib/carousel.ts) */
+.car-bar{height:3px;margin-top:14px;background:var(--carbon-line);overflow:hidden}
+.car-bar i{display:block;height:100%;background:var(--naranja);transform:scaleX(0);transform-origin:left}
+.car-bar.run i{animation:carFill var(--dur) linear both}
+@keyframes carFill{to{transform:scaleX(1)}}
+
 /* Tramos fijados */
 .pin-on .pin{height:var(--pin-h)}
 .pin-on .pin-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}

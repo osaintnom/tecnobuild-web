@@ -6,6 +6,7 @@ import { type RefObject, useEffect, useState } from 'react';
  * la fila está a la vista y nadie la está tocando. Es infinito: cuando `loop` es true, el componente
  * dibuja los elementos dos veces y, al llegar a la copia, la fila vuelve al principio sin que se note.
  * Con "reducir movimiento" no se activa: queda la fila que se desliza con el dedo.
+ * Debajo de la fila agrega una barra que se llena hasta el siguiente paso.
  * Cada elemento de la fila lleva `data-slide`.
  */
 export function useAutoCarousel(ref: RefObject<HTMLElement | null>, maxWidth: number, seconds: number) {
@@ -27,6 +28,18 @@ export function useAutoCarousel(ref: RefObject<HTMLElement | null>, maxWidth: nu
     let visible = false;
     let touching = false;
 
+    const bar = document.createElement('div');
+    bar.className = 'car-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    bar.style.setProperty('--dur', `${seconds}s`);
+    bar.append(document.createElement('i'));
+    el.after(bar);
+    // Detiene el tiempo y vacía la barra.
+    const stop = () => {
+      clearTimeout(next);
+      bar.classList.remove('run');
+    };
+
     const slides = () => [...el.querySelectorAll<HTMLElement>(':scope > [data-slide]')];
     const offset = (s: HTMLElement[], i: number) => s[i].offsetLeft - s[0].offsetLeft;
     // Si ya está sobre la copia, salta al mismo lugar del original.
@@ -43,20 +56,23 @@ export function useAutoCarousel(ref: RefObject<HTMLElement | null>, maxWidth: nu
       schedule();
     };
     const schedule = () => {
-      clearTimeout(next);
-      if (visible && !touching) next = window.setTimeout(advance, seconds * 1000);
+      stop();
+      if (!visible || touching) return;
+      void bar.offsetWidth; // reinicia la animación
+      bar.classList.add('run');
+      next = window.setTimeout(advance, seconds * 1000);
     };
 
     // Cualquier movimiento reinicia el tiempo de lectura.
     const onScroll = () => {
-      clearTimeout(next);
+      stop();
       clearTimeout(settle);
       settle = window.setTimeout(() => { if (!touching) { rewind(); schedule(); } }, 150);
     };
-    const onTouchStart = () => { touching = true; clearTimeout(next); };
+    const onTouchStart = () => { touching = true; stop(); };
     const onTouchEnd = () => { touching = false; onScroll(); };
 
-    const io = new IntersectionObserver(([e]) => { visible = e.intersectionRatio >= 0.5; schedule(); }, { threshold: [0, 0.5] });
+    const io = new IntersectionObserver(([e]) => { const now = e.intersectionRatio >= 0.5; if (now !== visible) { visible = now; schedule(); } }, { threshold: [0, 0.5] });
     io.observe(el);
     el.addEventListener('scroll', onScroll, { passive: true });
     el.addEventListener('touchstart', onTouchStart, { passive: true });
@@ -65,6 +81,7 @@ export function useAutoCarousel(ref: RefObject<HTMLElement | null>, maxWidth: nu
     return () => {
       clearTimeout(next);
       clearTimeout(settle);
+      bar.remove();
       io.disconnect();
       el.removeEventListener('scroll', onScroll);
       el.removeEventListener('touchstart', onTouchStart);

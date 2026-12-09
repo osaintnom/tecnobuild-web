@@ -44,7 +44,7 @@ El sitio completo está en español e inglés.
 
 - El movimiento acompaña la lectura, nunca la retiene. Tramos fijados máx. ~320 vh.
 - Con `prefers-reduced-motion`: sin secciones fijadas ni animaciones sincronizadas; todo estático y legible.
-- Carruseles en mobile (`src/lib/carousel.ts`): la franja «Del catálogo» (≤900px, cada 3 s), las tarjetas Origen · Importación · Obra y las etapas del recorrido (≤700px, cada 6 s) pasan solas y en bucle, solo mientras están a la vista; se pausan al tocarlas. Con `prefers-reduced-motion` se deslizan a mano.
+- Carruseles en mobile (`src/lib/carousel.ts`): la franja «Del catálogo» (≤900px, cada 3 s), las tarjetas Origen · Importación · Obra y las etapas del recorrido (≤700px, cada 6 s) pasan solas y en bucle, solo mientras están a la vista; se pausan al tocarlas. Debajo de cada una, una barra se llena hasta el siguiente paso. Con `prefers-reduced-motion` se deslizan a mano.
 - Mobile: sin scroll horizontal de la página (sí filas deslizables dentro de una sección); portada de ~7.200px; formularios compactos con mail y WhatsApp después; pie compacto; en el catálogo, edificio como miniatura fija arriba y configurador como hoja inferior.
 - Sin WebGL ni video.
 
