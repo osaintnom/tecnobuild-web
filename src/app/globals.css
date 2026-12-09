@@ -574,7 +574,7 @@ dialog.sheet::backdrop{background:rgba(28,28,28,.55)}
   .ab-pillars{display:flex;gap:10px;margin-top:36px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:calc(var(--gut) * -1);margin-right:calc(var(--gut-r) * -1);padding:0 var(--gut-r) 4px var(--gut);scroll-padding-left:var(--gut)}
   .ab-pillars::-webkit-scrollbar{display:none}
   .ab-pillars li{flex:none;width:78vw;max-width:320px;scroll-snap-align:start;padding:20px 18px 22px;background:var(--carbon-2);border:1px solid var(--carbon-line);border-top:2px solid var(--carbon-line)}
-  .ab-pillars li:first-child{border-top-color:var(--naranja)}
+  .ab-pillars li[data-slide="0"]{border-top-color:var(--naranja)}
   .ab-pillars .h3{font-size:1.4rem}
   .ab-pillars p{font-size:.95rem}
   .ab-places{margin-top:32px}

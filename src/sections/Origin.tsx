@@ -3,6 +3,7 @@ import { useRef } from 'react';
 import { ScrollTrigger, useGSAP, gsap, MQ_PIN, MQ_ANIM, clamp } from '@/lib/motion';
 import { useI18n } from '@/i18n/I18nProvider';
 import { StageIcon } from '@/components/StageIcon';
+import { useAutoCarousel } from '@/lib/carousel';
 
 // El recorrido de cada pedido, de la fábrica a la obra, está en el diccionario (origin.stops).
 // "estado" es el aviso que recibe el cliente en esa etapa.
@@ -11,6 +12,8 @@ export function Origin() {
   const scope = useRef<HTMLDivElement>(null);
   const { t: { origin: t } } = useI18n();
   const STOPS = t.stops.map((s, i) => ({ ...s, n: String(i + 1).padStart(2, '0') }));
+  const row = useRef<HTMLDivElement>(null);
+  const loop = useAutoCarousel(row, 700, 6);
 
   useGSAP(() => {
     const root = scope.current!;
@@ -79,10 +82,13 @@ export function Origin() {
               <p className="lead">{t.lead}</p>
               <p className="o-sign"><b>{t.signK}</b>{t.sign}</p>
             </div>
-            <div className="o-stops">
+            <div className="o-stops" ref={row}>
               <div className="route" aria-hidden="true"><div className="route-fill" /></div>
-              {STOPS.map((s, i) => (
-                <article className="o-stop" key={s.n}>
+              {(loop ? [...STOPS, ...STOPS] : STOPS).map((s, j) => {
+                const i = j % STOPS.length;
+                const copy = j >= STOPS.length;
+                return (
+                <article className={copy ? 'o-stop on' : 'o-stop'} key={j} data-slide={i} aria-hidden={copy || undefined}>
                   <span className="o-dot" aria-hidden="true" />
                   <StageIcon i={i} />
                   <p className="coord"><b>{s.n}</b> &nbsp;{s.place}{s.coord && <> &nbsp;·&nbsp; {s.coord}</>}</p>
@@ -90,7 +96,8 @@ export function Origin() {
                   <p>{s.body}</p>
                   <p className="o-state"><i aria-hidden="true" /><span>{t.notice} · <b>{s.estado}</b></span></p>
                 </article>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>

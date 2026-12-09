@@ -1,4 +1,6 @@
 'use client';
+import { useRef } from 'react';
+import { useAutoCarousel } from '@/lib/carousel';
 import Link from 'next/link';
 import { famById, publicUrl } from '@/content/catalog';
 import { useI18n } from '@/i18n/I18nProvider';
@@ -21,18 +23,21 @@ const ITEMS: { codigo: string; fit?: 'contain'; pos?: string }[] = [
 export function ProductStrip() {
   const { t: { hero: t }, href, cat: ct, locale } = useI18n();
   const items = ITEMS.filter((i) => famById[i.codigo]);
+  const row = useRef<HTMLUListElement>(null);
+  const loop = useAutoCarousel(row, 900, 3);
   return (
     <div className="strip">
       <div className="strip-hd">
         <p className="strip-k" id="stripK">{t.stripK}</p>
         <Link className="strip-all" href={href('catalog')}>{t.stripAll}</Link>
       </div>
-      <ul className="strip-list" aria-labelledby="stripK">
-        {items.map(({ codigo, fit, pos }) => {
+      <ul className="strip-list" aria-labelledby="stripK" ref={row}>
+        {(loop ? [...items, ...items] : items).map(({ codigo, fit, pos }, j) => {
           const f = famById[codigo];
+          const copy = j >= items.length;
           return (
-            <li key={codigo}>
-              <Link className="strip-item" href={familyPath(locale, codigo)}>
+            <li key={j} data-slide aria-hidden={copy || undefined}>
+              <Link className="strip-item" href={familyPath(locale, codigo)} tabIndex={copy ? -1 : undefined}>
                 <span className={`strip-ph${fit === 'contain' ? ' contain' : ''}`}>
                   <img src={publicUrl(`/portada/${codigo}.jpg`)} alt="" loading="lazy" decoding="async" style={pos ? { objectPosition: pos } : undefined} />
                 </span>
