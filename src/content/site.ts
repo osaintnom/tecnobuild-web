@@ -12,6 +12,9 @@ export const EUROTECHNOLOGIE_URL = 'https://www.eurotechnologie.co/';
 export const FORMS_ENDPOINT: string | null =
   'https://script.google.com/macros/s/AKfycbxFK_eiHDtDOQqCKPYg-ZfR-ZFHQRS_3ZdLd0PMkq4wmsUpjoacUoknia-D-dLC8vmcoQ/exec';
 
+/** ID de medición de Google Analytics 4 (G-XXXXXXXXXX). Mientras sea null, el sitio no carga Analytics. */
+export const GA_ID: string | null = null;
+
 export const CONTACT = {
   email: 'facundo@tecno.build',
   /** Para mostrar. El link sale de acá: wa.me/<solo dígitos>. */

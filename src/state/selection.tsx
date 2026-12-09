@@ -1,6 +1,7 @@
 'use client';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { famById, type AmbId } from '@/content/catalog';
+import { track } from '@/lib/analytics';
 
 /** Un modelo elegido: el código TB exacto viaja en el pedido de cotización. */
 export interface SelItem { codigo: string; familia: string; nombre: string; detalle: string; ambiente: AmbId; nota: string }
@@ -70,7 +71,7 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
     selection, upsert, remove, clear,
     filtro, setFiltro,
     cfgFamilia, cfgCodigo,
-    openConfigurator: (fam, codigo) => { setSummaryOpen(false); setCfgCodigo(codigo ?? null); setCfgFamilia(fam); },
+    openConfigurator: (fam, codigo) => { track('configurator_open', { family: fam }); setSummaryOpen(false); setCfgCodigo(codigo ?? null); setCfgFamilia(fam); },
     closeConfigurator: () => setCfgFamilia(null),
     summaryOpen, setSummaryOpen,
     toast, showToast,

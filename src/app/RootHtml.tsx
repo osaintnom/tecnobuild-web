@@ -5,6 +5,7 @@ import { es } from '@/i18n/es';
 import { en } from '@/i18n/en';
 import { SITE_URL } from '@/content/site';
 import { OG_SIZE } from '@/lib/og';
+import { Analytics } from '@/lib/analytics';
 import './globals.css';
 
 // Documento raíz compartido. Cada idioma tiene su layout raíz ((es)/layout.tsx y (en)/layout.tsx)
@@ -45,7 +46,10 @@ export function RootHtml({ locale, children }: { locale: Locale; children: React
       <head>
         <script dangerouslySetInnerHTML={{ __html: modes }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

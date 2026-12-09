@@ -31,6 +31,13 @@ Elementos globales: encabezado con "Quiénes somos", "Catálogo", "Tu selección
 - **Confirmación:** "Recibimos tu consulta. Te contactamos para responder tus dudas y armar tu cotización." Sin plazo.
 - **Envío:** Google Apps Script → planilla (hoja «Consultas») + aviso por mail. Instalación del script en `formularios/README.md`; URL en `FORMS_ENDPOINT` (`src/content/site.ts`), envío en `src/lib/forms.ts`. Con `FORMS_ENDPOINT` en null no envían y muestran «Versión de prueba». Campo trampa `_hp` contra bots. Si se edita el script, publicar una versión nueva de la misma implementación para no cambiar la URL.
 
+## Analítica
+
+- **Google Analytics 4**, cargado desde `src/lib/analytics.tsx`. El ID va en `GA_ID` (`src/content/site.ts`); con `null` no carga nada.
+- Eventos propios (`track()`): `configurator_open` (family), `add_to_quote` (family, code), `generate_lead` (form: contacto | cotizacion; models), `whatsapp_click` (form), `mail_copy` (form). Las visitas, el scroll y los clics a otros sitios los mide GA4 solo.
+- En GA4, marcar `generate_lead` como evento clave.
+- Usa cookies: la política de privacidad tiene que nombrarlo (`docs/tareas-mejora.md`).
+
 ## Idiomas
 
 El sitio completo está en español e inglés.

@@ -4,6 +4,9 @@ import { AMBIENTES, type AmbId } from '@/content/catalog';
 import { useI18n } from '@/i18n/I18nProvider';
 import { CONTACT, whatsappUrl } from '@/content/site';
 import { fieldValue, formsEnabled, sendForm } from '@/lib/forms';
+import { track } from '@/lib/analytics';
+
+const FORM = 'cotizacion';
 import { useSelection } from '@/state/selection';
 import { SelectionList } from '@/components/SelectionList';
 
@@ -63,6 +66,7 @@ export function Quote() {
       setSending(false);
     }
     const n = selection.size;
+    track('generate_lead', { form: FORM, models: n });
     const parts = [
       `${valueOf('nombre')}${valueOf('empresa') ? ', ' + valueOf('empresa') : ''}`,
       t.sumSite(valueOf('ubic')),
@@ -82,6 +86,7 @@ export function Quote() {
   }
 
   async function copyMail() {
+    track('mail_copy', { form: FORM });
     try { await navigator.clipboard.writeText(CONTACT.email); showToast(f.mailCopied); }
     catch { showToast(f.copyMailFallback(CONTACT.email)); }
   }
@@ -114,7 +119,7 @@ export function Quote() {
             <span>{f.preferWrite}</span>
             <div className="row"><span className="val">{CONTACT.email}</span><button className="copy" type="button" onClick={copyMail}>{f.copyMail}</button></div>
             <div className="row"><span>{f.whatsapp}</span>{CONTACT.whatsapp
-              ? <a className="val" href={whatsappUrl(CONTACT.whatsapp)} target="_blank" rel="noopener noreferrer">{CONTACT.whatsapp}</a>
+              ? <a className="val" href={whatsappUrl(CONTACT.whatsapp)} target="_blank" rel="noopener noreferrer" onClick={() => track('whatsapp_click', { form: FORM })}>{CONTACT.whatsapp}</a>
               : <span className="val">{f.whatsappPending}</span>}</div>
           </div>
         </div>

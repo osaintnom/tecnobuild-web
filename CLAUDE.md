@@ -33,6 +33,8 @@ Solo hechos confirmados. Todavía no hay, así que no se mencionan:
 
 ## Leer antes de tocar
 
+- Qué vende TECNO.BUILD (base de la promesa del sitio) → `docs/oferta.md`
+- Mejoras pendientes de la revisión del 09/12/2026 → `docs/tareas-mejora.md`
 - Textos, botones, colores, tipografía, logo o imágenes → `docs/marca-y-copy.md`
 - Secciones, catálogo, configurador, formularios, idiomas o animaciones → `docs/sitio.md`
 - Maestro de modelos, sincronización o fotos del catálogo → `docs/catalogo-datos.md`

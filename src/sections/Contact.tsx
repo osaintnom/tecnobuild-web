@@ -3,6 +3,9 @@ import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { CONTACT, whatsappUrl } from '@/content/site';
 import { fieldValue, formsEnabled, sendForm } from '@/lib/forms';
+import { track } from '@/lib/analytics';
+
+const FORM = 'contacto';
 import { useSelection } from '@/state/selection';
 import { useI18n } from '@/i18n/I18nProvider';
 
@@ -32,6 +35,7 @@ export function Contact() {
         tipo: 'Contacto', idioma: locale, pagina: location.href, _hp: v('_hp'),
         nombre: v('nombre'), tel: v('tel'), empresa: v('empresa'), pisos: v('pisos'), link: v('link'), msg: v('msg'),
       });
+      track('generate_lead', { form: FORM });
       setSent(true);
     } catch {
       setSendError(true);
@@ -41,6 +45,7 @@ export function Contact() {
   }
 
   async function copyMail() {
+    track('mail_copy', { form: FORM });
     try { await navigator.clipboard.writeText(CONTACT.email); showToast(f.mailCopied); }
     catch { showToast(f.copyMailFallback(CONTACT.email)); }
   }
@@ -57,7 +62,7 @@ export function Contact() {
             <span>{f.preferWrite}</span>
             <div className="row"><span className="val">{CONTACT.email}</span><button className="copy" type="button" onClick={copyMail}>{f.copyMail}</button></div>
             <div className="row"><span>{f.whatsapp}</span>{CONTACT.whatsapp
-              ? <a className="val" href={whatsappUrl(CONTACT.whatsapp)} target="_blank" rel="noopener noreferrer">{CONTACT.whatsapp}</a>
+              ? <a className="val" href={whatsappUrl(CONTACT.whatsapp)} target="_blank" rel="noopener noreferrer" onClick={() => track('whatsapp_click', { form: FORM })}>{CONTACT.whatsapp}</a>
               : <span className="val">{f.whatsappPending}</span>}</div>
           </div>
         </div>

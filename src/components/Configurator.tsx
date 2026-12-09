@@ -6,6 +6,7 @@ import { prefersReduced } from '@/lib/motion';
 import { useI18n } from '@/i18n/I18nProvider';
 import { Sheet } from './Sheet';
 import { ModelPreview } from './ModelPreview';
+import { track } from '@/lib/analytics';
 
 type Attr = 'niveles' | 'color' | 'variante';
 const ATTRS: [Attr][] = [['niveles'], ['color'], ['variante']];
@@ -87,6 +88,7 @@ export function Configurator() {
   function add() {
     if (!fam || !model) return;
     upsert({ codigo: model.codigo, familia: fam.codigo, nombre: famTr!.nombre, detalle: describir(model, common.levels, ct.color), ambiente: fam.ambiente, nota: nota.trim() });
+    track('add_to_quote', { family: fam.codigo, code: model.codigo });
     fly();
     setDone(true);
   }
