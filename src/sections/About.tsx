@@ -1,5 +1,5 @@
 'use client';
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAutoCarousel } from '@/lib/carousel';
 import { useI18n } from '@/i18n/I18nProvider';
 
@@ -10,6 +10,14 @@ export function About() {
   const PLACES = offices;
   const row = useRef<HTMLOListElement>(null);
   const loop = useAutoCarousel(row, 700, 6);
+  // Pantallas anchas: los tres pasos están a la vista y solo avanza la línea naranja de arriba.
+  const [step, setStep] = useState(0);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setSeen(e.intersectionRatio >= 0.5), { threshold: [0, 0.5] });
+    io.observe(row.current!);
+    return () => io.disconnect();
+  }, []);
   return (
     <section className="about tone-dark" id="quienes" data-tone="dark" data-ch="quienes">
       <div className="wrap">
@@ -23,7 +31,13 @@ export function About() {
           {(loop ? [...PILLARS, ...PILLARS] : PILLARS).map((p, j) => {
             const i = j % PILLARS.length;
             return (
-            <li key={j} data-slide={i} aria-hidden={j >= PILLARS.length || undefined}>
+            <li
+              key={j}
+              data-slide={i}
+              aria-hidden={j >= PILLARS.length || undefined}
+              className={!loop && seen && step === i ? 'on' : undefined}
+              onAnimationEnd={() => setStep((i + 1) % PILLARS.length)}
+            >
               <p className="ab-k"><b>{String(i + 1).padStart(2, '0')}</b> {p.k}</p>
               <h3 className="h3">{p.title}</h3>
               <p>{p.body}</p>
