@@ -12,10 +12,16 @@ interface Props {
   footer: ReactNode;
   children: ReactNode;
   bodyRef?: React.Ref<HTMLDivElement>;
+  /** Se suma a la clase `sheet`. */
+  className?: string;
+  /** Franja fija entre el encabezado y el cuerpo (no scrollea). */
+  top?: ReactNode;
+  /** Esc: con `e.preventDefault()` la hoja no se cierra. */
+  onCancel?: (e: React.SyntheticEvent<HTMLDialogElement>) => void;
 }
 
 /** Hoja lateral (desktop) o inferior (mobile) sobre <dialog> nativo: foco atrapado y Esc sin código extra. */
-export function Sheet({ open, onClose, labelledBy, kicker, kickerId, closeLabel, footer, children, bodyRef }: Props) {
+export function Sheet({ open, onClose, labelledBy, kicker, kickerId, closeLabel, footer, children, bodyRef, className, top, onCancel }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const lastFocus = useRef<Element | null>(null);
 
@@ -34,8 +40,9 @@ export function Sheet({ open, onClose, labelledBy, kicker, kickerId, closeLabel,
   return (
     <dialog
       ref={ref}
-      className="sheet"
+      className={className ? `sheet ${className}` : 'sheet'}
       aria-labelledby={labelledBy}
+      onCancel={onCancel}
       onClose={() => {
         lockScroll(false);
         onClose();
@@ -49,6 +56,7 @@ export function Sheet({ open, onClose, labelledBy, kicker, kickerId, closeLabel,
           <p id={kickerId}>{kicker}</p>
           <button className="x" type="button" aria-label={closeLabel} onClick={() => ref.current?.close()}>×</button>
         </div>
+        {top && <div className="sheet-top">{top}</div>}
         <div className="sheet-body" ref={bodyRef}>{children}</div>
         <div className="sheet-ft">{footer}</div>
       </div>

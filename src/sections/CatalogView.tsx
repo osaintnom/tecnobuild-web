@@ -6,6 +6,7 @@ import { AMBIENTES, CATALOGO, COLOR_HEX, FAMILIAS, RUBROS, type AmbId, type Fami
 import { useI18n } from '@/i18n/I18nProvider';
 import { floorsLabel } from '@/lib/building';
 import { useSelection } from '@/state/selection';
+import { useAbrirRecorrido } from '@/state/RecorridoProvider';
 import { BuildingSVG } from '@/components/BuildingSVG';
 import { ModelPreview } from '@/components/ModelPreview';
 import { Featured } from '@/components/Featured';
@@ -21,7 +22,8 @@ const ALL_WIDTHS = [...new Set(FAMILIAS.flatMap((f) => f.muebles))].sort((a, b) 
  * marca su categoría en el corte. Cada familia se configura hasta un código TB exacto.
  */
 export function CatalogView() {
-  const { selection, openConfigurator, filtro, setFiltro } = useSelection();
+  const { selection, filtro, setFiltro } = useSelection();
+  const { abrirFamilia } = useAbrirRecorrido();
   const [query, setQuery] = useState('');
   const [color, setColor] = useState('');
   const [ancho, setAncho] = useState('');
@@ -186,9 +188,9 @@ export function CatalogView() {
                   const tr = ct.fam(f);
                   return (
                     <li key={f.codigo}>
-                      {/* Enlace a la página de la familia (buscadores, abrir en otra pestaña); el clic común abre el configurador. */}
+                      {/* Enlace a la página de la familia (buscadores, abrir en otra pestaña); el clic común abre el recorrido en esa familia. */}
                       <Link className={`pcard${k ? ' in' : ''}`} href={familyPath(locale, f.codigo)} prefetch={false}
-                        onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; e.preventDefault(); openConfigurator(f.codigo); }}
+                        onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; e.preventDefault(); abrirFamilia(f.codigo, null, 'tarjeta'); }}
                         onMouseEnter={() => highlight(f)} onMouseLeave={() => highlight(null)} onFocus={() => highlight(f)} onBlur={() => highlight(null)}>
                         <ModelPreview className="pcard-pv" familia={f} color={color || undefined} />
                         <span className="pcard-k">{ct.categoria(f.categoria)}</span>

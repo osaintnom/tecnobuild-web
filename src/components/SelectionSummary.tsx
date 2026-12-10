@@ -1,22 +1,16 @@
 'use client';
-import { useRouter } from 'next/navigation';
 import { useSelection } from '@/state/selection';
 import { useI18n } from '@/i18n/I18nProvider';
-import { scrollToId } from '@/lib/smooth';
+import { useIrACotizar } from '@/lib/cotizar';
 import { Sheet } from './Sheet';
 import { SelectionList } from './SelectionList';
 
 export function SelectionSummary() {
   const { selection, summaryOpen, setSummaryOpen } = useSelection();
-  const router = useRouter();
-  const { t: { summary: t, common }, href } = useI18n();
+  const { t: { summary: t, common } } = useI18n();
+  const irACotizar = useIrACotizar();
   const close = () => setSummaryOpen(false);
-  // En el catálogo baja al formulario; desde quiénes somos lleva al catálogo.
-  const goQuote = () => {
-    close();
-    if (document.getElementById('cotizar')) requestAnimationFrame(() => scrollToId('cotizar'));
-    else router.push(href('catalog', 'cotizar'));
-  };
+  const goQuote = () => { close(); irACotizar(); };
   return (
     <Sheet
       open={summaryOpen}

@@ -14,7 +14,7 @@ import { SelectionProvider } from '@/state/selection';
 import { RecorridoProvider } from '@/state/RecorridoProvider';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import { PageChrome } from '@/components/PageChrome';
-import { Configurator } from '@/components/Configurator';
+import { Recorrido } from '@/components/recorrido/Recorrido';
 import { SelectionSummary } from '@/components/SelectionSummary';
 import { Toast } from '@/components/Toast';
 import { Footer } from '@/components/Footer';
@@ -24,7 +24,7 @@ import { JsonLd, siteNodes } from '@/components/StructuredData';
 import './family.css';
 
 // Página propia de cada familia del catálogo, generada en el build: así buscadores y asistentes de IA
-// pueden leer cada producto con sus modelos y códigos TB. La elección y la cotización siguen en el configurador.
+// pueden leer cada producto con sus modelos y códigos TB. La elección y la cotización siguen en el recorrido.
 
 const dict = (locale: Locale) => (locale === 'en' ? en : es);
 
@@ -33,7 +33,7 @@ export const familyParams = () => FAMILIAS.map((f) => ({ familia: f.codigo.toLow
 
 const findFamily = (slug: string) => famById[slug.toUpperCase()];
 
-/** Modelos de la familia, leídos en el build del mismo JSON que usa el configurador. */
+/** Modelos de la familia, leídos en el build del mismo JSON que usa el recorrido. */
 function modelosDe(codigo: string): Modelo[] {
   try {
     return JSON.parse(readFileSync(path.join(process.cwd(), 'public/catalogo/modelos', `${codigo}.json`), 'utf8'));
@@ -213,7 +213,7 @@ export function FamilyPage({ locale, slug }: { locale: Locale; slug: string }) {
             </section>
           </main>
           <Footer />
-          <Configurator />
+          <Recorrido />
           <SelectionSummary />
           <Toast />
         </RecorridoProvider>

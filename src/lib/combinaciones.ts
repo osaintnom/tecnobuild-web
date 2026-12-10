@@ -44,3 +44,15 @@ export function elegir(variantes: Modelo[], pick: Pick, a: Attr, v: string): Pic
   const fallback = variantes.find((m) => val(m, a) === v);
   return Object.fromEntries(ATTRS.map((b) => [b, fallback ? val(fallback, b) : undefined]));
 }
+
+/** Subpasos del recorrido dentro de una familia. */
+export type Sub = 'base' | Attr | 'confirmar';
+
+/**
+ * Subpasos para una medida: la medida si hay más de una, cada atributo con más de una opción en esa medida
+ * y la confirmación. Se calcula por medida (no por lo ya elegido) para que la cantidad no salte mientras elegís.
+ */
+export function subpasosDe(bases: [string, Modelo[]][], base: string | null): Sub[] {
+  const variantes = bases.find(([b]) => b === base)?.[1] ?? [];
+  return [...(bases.length > 1 ? ['base' as const] : []), ...opcionesDe(variantes).filter((o) => o.vals.length > 1).map((o) => o.a), 'confirmar'];
+}

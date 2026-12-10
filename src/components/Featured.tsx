@@ -5,7 +5,7 @@ import { FEATURED, type FeaturedIcon } from '@/content/destacados';
 import { famById, publicUrl } from '@/content/catalog';
 import { familyPath } from '@/i18n/config';
 import { useI18n } from '@/i18n/I18nProvider';
-import { useSelection } from '@/state/selection';
+import { useAbrirRecorrido } from '@/state/RecorridoProvider';
 import { scrollToId } from '@/lib/smooth';
 import { prefersReduced } from '@/lib/motion';
 import './featured.css';
@@ -26,12 +26,12 @@ const Icon = ({ k }: { k: FeaturedIcon }) => (
 /**
  * Encabezado del catálogo con destacados (estilo vitrina): el título del catálogo y el producto en un solo
  * bloque de estudio. Rota cada 5 s (la línea naranja de la pestaña marca el tiempo); se pausa al pasar el
- * mouse o con el foco adentro, y queda quieto con «reducir movimiento». El botón abre el configurador si la
- * familia ya está en el catálogo; si no, lleva al pedido con el modelo nombrado.
+ * mouse o con el foco adentro, y queda quieto con «reducir movimiento». El botón abre el recorrido en esa familia
+ * si ya está en el catálogo; si no, lleva al pedido con el modelo nombrado.
  */
 export function Featured() {
   const { t: { catalog: tc, featured: t }, locale } = useI18n();
-  const { openConfigurator } = useSelection();
+  const { abrirFamilia } = useAbrirRecorrido();
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const [still, setStill] = useState(false);
@@ -42,7 +42,7 @@ export function Featured() {
   const next = useCallback(() => { if (!still) setI((v) => (v + 1) % n); }, [still, n]);
 
   function quote(codigo: string, modelo: string, nombre: string) {
-    if (famById[codigo]) { openConfigurator(codigo, modelo); return; }
+    if (famById[codigo]) { abrirFamilia(codigo, modelo, 'destacado'); return; }
     const msg = document.getElementById('q-msg') as HTMLTextAreaElement | null;
     if (msg && !msg.value.trim()) msg.value = t.ask(nombre, modelo);
     scrollToId('cotizar');

@@ -1,6 +1,6 @@
 // Catálogo real, generado desde el maestro de modelos con `npm run sync:catalogo` (scripts/sync-catalogo.mjs).
 // catalogo.json tiene el índice de familias; los modelos de cada familia están en
-// public/catalogo/modelos/<FAMILIA>.json y se cargan al abrir el configurador.
+// public/catalogo/modelos/<FAMILIA>.json y se cargan al abrir una familia en el recorrido.
 import data from './catalogo.json';
 
 export type AmbId = 'balcon' | 'cocina' | 'bano' | 'vestidor';

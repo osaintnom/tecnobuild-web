@@ -10,7 +10,7 @@
 // público: por eso solo se copian las columnas de PUBLIC_* y nunca el archivo original.
 // Salidas:
 //   src/content/catalogo.json          índice de familias (va dentro de la página)
-//   public/catalogo/modelos/<FAM>.json modelos de cada familia (se cargan al abrir el configurador)
+//   public/catalogo/modelos/<FAM>.json modelos de cada familia (se cargan al abrir una familia en el recorrido)
 import ExcelJS from 'exceljs';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';

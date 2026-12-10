@@ -8,7 +8,7 @@ import { RecorridoProvider } from '@/state/RecorridoProvider';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import { Reveals } from '@/components/Reveals';
 import { PageChrome } from '@/components/PageChrome';
-import { Configurator } from '@/components/Configurator';
+import { Recorrido } from '@/components/recorrido/Recorrido';
 import { SelectionSummary } from '@/components/SelectionSummary';
 import { Toast } from '@/components/Toast';
 import { Footer } from '@/components/Footer';
@@ -51,7 +51,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             <Contact />
           </main>
           <Footer />
-          <Configurator />
+          <Recorrido />
           <SelectionSummary />
           <Toast />
         </RecorridoProvider>

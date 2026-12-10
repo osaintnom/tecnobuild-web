@@ -6,7 +6,7 @@
 export type FeaturedIcon = 'tilt' | 'proj' | 'glass' | 'seal' | 'slim' | 'blind';
 
 export interface Featured {
-  /** Código de familia (como en los catálogos de fábrica). Si la familia ya está en el catálogo, abre el configurador. */
+  /** Código de familia (como en los catálogos de fábrica). Si la familia ya está en el catálogo, abre el recorrido en ella. */
   codigo: string;
   /** Modelo que se nombra en el pedido mientras la familia no esté en el catálogo. */
   modelo: string;

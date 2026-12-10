@@ -1,11 +1,10 @@
 'use client';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { famById, type AmbId } from '@/content/catalog';
-import { track } from '@/lib/analytics';
 
 /** Un modelo elegido: el código TB exacto viaja en el pedido de cotización. */
 export interface SelItem { codigo: string; familia: string; nombre: string; detalle: string; ambiente?: AmbId; nota: string }
-/** Filtro del catálogo compartido entre la grilla, el edificio y el configurador. */
+/** Filtro del catálogo compartido entre la grilla y el edificio. */
 export interface Filtro { ambiente?: AmbId; rubro?: string; categoria?: string }
 
 interface Ctx {
@@ -15,11 +14,7 @@ interface Ctx {
   clear: () => void;
   filtro: Filtro;
   setFiltro: (f: Filtro) => void;
-  // Hojas (configurador y resumen) y avisos. El configurador abre una familia; `cfgCodigo` preselecciona un modelo.
-  cfgFamilia: string | null;
-  cfgCodigo: string | null;
-  openConfigurator: (familia: string, codigo?: string) => void;
-  closeConfigurator: () => void;
+  // Hoja del resumen y avisos. La hoja del recorrido vive en RecorridoProvider.
   summaryOpen: boolean;
   setSummaryOpen: (v: boolean) => void;
   toast: string | null;
@@ -43,8 +38,6 @@ function load(): Map<string, SelItem> {
 export function SelectionProvider({ children }: { children: ReactNode }) {
   const [selection, setSelection] = useState<Map<string, SelItem>>(() => new Map());
   const [filtro, setFiltro] = useState<Filtro>({});
-  const [cfgFamilia, setCfgFamilia] = useState<string | null>(null);
-  const [cfgCodigo, setCfgCodigo] = useState<string | null>(null);
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [pulseKey, setPulseKey] = useState(0);
@@ -70,13 +63,10 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
   const value = useMemo<Ctx>(() => ({
     selection, upsert, remove, clear,
     filtro, setFiltro,
-    cfgFamilia, cfgCodigo,
-    openConfigurator: (fam, codigo) => { track('configurator_open', { family: fam }); setSummaryOpen(false); setCfgCodigo(codigo ?? null); setCfgFamilia(fam); },
-    closeConfigurator: () => setCfgFamilia(null),
     summaryOpen, setSummaryOpen,
     toast, showToast,
     pulseKey, pulse: () => setPulseKey((k) => k + 1),
-  }), [selection, upsert, remove, clear, filtro, cfgFamilia, cfgCodigo, summaryOpen, toast, showToast, pulseKey]);
+  }), [selection, upsert, remove, clear, filtro, summaryOpen, toast, showToast, pulseKey]);
 
   return <SelectionContext.Provider value={value}>{children}</SelectionContext.Provider>;
 }
