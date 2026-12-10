@@ -14,7 +14,7 @@ Los textos viven en `src/i18n/es.tsx` y `src/i18n/en.tsx`. Las restricciones de 
 
 | Dónde | Español | Inglés | Lleva a |
 |---|---|---|---|
-| Principal | Armá tu cotización | Build your quote | Configurador del catálogo |
+| Principal | Armá tu cotización | Build your quote | Catálogo (recorrido guiado) |
 | Secundario | Contactanos | Get in touch | Formulario de contacto |
 | Encabezado | Ver catálogo / Cotizar | View catalog / Get a quote | Catálogo / cotización |
 

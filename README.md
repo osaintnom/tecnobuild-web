@@ -33,11 +33,11 @@ Genera `src/content/catalogo.json` y `public/catalogo/modelos/*.json`. Fotos opc
 | `src/views/` | Las dos páginas (`HomePage`, `CatalogPage`), compartidas por los dos idiomas |
 | `src/i18n/` | Idiomas y rutas (`config.ts`), diccionarios `es.tsx` / `en.tsx`, textos del catálogo en inglés (`catalog-en.ts`) y `useI18n()` |
 | `src/sections/` | Una sección por archivo. Quiénes somos: Hero, About, Origin (+ llegada), Responsible, BuildingShowcase, Clients, Faq, Contact. Catálogo: CatalogView, Quote |
-| `src/components/` | Encabezado e índice de capítulos, configurador, resumen de selección, hojas, pie |
+| `src/components/` | Encabezado e índice de capítulos, recorrido guiado (`recorrido/`), resumen de selección, hojas, pie |
 | `src/content/` | Catálogo generado (`catalogo.json`), tipos y ambientes (`catalog.ts`), contacto y oficinas (`site.ts`) |
 | `scripts/` | `sync-catalogo.mjs`: maestro → catálogo público |
 | `src/lib/` | Dibujos SVG (corte del edificio y vistas previas), helpers de motion y scroll |
-| `src/state/` | Estado de la selección, configurador, resumen y avisos |
+| `src/state/` | Estado de la selección, del recorrido, resumen y avisos |
 | `docs/referencia/` | Prototipo navegable original (referencia de experiencia) |
 
 ## Motion

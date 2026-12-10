@@ -36,7 +36,7 @@ Solo hechos confirmados. Todavía no hay, así que no se mencionan:
 - Qué vende TECNO.BUILD (base de la promesa del sitio) → `docs/oferta.md`
 - Mejoras pendientes de la revisión del 09/12/2026 → `docs/tareas-mejora.md`
 - Textos, botones, colores, tipografía, logo o imágenes → `docs/marca-y-copy.md`
-- Secciones, catálogo, configurador, formularios, idiomas o animaciones → `docs/sitio.md`
+- Secciones, catálogo, recorrido guiado, formularios, idiomas o animaciones → `docs/sitio.md`
 - Maestro de modelos, sincronización o fotos del catálogo → `docs/catalogo-datos.md`
 - Dominio, DNS, SEO o metadatos → `docs/publicacion-y-seo.md`
 
