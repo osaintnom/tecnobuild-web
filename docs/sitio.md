@@ -1,8 +1,10 @@
 # El sitio: páginas, formularios, idiomas y motion
 
-Dos páginas. El foco es el **servicio de importación**: quiénes somos cuenta quiénes son y cómo trabajan; el catálogo es donde se elige y se cotiza.
+Tres páginas. El foco es el **servicio de importación**: quiénes somos cuenta quiénes son y cómo trabajan; el catálogo es donde se elige; la cotización es donde se pide.
 
-Elementos globales: encabezado con "Quiénes somos", "Catálogo", "Tu selección (n)" y "Cotizar"; índice lateral de capítulos solo en quiénes somos (desktop); selector ES/EN.
+Elementos globales: encabezado con "Quiénes somos", "Catálogo", "Tu selección (n)" y "Cotizar" (en la página de cotización, "Cotizar" queda marcado como página actual, sin relleno; el menú mobile también lo lista); índice lateral de capítulos solo en quiénes somos (desktop); selector ES/EN.
+
+**Botones de cotizar:** "Cotizar" del encabezado, "Pedí tu cotización" del resumen de la selección, de la franja y del cierre del recorrido, y la banda del final del catálogo llevan a `/cotizar/` (`useIrACotizar` en `src/lib/cotizar.ts`; si ya se está en esa página, baja al formulario). "Armá tu cotización" sigue llevando al catálogo.
 
 ## `/` Quiénes somos (corta)
 
@@ -17,7 +19,7 @@ Elementos globales: encabezado con "Quiénes somos", "Catálogo", "Tu selección
 
 ## `/catalogo/` Catálogo
 
-- **Encabezado con destacados** (10/12/2026, estilo vitrina; `src/components/Featured.tsx`, `featured.css`, datos en `src/content/destacados.ts`, textos en `featured` de los diccionarios): el título del catálogo y el producto en un solo bloque de estudio (fondo, luz de ventana y sombra en CSS). Producto = render de fábrica sin fondo, con el vidrio translúcido (`public/catalogo/destacados/`, WebP). Rota cada 5 s con pestañas que muestran el nombre; se pausa con el mouse o el foco y queda quieto con «reducir movimiento». Atributos: solo lo que dicen las fichas de fábrica (no hay ruptura de puente térmico confirmada). Hoy: oscilobatiente, puerta corrediza y proyectante de aluminio. «Armá tu cotización» abre el recorrido en esa familia, ya en el modelo destacado, y «Ver ficha» lleva a su página; si una familia destacada no está en el catálogo, el botón lleva al pedido con el modelo escrito en el mensaje y no hay «Ver ficha». PVC y bachas, cuando haya renders de fábrica sobre fondo blanco.
+- **Encabezado con destacados** (10/12/2026, estilo vitrina; `src/components/Featured.tsx`, `featured.css`, datos en `src/content/destacados.ts`, textos en `featured` de los diccionarios): el título del catálogo y el producto en un solo bloque de estudio (fondo, luz de ventana y sombra en CSS). Producto = render de fábrica sin fondo, con el vidrio translúcido (`public/catalogo/destacados/`, WebP). Rota cada 5 s con pestañas que muestran el nombre; se pausa con el mouse o el foco y queda quieto con «reducir movimiento». Atributos: solo lo que dicen las fichas de fábrica (no hay ruptura de puente térmico confirmada). Hoy: oscilobatiente, puerta corrediza y proyectante de aluminio. «Armá tu cotización» abre el recorrido en esa familia, ya en el modelo destacado, y «Ver ficha» lleva a su página; si una familia destacada no está en el catálogo, el botón lleva a la página de cotización con `?modelo=<código>` y el modelo escrito en el mensaje, y no hay «Ver ficha». PVC y bachas, cuando haya renders de fábrica sobre fondo blanco.
 - **Una tarjeta por familia** del maestro (`TB-XX01`): foto si la tiene; si no, el dibujo de su categoría (`src/lib/preview.ts`).
 - **Filtros:** rubro, categoría, color y ancho de mueble, más buscador por nombre o código TB. Aviso "Datos de prueba" mientras `prueba: true`.
 - **Edificio interactivo por ambientes**, conectado con la grilla (`src/lib/building.ts`; debajo, botones por ambiente para teclado y mobile): PB–P1 balcones y escaleras → P2–P4 cocinas → P5–P6 baños → P7 vestidores. Cada categoría aparece una sola vez y cada piso es una escena con pocos elementos; los rótulos van en filas arriba de cada piso con línea guía. Tocar un elemento filtra su categoría; la llave de un ambiente filtra el ambiente; pasar por una tarjeta marca su categoría en el corte.
@@ -31,11 +33,19 @@ Elementos globales: encabezado con "Quiénes somos", "Catálogo", "Tu selección
   - **Franja fija abajo:** «Tu selección (n)» con las últimas miniaturas (se despliega la lista; Esc la pliega sin cerrar la hoja), «Salir» (todo queda guardado) y «Pedí tu cotización».
   - **Entradas:** botones «Armá tu cocina / baño / balcón / vestidor / Armá tus aberturas» debajo de la bajada del catálogo (abren en el primer paso sin tilde, o en el cierre si están todos); tarjeta de la grilla, botón de la página de familia, destacado y «Editar» de la selección abren el recorrido en esa familia («Editar» y el destacado, ya en la confirmación con el modelo y su nota).
 - **Página por familia:** `/catalogo/tb-xx-yy01/` y `/en/catalog/tb-xx-yy01/` (`src/views/FamilyPage.tsx`), generadas en el build: nombre, descripción, datos, tabla de modelos, relacionadas y botón que abre el recorrido en esa familia. La URL es el código en minúsculas. Las tarjetas de la grilla enlazan ahí, pero el clic común abre el recorrido. Están en el sitemap.
-- **Pedí tu cotización** al final, con la selección precargada (códigos TB y ambientes). La selección se guarda en el navegador y sigue entre páginas e idiomas.
+- **Banda final** (`src/sections/QuoteBand.tsx`, carbón): cuántos modelos hay en la selección y «Pedí tu cotización», que lleva a `/cotizar/`. El formulario ya no está en el catálogo.
+
+## `/cotizar/` Pedí tu cotización
+
+`/cotizar/` y `/en/quote/` (`src/views/QuotePage.tsx`, sección `src/sections/Quote.tsx`, la única fuente del formulario).
+
+- **Arriba (hueso):** título «Pedí tu cotización.» y «Tu selección (n)» con la lista; «Editar» abre el recorrido en la misma página. Con la selección vacía: aviso de que se puede pedir igual, «Ver el catálogo» y los botones «Armá tu …» del recorrido.
+- **Abajo (carbón, `#cotizar`):** «Tus datos y tu obra.», el formulario con la selección precargada (códigos TB y ambientes); al costado (en mobile, después), mail y WhatsApp. Se puede mandar sin modelos elegidos.
+- La selección se guarda en el navegador y sigue entre páginas e idiomas.
 
 ## Formularios
 
-- **Cotización (catálogo):** nombre*, empresa, teléfono o WhatsApp*, ubicación de la obra*, tamaño aproximado (unidades o m²), pisos, link del proyecto, ambientes (precargados), mensaje. Lleva los códigos TB elegidos.
+- **Cotización (`/cotizar/`):** nombre*, empresa, teléfono o WhatsApp*, ubicación de la obra*, tamaño aproximado (unidades o m²), pisos, link del proyecto, ambientes (precargados), mensaje. Lleva los códigos TB elegidos.
 - **Contacto (quiénes somos):** nombre*, teléfono o WhatsApp*, empresa, pisos, link del proyecto, obra.
 - **Confirmación:** "Recibimos tu consulta. Te contactamos para responder tus dudas y armar tu cotización." Sin plazo.
 - **Envío:** Google Apps Script → planilla (hoja «Consultas») + aviso por mail. Instalación del script en `formularios/README.md`; URL en `FORMS_ENDPOINT` (`src/content/site.ts`), envío en `src/lib/forms.ts`. Con `FORMS_ENDPOINT` en null no envían y muestran «Versión de prueba». Campo trampa `_hp` contra bots. Si se edita el script, publicar una versión nueva de la misma implementación para no cambiar la URL.
@@ -52,7 +62,7 @@ Elementos globales: encabezado con "Quiénes somos", "Catálogo", "Tu selección
 
 El sitio completo está en español e inglés.
 
-- **Rutas:** español en la raíz (`/`, `/catalogo/`), inglés bajo `/en/` (`/en/`, `/en/catalog/`). Un layout raíz por idioma (`src/app/(es)`, `src/app/(en)`) para que `<html lang>` salga bien; canonical y hreflang en los metadatos.
+- **Rutas:** español en la raíz (`/`, `/catalogo/`, `/cotizar/`), inglés bajo `/en/` (`/en/`, `/en/catalog/`, `/en/quote/`). Un layout raíz por idioma (`src/app/(es)`, `src/app/(en)`) para que `<html lang>` salga bien; canonical y hreflang en los metadatos.
 - **Textos:** diccionarios `src/i18n/es.tsx` y `en.tsx` (mismas claves, tipo `Dict`), leídos con `useI18n()`.
 - **Catálogo:** los filtros usan los valores del maestro (en español) y solo se traduce lo que se ve (`src/i18n/catalog-en.ts`). Familia o categoría sin traducción se ve en español. Medidas, detalles y variantes quedan en español.
 - **Toggle ES | EN** en el encabezado y el menú mobile: el activo relleno en naranja; el otro enlaza a la misma página.

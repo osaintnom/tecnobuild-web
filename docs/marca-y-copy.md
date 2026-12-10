@@ -18,7 +18,7 @@ Los textos viven en `src/i18n/es.tsx` y `src/i18n/en.tsx`. Las restricciones de 
 | Secundario | Contactanos | Get in touch | Formulario de contacto |
 | Encabezado | Ver catálogo / Cotizar | View catalog / Get a quote | Catálogo / cotización |
 
-Son siempre esos dos botones ("Armá tu obra" quedó descartado). En el catálogo, el formulario se titula "Pedí tu cotización." WhatsApp es canal secundario.
+Son siempre esos dos botones ("Armá tu obra" quedó descartado). La página de cotización (`/cotizar/`) se titula "Pedí tu cotización." WhatsApp es canal secundario.
 
 ## Inglés
 

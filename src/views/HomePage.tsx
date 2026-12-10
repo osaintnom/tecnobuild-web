@@ -30,7 +30,7 @@ export const homeMetadata = (locale: Locale): Metadata => {
   return { title: t.homeTitle, description: t.homeDesc, alternates: alternates(locale, 'home') };
 };
 
-// Quiénes somos: quiénes son, cómo importan y quiénes confiaron. El catálogo y la cotización viven en /catalogo.
+// Quiénes somos: quiénes son, cómo importan y quiénes confiaron. El catálogo vive en /catalogo/ y la cotización en /cotizar/.
 export function HomePage({ locale }: { locale: Locale }) {
   return (
     <I18nProvider locale={locale}>

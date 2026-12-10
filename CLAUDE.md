@@ -1,6 +1,6 @@
 # TECNO.BUILD: sitio web
 
-Sitio estático (Next.js + TypeScript, GSAP, Lenis) en español e inglés: quiénes somos (`/`) y catálogo (`/catalogo/`). Si una tarea contradice algo de acá o de `docs/`, consultar antes de cambiarlo.
+Sitio estático (Next.js + TypeScript, GSAP, Lenis) en español e inglés: quiénes somos (`/`), catálogo (`/catalogo/`) y cotización (`/cotizar/`). Si una tarea contradice algo de acá o de `docs/`, consultar antes de cambiarlo.
 
 **El repo es público.** Datos internos (costos, proveedores, cuentas, enlaces privados, estrategia) van en `CLAUDE.local.md`, que no se sube.
 

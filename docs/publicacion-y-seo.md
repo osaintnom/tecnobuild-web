@@ -9,3 +9,4 @@
 - Revisión de diseño y SEO: `revision/2026-11-26-revision-diseno-seo.md`.
 - **Asistentes de IA:** `src/app/llms.txt/route.ts` genera `llms.txt` en el build desde «Tus dudas» y el catálogo. Los datos de la empresa están escritos ahí: si cambia un hecho, actualizarlo.
 - **Títulos de página:** llevan las palabras por las que se busca (importación, terminaciones, rubros), no la tagline. Las páginas de familia comparten su foto y el catálogo publica la lista de familias en el JSON-LD.
+- **Cotización** (`/cotizar/`, `/en/quote/`): indexada, con canonical y hreflang, en el sitemap (prioridad 0.5), en `llms.txt` y como `ContactPage` en el JSON-LD.
