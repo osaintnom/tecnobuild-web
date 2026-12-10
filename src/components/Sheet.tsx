@@ -44,6 +44,8 @@ export function Sheet({ open, onClose, labelledBy, kicker, kickerId, closeLabel,
       aria-labelledby={labelledBy}
       onCancel={onCancel}
       onClose={() => {
+        // El evento llega después de cerrar: si la hoja ya se volvió a abrir, es de la vez anterior.
+        if (ref.current?.open) return;
         lockScroll(false);
         onClose();
         const el = lastFocus.current as HTMLElement | null;

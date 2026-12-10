@@ -86,3 +86,15 @@ dialog.sheet.sheet-rc{width:min(600px,100%)}
   .rc-tit h2{font-size:1.3rem}
   .rc-acciones .btn{min-height:44px}
 }
+
+/* Entradas desde el catálogo («Armá tu …»). Botones de borde: el único lleno de la página sigue siendo «Armá tu cotización». */
+.rc-entradas{display:grid;gap:10px}
+.rc-entradas-t{margin:0;font:500 var(--mono-s)/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gris-osc)}
+.rc-entradas ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.rc-entradas .rc-rec{width:auto;min-height:48px;padding:4px 14px 4px 6px}
+.rc-entradas .rc-rec-d{width:40px}
+@media (max-width:700px){
+  .rc-entradas ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .rc-entradas ul::-webkit-scrollbar{display:none}
+  .rc-entradas li{flex:none}
+}

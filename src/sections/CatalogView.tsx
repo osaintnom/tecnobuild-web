@@ -10,6 +10,7 @@ import { useAbrirRecorrido } from '@/state/RecorridoProvider';
 import { BuildingSVG } from '@/components/BuildingSVG';
 import { ModelPreview } from '@/components/ModelPreview';
 import { Featured } from '@/components/Featured';
+import { ArmarAmbientes } from '@/components/recorrido/ArmarAmbientes';
 
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const PAGE = 24;
@@ -110,6 +111,7 @@ export function CatalogView() {
       <div className="wrap cat-head">
         <Featured />
         <p className="lead">{t.lead}</p>
+        <ArmarAmbientes />
         {CATALOGO.prueba && <p className="b-note">{t.testData(CATALOGO.generado.split('-').reverse().join('/'))}</p>}
       </div>
 
