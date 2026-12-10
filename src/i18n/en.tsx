@@ -220,6 +220,31 @@ export const en: Dict = {
     removeAria: (name: string, code: string) => `Remove ${name} ${code}`,
   },
 
+  featured: {
+    aria: 'Featured',
+    slide: (i: number, n: number) => `${i} of ${n}`,
+    quote: 'Build your quote',
+    sheet: 'See product line',
+    ask: (name: string, code: string) => `I'm interested in the ${name} (${code}). Quantity and opening sizes: `,
+    items: {
+      'TB-JY-LA03': {
+        tab: 'Tilt & turn', kind: 'Opening window · Aluminum', title: ['Tilt & turn, ', 'series 75'],
+        lead: 'Tilts in to ventilate safely, or swings open for cleaning.',
+        attrs: ['Tilt or turn', 'Double glazing standard, triple optional', 'EPDM gaskets'],
+      },
+      'TB-JY-LC06': {
+        tab: 'Sliding door', kind: 'Sliding door · Aluminum', title: ['Sliding door, ', 'two panels'],
+        lead: 'A slim profile that lets the glass take over. For living rooms and balcony exits.',
+        attrs: ['Slim profile', 'Blinds inside the glass, optional', 'EPDM gaskets'],
+      },
+      'TB-JY-LA02': {
+        tab: 'Awning', kind: 'Opening window · Aluminum', title: ['Awning window, ', 'series 75'],
+        lead: 'Opens outward, hinged at the top. Our high-end awning, with a sturdy frame.',
+        attrs: ['Opens outward', 'Double glazing standard, triple optional', 'EPDM gaskets'],
+      },
+    },
+  },
+
   catalog: {
     eyebrow: 'Catalog',
     title: 'Build your quote.',

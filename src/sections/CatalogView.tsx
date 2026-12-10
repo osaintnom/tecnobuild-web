@@ -8,6 +8,7 @@ import { floorsLabel } from '@/lib/building';
 import { useSelection } from '@/state/selection';
 import { BuildingSVG } from '@/components/BuildingSVG';
 import { ModelPreview } from '@/components/ModelPreview';
+import { Featured } from '@/components/Featured';
 
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const PAGE = 24;
@@ -104,8 +105,7 @@ export function CatalogView() {
   return (
     <section className="catalog" id="catalogo" data-tone="light">
       <div className="wrap cat-head">
-        <p className="eyebrow">{t.eyebrow}</p>
-        <h1 className="h2">{t.title}</h1>
+        <Featured />
         <p className="lead">{t.lead}</p>
         {CATALOGO.prueba && <p className="b-note">{t.testData(CATALOGO.generado.split('-').reverse().join('/'))}</p>}
       </div>

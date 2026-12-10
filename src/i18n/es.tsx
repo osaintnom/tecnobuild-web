@@ -217,6 +217,32 @@ export const es = {
     removeAria: (name: string, code: string) => `Quitar ${name} ${code}`,
   },
 
+  featured: {
+    aria: 'Destacados',
+    slide: (i: number, n: number) => `${i} de ${n}`,
+    quote: 'Armá tu cotización',
+    sheet: 'Ver ficha',
+    /** Mensaje que se precarga en el pedido cuando la familia todavía no está en el catálogo. */
+    ask: (name: string, code: string) => `Me interesa ${name} (${code}). Cantidad y medidas de los vanos: `,
+    items: {
+      'TB-JY-LA03': {
+        tab: 'Oscilobatiente', kind: 'Ventana de abrir · Aluminio', title: ['Oscilobatiente ', 'línea 75'],
+        lead: 'Abre inclinada para ventilar con seguridad, o de abrir para limpiar.',
+        attrs: ['Inclinada o de abrir', 'DVH de serie, triple opcional', 'Burletes de EPDM'],
+      },
+      'TB-JY-LC06': {
+        tab: 'Puerta corrediza', kind: 'Puerta corrediza · Aluminio', title: ['Puerta corrediza ', 'de 2 hojas'],
+        lead: 'Perfil angosto para que domine el vidrio. Para livings y salidas a balcón.',
+        attrs: ['Perfil angosto', 'Cortina en el vidrio, opcional', 'Burletes de EPDM'],
+      },
+      'TB-JY-LA02': {
+        tab: 'Proyectante', kind: 'Ventana de abrir · Aluminio', title: ['Proyectante ', 'línea 75'],
+        lead: 'Abre hacia afuera con bisagra arriba. La proyectante de gama alta, con marco robusto.',
+        attrs: ['Abre hacia afuera', 'DVH de serie, triple opcional', 'Burletes de EPDM'],
+      },
+    } as Record<string, { tab: string; kind: string; title: [string, string]; lead: string; attrs: string[] }>,
+  },
+
   catalog: {
     eyebrow: 'Catálogo',
     title: 'Armá tu cotización.',
