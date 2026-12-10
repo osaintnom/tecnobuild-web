@@ -1,5 +1,5 @@
 /* Recorrido guiado (hoja del catálogo): mapa de pasos, vistas, franja de la selección. */
-dialog.sheet.sheet-rc{width:min(600px,100%)}
+dialog.sheet.sheet-rc{width:min(600px,100%);overflow:hidden}
 
 /* Mapa de pasos */
 .rc-mapa ol{list-style:none;margin:0;padding:12px 12px 10px;display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
@@ -97,4 +97,24 @@ dialog.sheet.sheet-rc{width:min(600px,100%)}
   .rc-entradas ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
   .rc-entradas ul::-webkit-scrollbar{display:none}
   .rc-entradas li{flex:none}
+}
+
+/* Animación de agregar */
+.rc-ocupado{pointer-events:none}
+.rc-in{animation:rcIn .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rcIn{from{transform:translateX(calc(var(--dir) * 48px));opacity:0}}
+.rc-add-lbl{transition:opacity .12s}
+.rc-add[data-ok] .rc-add-lbl{opacity:0}
+.rc-add[data-ok] .rc-tick{opacity:1}
+.rc-tick path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .3s .08s cubic-bezier(.65,0,.35,1)}
+.rc-add[data-ok] .rc-tick path{stroke-dashoffset:0}
+.rc-vuelo{position:absolute;z-index:20;pointer-events:none;will-change:transform}
+.rc-vuelo>div{width:100%;height:100%;display:grid;place-items:center;overflow:hidden;border-radius:6px;background:#fff;box-shadow:0 12px 28px rgba(0,0,0,.22);will-change:transform}
+.rc-vuelo img{width:100%;height:100%;object-fit:contain;display:block}
+.rc-vuelo svg{width:90%;height:auto}
+.rc-rueda{animation:rcRueda .3s var(--ease)}
+@keyframes rcRueda{from{transform:translateY(90%);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .rc-in,.rc-rueda{animation:none}
+  .rc-tick path,.rc-add-lbl{transition:none}
 }
