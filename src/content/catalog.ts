@@ -7,7 +7,8 @@ export type AmbId = 'balcon' | 'cocina' | 'bano' | 'vestidor';
 
 export interface Familia {
   codigo: string;
-  ambiente: AmbId;
+  /** Ambiente del edificio. Sin ambiente (aberturas): en la grilla y los filtros, no en el corte. */
+  ambiente?: AmbId;
   rubro: string;
   categoria: string;
   linea?: string;
@@ -62,7 +63,7 @@ export type Dibujo =
   | 'sink-drain' | 'sink' | 'sink2' | 'sink-round' | 'counter' | 'basin' | 'laundry' | 'faucet' | 'faucet-b' | 'strainer'
   | 'column' | 'panel' | 'rack' | 'basket' | 'corner' | 'liftup' | 'bin' | 'door-basket' | 'wardrobe'
   | 'rail-glass' | 'post' | 'handrail' | 'rail-cable' | 'rail-bars' | 'canopy' | 'wood' | 'stair'
-  | 'screen' | 'hinge' | 'slider';
+  | 'screen' | 'hinge' | 'slider' | 'window-slide' | 'window-open';
 
 const DIBUJO_POR_CATEGORIA: Record<string, Dibujo> = {
   'Bachas con escurridor': 'sink-drain', 'Bachas sin escurridor': 'sink', 'Bachas de esquinas rectas y bajo mesada': 'sink',
@@ -74,6 +75,7 @@ const DIBUJO_POR_CATEGORIA: Record<string, Dibujo> = {
   'Barandas de vidrio': 'rail-glass', 'Postes de baranda': 'post', 'Pasamanos y accesorios': 'handrail', 'Barandas de cable': 'rail-cable',
   'Rellenos y barandas de aluminio': 'rail-bars', 'Fachadas y aleros de vidrio': 'canopy', 'Madera y materia prima': 'wood', 'Escaleras': 'stair',
   'Mamparas de baño': 'screen', 'Herrajes de mampara': 'hinge', 'Herrajes de puertas de vidrio y corredizas': 'slider',
+  'Corredizas de aluminio': 'window-slide', 'Corredizas de PVC': 'window-slide', 'Ventanas de abrir de aluminio': 'window-open', 'Batientes de PVC': 'window-open',
 };
 
 export function dibujoDe(f: Familia): Dibujo {

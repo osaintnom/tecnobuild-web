@@ -29,7 +29,7 @@ export function Quote() {
   useEffect(() => {
     setCats((prev) => {
       const next = new Set(prev);
-      selection.forEach((s) => next.add(s.ambiente));
+      selection.forEach((s) => { if (s.ambiente) next.add(s.ambiente); });
       return next;
     });
   }, [selection]);
@@ -79,7 +79,7 @@ export function Quote() {
 
   function again() {
     formRef.current?.reset();
-    setCats(new Set([...selection.values()].map((s) => s.ambiente)));
+    setCats(new Set([...selection.values()].flatMap((s) => (s.ambiente ? [s.ambiente] : []))));
     setErrors({});
     setSent(null);
     requestAnimationFrame(() => (formRef.current?.elements.namedItem('nombre') as HTMLElement | null)?.focus());

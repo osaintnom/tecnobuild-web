@@ -96,7 +96,7 @@ export function FamilyPage({ locale, slug }: { locale: Locale; slug: string }) {
   const facts: [string, string][] = [
     [t.facts.code, f.codigo],
     [t.facts.category, `${ct.rubro(f.rubro)} · ${cat}`],
-    [t.facts.room, ct.amb(f.ambiente).nombre],
+    ...(f.ambiente ? [[t.facts.room, ct.amb(f.ambiente).nombre] as [string, string]] : []),
     [t.facts.models, String(f.modelos)],
     ...(f.colores.length ? [[t.facts.colors, f.colores.map(ct.color).join(', ')] as [string, string]] : []),
     ...(f.muebles.length ? [[t.facts.widths, `${f.muebles.join(', ')} mm`] as [string, string]] : []),

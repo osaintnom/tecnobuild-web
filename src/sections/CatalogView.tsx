@@ -73,6 +73,7 @@ export function CatalogView() {
     if (filtro.ambiente) return filtro.ambiente;
     if (!filtro.rubro && !filtro.categoria) return undefined;
     const ambs = new Set(results.map((f) => f.ambiente));
+    if (ambs.has(undefined)) return undefined;
     return ambs.size === 1 ? [...ambs][0] : undefined;
   }, [filtro, results]);
 

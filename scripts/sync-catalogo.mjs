@@ -1,6 +1,10 @@
-// Genera el catálogo público a partir del maestro de modelos.
+// Genera el catálogo público a partir del maestro de modelos y de los archivos extra de data/
+// (hoy: TB-aberturas-*.xlsx, con las mismas hojas y columnas públicas que el maestro).
 //
 //   npm run sync:catalogo -- data/TB-modelos-MAESTRO.xlsx
+//
+// Si el maestro no está en data/, se conservan las familias que ya están en catalogo.json y solo se
+// actualizan las de los archivos extra.
 //
 // El maestro tiene columnas internas (proveedor, código del proveedor, costo, precio) y el repo es
 // público: por eso solo se copian las columnas de PUBLIC_* y nunca el archivo original.
@@ -8,10 +12,13 @@
 //   src/content/catalogo.json          índice de familias (va dentro de la página)
 //   public/catalogo/modelos/<FAM>.json modelos de cada familia (se cargan al abrir el configurador)
 import ExcelJS from 'exceljs';
-import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const src = resolve(process.argv[2] ?? 'data/TB-modelos-MAESTRO.xlsx');
+const DATA = resolve('data');
+const EXTRAS = existsSync(DATA) ? readdirSync(DATA).filter((n) => /^TB-aberturas.*\.xlsx$/i.test(n)).map((n) => `${DATA}/${n}`) : [];
+const hayMaestro = existsSync(src);
 const OUT_INDEX = resolve('src/content/catalogo.json');
 const OUT_MODELS = resolve('public/catalogo/modelos');
 // Fotos opcionales: public/catalogo/fotos/<FAMILIA>/principal.(webp|jpg|png). Sin foto, la página muestra el dibujo.
@@ -29,6 +36,8 @@ const AMBIENTE_POR_LINEA = {
   'Vestidor': 'vestidor',
   'Barandas': 'balcon', 'Escaleras': 'balcon', 'Vidrio estructural': 'balcon', 'Puertas': 'balcon',
 };
+// Líneas que se publican sin ambiente: están en la grilla y los filtros, pero no en el corte del edificio.
+const LINEAS_SIN_AMBIENTE = new Set(['Aberturas']);
 const AMBIENTE_POR_NOMBRE = { 'cocinas': 'cocina', 'cocina': 'cocina', 'baños': 'bano', 'baño': 'bano', 'vestidores': 'vestidor', 'vestidor': 'vestidor', 'balcones y escaleras': 'balcon', 'balcón': 'balcon', 'escaleras': 'balcon' };
 
 const clean = (v) => {
@@ -73,20 +82,30 @@ function medida(m) {
   return d.length ? `${d.join('×')} mm` : undefined;
 }
 
-const wb = new ExcelJS.Workbook();
-await wb.xlsx.readFile(src);
-const familias = readSheet(wb, 'Familias', PUBLIC_FAMILY);
-const modelos = readSheet(wb, 'Modelos', PUBLIC_MODEL);
+const familias = [], modelos = [];
+for (const file of [...(hayMaestro ? [src] : []), ...EXTRAS]) {
+  const wb = new ExcelJS.Workbook();
+  await wb.xlsx.readFile(file);
+  familias.push(...readSheet(wb, 'Familias', PUBLIC_FAMILY));
+  modelos.push(...readSheet(wb, 'Modelos', PUBLIC_MODEL));
+}
+if (!hayMaestro && !EXTRAS.length) throw new Error(`No está el maestro (${src}) ni archivos extra en data/`);
 
-rmSync(OUT_MODELS, { recursive: true, force: true });
+const previo = existsSync(OUT_INDEX) ? JSON.parse(readFileSync(OUT_INDEX, 'utf8')) : { familias: [] };
+const nuevos = new Set(familias.map((f) => f['Código TB']));
+if (hayMaestro) rmSync(OUT_MODELS, { recursive: true, force: true });
+else {
+  console.warn(`No está el maestro (${src}): se conservan las ${previo.familias.length} familias actuales y se actualizan solo las de ${EXTRAS.map((f) => f.split('/').pop()).join(', ')}.`);
+  for (const c of nuevos) rmSync(`${OUT_MODELS}/${c}.json`, { force: true });
+}
 mkdirSync(OUT_MODELS, { recursive: true });
 
-const index = [];
+const index = hayMaestro ? [] : previo.familias.filter((f) => !nuevos.has(f.codigo));
 const sinAmbiente = new Set();
 for (const f of familias) {
   if (!yes(f['Activa']) || !yes(f['Publicar en web'])) continue;
   const amb = AMBIENTE_POR_NOMBRE[(f['Ambiente'] ?? '').toLowerCase()] ?? AMBIENTE_POR_LINEA[f['Línea']];
-  if (!amb) { sinAmbiente.add(f['Línea'] ?? '(sin línea)'); continue; }
+  if (!amb && !LINEAS_SIN_AMBIENTE.has(f['Línea'])) { sinAmbiente.add(f['Línea'] ?? '(sin línea)'); continue; }
   const ms = modelos.filter((m) => m['Familia'] === f['Código TB'] && yes(m['Activo'])).map((m) => ({
     codigo: m['Código TB'],
     base: m['Código base'] ?? m['Código TB'],
@@ -127,11 +146,13 @@ const CATEGORY_ORDER = ['Bachas con escurridor', 'Bachas sin escurridor', 'Bacha
   'Alacenas', 'Especieros', 'Paneles perforados extraíbles', 'Canastos de puerta', 'Cestos de residuos', 'Mesadas de acero', 'Lavadero',
   'Bachas de baño', 'Grifería de baño', 'Mamparas de baño', 'Herrajes de mampara', 'Vestidor', 'Barandas de vidrio', 'Barandas de cable',
   'Rellenos y barandas de aluminio', 'Postes de baranda', 'Pasamanos y accesorios', 'Escaleras', 'Fachadas y aleros de vidrio',
-  'Herrajes de puertas de vidrio y corredizas', 'Madera y materia prima', 'Accesorios de bacha'];
+  'Herrajes de puertas de vidrio y corredizas', 'Madera y materia prima', 'Corredizas de aluminio', 'Ventanas de abrir de aluminio',
+  'Batientes de PVC', 'Corredizas de PVC', 'Accesorios de bacha'];
 const rank = (c) => { const i = CATEGORY_ORDER.indexOf(c); return i < 0 ? CATEGORY_ORDER.length - 1 : i; };
 index.sort((a, b) => (a.orden ?? 999) - (b.orden ?? 999) || rank(a.categoria) - rank(b.categoria) || a.codigo.localeCompare(b.codigo));
 writeFileSync(OUT_INDEX, JSON.stringify({
-  generado: new Date().toISOString().slice(0, 10),
+  // Sin el maestro, la fecha sigue siendo la de la última vez que se leyó el maestro.
+  generado: hayMaestro || !previo.generado ? new Date().toISOString().slice(0, 10) : previo.generado,
   // Mientras el maestro no esté confirmado, la página lo indica.
   prueba: true,
   familias: index,

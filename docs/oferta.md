@@ -48,7 +48,8 @@ Estado al 09/12/2026. «En catálogo» = tiene familias con código TB en `/cata
 | Producto | En catálogo |
 |---|---|
 | **Pisos y revestimientos** | No |
-| **Cerramientos: ventanas de PVC y de aluminio** | No |
+| Aberturas de aluminio: corredizas y de abrir | Sí (10) |
+| Aberturas de PVC: batientes y corredizas | Sí (9) |
 | **Puertas** | No. **A confirmar** si se siguen ofreciendo: se las trajeron a Sentire y `CLAUDE.md` las nombra. |
 
 ## Servicio
@@ -59,4 +60,5 @@ Estado al 09/12/2026. «En catálogo» = tiene familias con código TB en `/cata
 ## Pendiente
 
 - Confirmar puertas.
-- Sumar al catálogo (o marcar «a pedido» en el sitio) lo que hoy no tiene familias: muebles de cocina y vestidor, pisos y revestimientos, cerramientos y, si se confirman, puertas.
+- Sumar al catálogo (o marcar «a pedido» en el sitio) lo que hoy no tiene familias: muebles de cocina y vestidor, pisos y revestimientos y, si se confirman, puertas.
+- Pedir a la fábrica renders de las aberturas de PVC sobre fondo blanco.

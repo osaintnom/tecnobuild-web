@@ -4,7 +4,7 @@ import { famById, type AmbId } from '@/content/catalog';
 import { track } from '@/lib/analytics';
 
 /** Un modelo elegido: el código TB exacto viaja en el pedido de cotización. */
-export interface SelItem { codigo: string; familia: string; nombre: string; detalle: string; ambiente: AmbId; nota: string }
+export interface SelItem { codigo: string; familia: string; nombre: string; detalle: string; ambiente?: AmbId; nota: string }
 /** Filtro del catálogo compartido entre la grilla, el edificio y el configurador. */
 export interface Filtro { ambiente?: AmbId; rubro?: string; categoria?: string }
 

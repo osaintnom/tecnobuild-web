@@ -5,8 +5,10 @@
 - **Sincronizar:** bajar el maestro a `data/TB-modelos-MAESTRO.xlsx` y correr `npm run sync:catalogo`. El script (`scripts/sync-catalogo.mjs`) copia solo una lista cerrada de columnas públicas y solo lo activo, y genera:
   - `src/content/catalogo.json`: índice de familias.
   - `public/catalogo/modelos/<FAMILIA>.json`: modelos de cada familia (se cargan al abrir el configurador).
+- **Aberturas (10/12/2026):** archivo aparte `data/TB-aberturas-2026.12.xlsx` (mismas hojas y columnas públicas que el maestro; 19 familias y 33 modelos, de los catálogos de aluminio y PVC de 12.2026). Guardarlo en Drive junto al maestro. El script lee el maestro y además todo `data/TB-aberturas*.xlsx`. Si el maestro no está en `data/`, conserva las familias que ya tiene `catalogo.json` y actualiza solo las aberturas. Cuando entren al circuito de proveedores, pasarlas al maestro y borrar este archivo.
+- **Familias sin ambiente:** la línea "Aberturas" se publica sin ambiente: aparece en la grilla, los filtros y el pedido, no en el corte del edificio.
 - **Ambiente:** columna "Ambiente" si existe; si no, sale de "Línea" (Cocina/Lavadero → cocinas, Baño → baños, Vestidor → vestidores, Barandas/Escaleras/Vidrio estructural/Puertas → balcones y escaleras).
 - **Orden:** columna "Orden" si existe; si no, por categoría (bachas y grifería primero, accesorios al final).
-- **Fotos:** `public/catalogo/fotos/<FAMILIA>/principal.(webp|jpg|png)`; el script las detecta.
+- **Fotos:** `public/catalogo/fotos/<FAMILIA>/principal.(webp|jpg|png)`; el script las detecta. Aberturas de aluminio: renders de fábrica sacados del PDF. PVC: sin render todavía (se ve el dibujo de ventana).
 - **Colores:** muestra aproximada en `COLOR_HEX` (`src/content/catalog.ts`) hasta que el maestro tenga una hoja Colores.
 - El maestro de prueba todavía no tiene pisos ni puertas, aunque quiénes somos los nombra: revisar cuando se confirme.

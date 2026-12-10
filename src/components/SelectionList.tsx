@@ -18,7 +18,7 @@ export function SelectionList({ editable = true }: { editable?: boolean }) {
           <li className="sel-item" key={s.codigo}>
             {f && <ModelPreview className="thumb" familia={f} />}
             <span>
-              <span className="k">{cat.amb(s.ambiente)?.nombre} · {s.codigo}</span>
+              <span className="k">{s.ambiente ? `${cat.amb(s.ambiente).nombre} · ` : ''}{s.codigo}</span>
               <span className="nm">{nombre}</span>
               {s.detalle && <span className="cf">{s.detalle}</span>}
               {s.nota && <span className="nt">“{s.nota}”</span>}

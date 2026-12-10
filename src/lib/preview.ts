@@ -132,6 +132,19 @@ export function previewSVG(kind: Dibujo, hex?: string): string {
       o += tube('M12 22H148', c, 5) + P(box(24, 28, 64, 80), GLASS, 1, ' fill-opacity=".6"') + P(box(72, 32, 64, 76), GLASS, 1, ' fill-opacity=".5"');
       o += circ(34, 22, 5, c) + circ(78, 22, 5, c) + circ(84, 22, 5, c) + circ(126, 22, 5, c);
       break;
+    // Aberturas: marco, hojas con vidrio y el esquema de apertura (flechas o líneas de bisagra), como en los catálogos
+    case 'window-slide': {
+      const F = hex ?? '#4A4945';
+      o += P(box(24, 14, 112, 92), F, 1.2) + P(box(30, 20, 52, 80), GLASS, 1) + P(box(78, 20, 52, 80), GLASS, 1);
+      o += L('M42 60H64M58 55L64 60L58 65', 1.4) + L('M118 60H96M102 55L96 60L102 65', 1.4);
+      break;
+    }
+    case 'window-open': {
+      const F = hex ?? '#4A4945';
+      o += P(box(44, 10, 72, 100), F, 1.2) + P(box(50, 16, 60, 60), GLASS, 1) + P(box(50, 80, 60, 24), GLASS, 1);
+      o += L('M50 16L110 46L50 76', 1.1, 0.8) + L('M80 89v2', 1, 0.6);
+      break;
+    }
   }
   return `<svg viewBox="0 0 160 120" aria-hidden="true" focusable="false">${o}</svg>`;
 }
