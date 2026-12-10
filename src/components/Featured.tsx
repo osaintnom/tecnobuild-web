@@ -1,12 +1,12 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { FEATURED, type FeaturedIcon } from '@/content/destacados';
 import { famById, publicUrl } from '@/content/catalog';
 import { familyPath } from '@/i18n/config';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useAbrirRecorrido } from '@/state/RecorridoProvider';
-import { scrollToId } from '@/lib/smooth';
 import { prefersReduced } from '@/lib/motion';
 import './featured.css';
 
@@ -27,10 +27,11 @@ const Icon = ({ k }: { k: FeaturedIcon }) => (
  * Encabezado del catálogo con destacados (estilo vitrina): el título del catálogo y el producto en un solo
  * bloque de estudio. Rota cada 5 s (la línea naranja de la pestaña marca el tiempo); se pausa al pasar el
  * mouse o con el foco adentro, y queda quieto con «reducir movimiento». El botón abre el recorrido en esa familia
- * si ya está en el catálogo; si no, lleva al pedido con el modelo nombrado.
+ * si ya está en el catálogo; si no, lleva a la página de cotización con el modelo nombrado en el mensaje.
  */
 export function Featured() {
-  const { t: { catalog: tc, featured: t }, locale } = useI18n();
+  const { t: { catalog: tc, featured: t }, locale, href } = useI18n();
+  const router = useRouter();
   const { abrirFamilia } = useAbrirRecorrido();
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -41,12 +42,9 @@ export function Featured() {
   useEffect(() => setStill(prefersReduced()), []);
   const next = useCallback(() => { if (!still) setI((v) => (v + 1) % n); }, [still, n]);
 
-  function quote(codigo: string, modelo: string, nombre: string) {
-    if (famById[codigo]) { abrirFamilia(codigo, modelo, 'destacado'); return; }
-    const msg = document.getElementById('q-msg') as HTMLTextAreaElement | null;
-    if (msg && !msg.value.trim()) msg.value = t.ask(nombre, modelo);
-    scrollToId('cotizar');
-    setTimeout(() => msg?.focus({ preventScroll: true }), 900);
+  function quote(codigo: string, modelo: string) {
+    if (famById[codigo]) abrirFamilia(codigo, modelo, 'destacado');
+    else router.push(`${href('quote')}?modelo=${encodeURIComponent(modelo)}`);
   }
 
   return (
@@ -59,7 +57,6 @@ export function Featured() {
           <div className="feat-slides">
             {FEATURED.map((f, k) => {
               const it = t.items[f.codigo];
-              const nombre = it.title.join('').trim();
               const enCatalogo = !!famById[f.codigo];
               return (
                 <div key={f.codigo} className={`feat-sl${k === i ? ' on' : ''}`} role="group" aria-roledescription="slide" aria-label={t.slide(k + 1, n)} aria-hidden={k !== i}>
@@ -70,7 +67,7 @@ export function Featured() {
                     {it.attrs.map((a, j) => <li key={a}><Icon k={f.icons[j]} /><span>{a}</span></li>)}
                   </ul>
                   <div className="feat-cta">
-                    <button type="button" className="btn btn-primary" tabIndex={k === i ? 0 : -1} onClick={() => quote(f.codigo, f.modelo, nombre)}>{t.quote}</button>
+                    <button type="button" className="btn btn-primary" tabIndex={k === i ? 0 : -1} onClick={() => quote(f.codigo, f.modelo)}>{t.quote}</button>
                     {enCatalogo && <Link className="btn-text" href={familyPath(locale, f.codigo)} tabIndex={k === i ? 0 : -1} prefetch={false}>{t.sheet} <span aria-hidden="true">→</span></Link>}
                   </div>
                 </div>

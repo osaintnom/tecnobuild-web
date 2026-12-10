@@ -31,9 +31,11 @@ export function GET() {
     '## Páginas',
     '',
     `- [Quiénes somos](${SITE_URL}${ROUTES.es.home})`,
-    `- [Catálogo y cotización](${SITE_URL}${ROUTES.es.catalog})`,
+    `- [Catálogo](${SITE_URL}${ROUTES.es.catalog})`,
+    `- [Pedí tu cotización](${SITE_URL}${ROUTES.es.quote})`,
     `- [About (English)](${SITE_URL}${ROUTES.en.home})`,
     `- [Catalog (English)](${SITE_URL}${ROUTES.en.catalog})`,
+    `- [Request a quote (English)](${SITE_URL}${ROUTES.en.quote})`,
     '',
     ...(CATALOGO.prueba ? ['El catálogo todavía tiene datos de prueba: no está confirmado.', ''] : []),
     ...RUBROS.flatMap((rubro) => [

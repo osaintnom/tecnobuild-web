@@ -11,6 +11,8 @@ export const es = {
     homeDesc: 'Importamos directo de fábrica terminaciones para desarrolladoras y constructoras: pisos y revestimientos, puertas, cocinas y baños. Instalación opcional en el AMBA.',
     catalogTitle: 'Catálogo: bachas, grifería, herrajes, mamparas y barandas · TECNO.BUILD',
     catalogDesc: 'Bachas, grifería, herrajes de cocina y vestidor, mamparas y barandas importados directo de fábrica. Configurá cada modelo y pedí tu cotización.',
+    quoteTitle: 'Pedí tu cotización de terminaciones de obra · TECNO.BUILD',
+    quoteDesc: 'Pedí una cotización de terminaciones importadas directo de fábrica para tu obra en el AMBA, con los modelos que elegiste en el catálogo o sin ellos. Instalación opcional.',
     ogLocale: 'es_AR',
   },
 
@@ -193,8 +195,13 @@ export const es = {
   quote: {
     eyebrow: 'Cotización',
     title: 'Pedí tu cotización.',
-    lead: 'Con estos datos te preparamos una cotización del producto y, si la pedís, de la instalación.',
-    empty: <>Todavía no elegiste modelos. Podés cotizar igual o <a className="link" href="#catalogo">elegir modelos en el catálogo</a>.</>,
+    lead: 'Revisá lo que elegiste y dejanos tus datos. Te preparamos una cotización del producto y, si la pedís, de la instalación.',
+    empty: 'Todavía no elegiste modelos. Podés pedir tu cotización igual o elegir modelos antes.',
+    toCatalog: 'Ver el catálogo',
+    moreModels: 'Sumá más modelos desde el catálogo',
+    formTitle: 'Tus datos y tu obra.',
+    /** Banda al final del catálogo que lleva a la página de cotización. */
+    bandTitle: (n: number) => (n ? `Tenés ${pl(n, 'modelo', 'modelos')} en tu selección.` : 'Podés pedir tu cotización con modelos elegidos o sin ellos.'),
     phonePh: 'Ej.: 11 5555 0000',
     location: 'Ubicación de la obra',
     locationPh: 'Ej.: Palermo, CABA',

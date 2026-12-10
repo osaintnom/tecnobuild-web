@@ -1,16 +1,16 @@
-// Idiomas del sitio. El español es el idioma por defecto y vive en la raíz (/, /catalogo/);
-// el inglés vive bajo /en/ (/en/, /en/catalog/). Cada idioma tiene su propio layout raíz
+// Idiomas del sitio. El español es el idioma por defecto y vive en la raíz (/, /catalogo/, /cotizar/);
+// el inglés vive bajo /en/ (/en/, /en/catalog/, /en/quote/). Cada idioma tiene su propio layout raíz
 // (src/app/(es) y src/app/(en)) para que <html lang> sea el correcto desde el HTML estático.
 export const LOCALES = ['es', 'en'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'es';
 
-export type PageId = 'home' | 'catalog';
+export type PageId = 'home' | 'catalog' | 'quote';
 
 /** Ruta de cada página en cada idioma (con barra final: el sitio usa trailingSlash). */
 export const ROUTES: Record<Locale, Record<PageId, string>> = {
-  es: { home: '/', catalog: '/catalogo/' },
-  en: { home: '/en/', catalog: '/en/catalog/' },
+  es: { home: '/', catalog: '/catalogo/', quote: '/cotizar/' },
+  en: { home: '/en/', catalog: '/en/catalog/', quote: '/en/quote/' },
 };
 
 /** canonical + hreflang de una página, para sus metadatos. */

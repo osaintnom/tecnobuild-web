@@ -3,14 +3,14 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSelection } from '@/state/selection';
 import { useI18n } from '@/i18n/I18nProvider';
-import { LOCALES, ROUTES, type Locale } from '@/i18n/config';
+import { LOCALES, ROUTES, type Locale, type PageId } from '@/i18n/config';
 
 type Tone = 'dark' | 'light';
 export type ChapterId = 'quienes' | 'origen' | 'responsable' | 'edificio' | 'empresas' | 'dudas' | 'contacto';
 export type Chapters = readonly ChapterId[];
 
 interface Props {
-  page: 'home' | 'catalog';
+  page: PageId;
   /** Índice lateral de capítulos (desktop). Solo la página de quiénes somos lo usa. */
   chapters?: Chapters;
   /** Ruta de esta misma página en cada idioma, si no es una de ROUTES (por ejemplo, una familia del catálogo). */
@@ -95,7 +95,7 @@ export function PageChrome({ page, chapters = [], langHrefs }: Props) {
               <span className="sel-count" id="selCount" ref={countRef}>{n}</span>
             </button>
             {page === 'home' && <Link className="btn btn-ghost btn-sm hdr-cat" href={href('catalog')}>{t.seeCatalog}</Link>}
-            <Link className="btn btn-primary btn-sm" href={href('catalog', 'cotizar')}>{t.quote}</Link>
+            <Link className="btn btn-primary btn-sm" href={href('quote')} aria-current={page === 'quote' ? 'page' : undefined}>{t.quote}</Link>
             <button className="hdr-menu" type="button" aria-expanded={menuOpen} aria-controls="hdr-drawer"
               aria-label={menuOpen ? t.closeMenu : t.openMenu} onClick={() => setMenuOpen((o) => !o)}>
               <span aria-hidden="true" />
@@ -109,6 +109,7 @@ export function PageChrome({ page, chapters = [], langHrefs }: Props) {
               <ul>{chapters.filter((id) => id !== 'quienes').map((id) => <li key={id}><a href={`#${id}`}>{t.chapters[id]}</a></li>)}</ul>
             )}
             <Link href={href('catalog')} aria-current={page === 'catalog' ? 'page' : undefined}>{t.catalog}</Link>
+            <Link href={href('quote')} aria-current={page === 'quote' ? 'page' : undefined}>{t.quote}</Link>
             {langToggle('drawer-lang')}
           </nav>
         )}

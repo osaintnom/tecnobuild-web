@@ -13,6 +13,8 @@ export const en: Dict = {
     homeDesc: 'Imported fit-out for developers and builders: flooring, doors, kitchens and bathrooms. Sourced at the factory and shipped direct. Optional installation across Greater Buenos Aires.',
     catalogTitle: 'Catalog: sinks, faucets, hardware, shower enclosures and railings · TECNO.BUILD',
     catalogDesc: 'Sinks, faucets, kitchen and closet hardware, shower enclosures and railings, shipped direct from the factory. Configure each model and request a quote.',
+    quoteTitle: 'Request a quote for building fit-out · TECNO.BUILD',
+    quoteDesc: 'Request a quote for fit-out shipped direct from the factory for your project in Greater Buenos Aires, with the models you picked in the catalog or without them. Optional installation.',
     ogLocale: 'en_US',
   },
 
@@ -195,8 +197,12 @@ export const en: Dict = {
   quote: {
     eyebrow: 'Quote',
     title: 'Request a quote.',
-    lead: 'Share a few details and we’ll prepare a quote for the products and, if you want it, installation.',
-    empty: <>You haven’t picked any models yet. You can still request a quote, or <a className="link" href="#catalogo">browse the catalog first</a>.</>,
+    lead: 'Review what you picked and leave your details. We’ll prepare a quote for the products and, if you want it, installation.',
+    empty: 'You haven’t picked any models yet. You can request a quote anyway or pick models first.',
+    toCatalog: 'View the catalog',
+    moreModels: 'Add more models from the catalog',
+    formTitle: 'Your details and your project.',
+    bandTitle: (n: number) => (n ? `You have ${pl(n, 'model', 'models')} in your selection.` : 'You can request a quote with or without models picked.'),
     phonePh: 'e.g. +54 11 5555 0000',
     location: 'Project location',
     locationPh: 'e.g. Palermo, Buenos Aires',

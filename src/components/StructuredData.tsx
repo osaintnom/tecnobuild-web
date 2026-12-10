@@ -1,6 +1,6 @@
 import { isValidElement, type ReactNode } from 'react';
 import { CONTACT, EUROTECHNOLOGIE_URL, SITE_URL } from '@/content/site';
-import { ROUTES, type Locale } from '@/i18n/config';
+import { ROUTES, type Locale, type PageId } from '@/i18n/config';
 import { es } from '@/i18n/es';
 import { en } from '@/i18n/en';
 import { catalogText } from '@/i18n/catalog-text';
@@ -56,7 +56,7 @@ export function siteNodes(locale: Locale): object[] {
   ];
 }
 
-function graph(locale: Locale, page: 'home' | 'catalog') {
+function graph(locale: Locale, page: PageId) {
   const t = locale === 'en' ? en : es;
   const nodes = siteNodes(locale);
   if (page === 'catalog') {
@@ -71,6 +71,14 @@ function graph(locale: Locale, page: 'home' | 'catalog') {
         numberOfItems: FAMILIAS.length,
         itemListElement: FAMILIAS.map((f, i) => ({ '@type': 'ListItem', position: i + 1, name: ct.fam(f).nombre, url: SITE_URL + familyPath(locale, f.codigo) })),
       },
+    });
+  } else if (page === 'quote') {
+    nodes.push({
+      '@type': 'ContactPage',
+      url: SITE_URL + ROUTES[locale].quote,
+      name: t.meta.quoteTitle,
+      inLanguage: locale === 'en' ? 'en' : 'es-AR',
+      isPartOf: { '@id': SITE_ID },
     });
   } else {
     nodes.push({
@@ -92,6 +100,6 @@ export function JsonLd({ data }: { data: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />;
 }
 
-export function StructuredData({ locale, page }: { locale: Locale; page: 'home' | 'catalog' }) {
+export function StructuredData({ locale, page }: { locale: Locale; page: PageId }) {
   return <JsonLd data={graph(locale, page)} />;
 }

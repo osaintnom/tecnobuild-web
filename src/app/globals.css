@@ -380,9 +380,17 @@ button{font:inherit;color:inherit}
 .quote{padding-block:clamp(88px,13vh,140px)}
 .q-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
 .q-side{display:grid;gap:24px}
-.q-sel{border-top:1px solid var(--carbon-line);padding-top:20px;display:grid;gap:12px}
-.q-sel h3{margin:0;font:500 var(--mono-s)/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
-.q-empty{margin:0;color:var(--gris-claro);font-size:.95rem}
+/* Página de cotización: la selección arriba (hueso) y el formulario abajo (carbón) */
+.qp-head{padding-block:calc(var(--hdr) + clamp(40px,7vh,72px)) clamp(48px,8vh,88px)}
+.qp-in{display:grid;gap:22px;max-width:880px}
+.qp-sel{border-top:1px solid var(--hueso-line);padding-top:20px;display:grid;gap:14px;justify-items:start}
+.qp-sel>*{margin:0}
+.qp-sel>.sel-list{justify-self:stretch}
+.qp-sel h2{font:500 var(--mono-s)/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gris-osc)}
+/* Banda al final del catálogo: lleva a la página de cotización */
+.q-band{padding-block:clamp(48px,8vh,80px)}
+.q-band-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}
+.q-band-in>div{display:grid;gap:10px}
 .q-alt{border-top:1px solid var(--carbon-line);padding-top:20px;display:grid;gap:10px;font-size:.95rem;color:var(--gris-claro)}
 .q-alt .row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .q-alt .val{font-family:var(--mono);font-size:.86rem;color:var(--hueso);user-select:all}
@@ -555,6 +563,8 @@ dialog.sheet::backdrop{background:rgba(28,28,28,.55)}
    ========================================================= */
 .hero-cats .more{color:var(--naranja-txt)}
 .hdr-actions .btn-ghost{border-color:rgba(173,173,168,.45)}
+/* «Cotizar» en la página de cotización: marcado como página actual, sin relleno */
+.hdr-actions .btn-primary[aria-current="page"]{background:transparent;color:inherit;border-color:var(--naranja)}
 @media (max-width:1100px){.hdr-cat{display:none}}
 
 /* Quiénes somos */

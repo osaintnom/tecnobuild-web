@@ -14,14 +14,14 @@ import { Toast } from '@/components/Toast';
 import { Footer } from '@/components/Footer';
 import { StructuredData } from '@/components/StructuredData';
 import { CatalogView } from '@/sections/CatalogView';
-import { Quote } from '@/sections/Quote';
+import { QuoteBand } from '@/sections/QuoteBand';
 
 export const catalogMetadata = (locale: Locale): Metadata => {
   const t = (locale === 'en' ? en : es).meta;
   return { title: t.catalogTitle, description: t.catalogDesc, alternates: alternates(locale, 'catalog') };
 };
 
-// Catálogo: edificio interactivo + grilla filtrable + formulario de cotización con la selección precargada.
+// Catálogo: edificio interactivo + grilla filtrable; cierra con la banda que lleva a la página de cotización.
 export function CatalogPage({ locale }: { locale: Locale }) {
   return (
     <I18nProvider locale={locale}>
@@ -33,7 +33,7 @@ export function CatalogPage({ locale }: { locale: Locale }) {
           <PageChrome page="catalog" />
           <main className="main-catalog">
             <CatalogView />
-            <Quote />
+            <QuoteBand />
           </main>
           <Footer />
           <Recorrido />
