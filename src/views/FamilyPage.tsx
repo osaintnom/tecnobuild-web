@@ -11,6 +11,7 @@ import { en } from '@/i18n/en';
 import { FAMILIAS, famById, type Familia, type Modelo } from '@/content/catalog';
 import { SITE_URL } from '@/content/site';
 import { SelectionProvider } from '@/state/selection';
+import { RecorridoProvider } from '@/state/RecorridoProvider';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import { PageChrome } from '@/components/PageChrome';
 import { Configurator } from '@/components/Configurator';
@@ -129,91 +130,93 @@ export function FamilyPage({ locale, slug }: { locale: Locale; slug: string }) {
     <I18nProvider locale={locale}>
       <JsonLd data={jsonLd} />
       <SelectionProvider>
-        <SmoothScroll />
-        <PageChrome page="catalog" langHrefs={langHrefs} />
-        <main>
-          <section className="fam wrap" data-tone="light">
-            <nav className="fam-crumbs" aria-label={t.crumbsAria}>
-              <Link href={ROUTES[locale].catalog}>{d.catalog.eyebrow}</Link>
-              <span aria-hidden="true">/</span>
-              <span>{ct.rubro(f.rubro)}</span>
-              <span aria-hidden="true">/</span>
-              <span>{cat}</span>
-            </nav>
+        <RecorridoProvider>
+          <SmoothScroll />
+          <PageChrome page="catalog" langHrefs={langHrefs} />
+          <main>
+            <section className="fam wrap" data-tone="light">
+              <nav className="fam-crumbs" aria-label={t.crumbsAria}>
+                <Link href={ROUTES[locale].catalog}>{d.catalog.eyebrow}</Link>
+                <span aria-hidden="true">/</span>
+                <span>{ct.rubro(f.rubro)}</span>
+                <span aria-hidden="true">/</span>
+                <span>{cat}</span>
+              </nav>
 
-            <div className="fam-top">
-              <ModelPreview className="fam-pv" familia={{ ...f, nombre: tr.nombre }} />
-              <div className="fam-info">
-                <p className="eyebrow">{cat}</p>
-                <h1 className="h2">{tr.nombre}</h1>
-                {tr.subtitulo && <p className="fam-sub">{tr.subtitulo}</p>}
-                {tr.descripcion && <p className="lead">{tr.descripcion}</p>}
-                <dl className="fam-facts">
-                  {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-                </dl>
-                <p className="fam-price">{d.common.priceOnRequest}</p>
-                <FamilyActions codigo={f.codigo} />
-              </div>
-            </div>
-
-            {modelos.length > 0 && (
-              <section className="fam-models" aria-labelledby="fam-models-t">
-                <h2 className="h3" id="fam-models-t">{t.modelsTitle} <span className="fam-n">{modelos.length}</span></h2>
-                <p className="fam-note">{t.modelsLead}{t.dataLang && <> {t.dataLang}</>}</p>
-                <div className="fam-table">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th scope="col">{t.cols.code}</th>
-                        {showSize && <th scope="col">{t.cols.size}</th>}
-                        {showDims && <th scope="col">{t.cols.dims}</th>}
-                        {showOpts && <th scope="col">{t.cols.options}</th>}
-                        {showDetail && <th scope="col">{t.cols.detail}</th>}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {modelos.map((m) => (
-                        <tr key={m.codigo}>
-                          <td className="mono" data-label={t.cols.code}>{m.codigo}</td>
-                          {showSize && <td data-label={t.cols.size}>{size(m)}</td>}
-                          {showDims && <td className="mono" data-label={t.cols.dims}>{dims(m)}</td>}
-                          {showOpts && <td data-label={t.cols.options}>{opciones(m)}</td>}
-                          {showDetail && <td data-label={t.cols.detail}>{m.detalle ?? ''}</td>}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+              <div className="fam-top">
+                <ModelPreview className="fam-pv" familia={{ ...f, nombre: tr.nombre }} />
+                <div className="fam-info">
+                  <p className="eyebrow">{cat}</p>
+                  <h1 className="h2">{tr.nombre}</h1>
+                  {tr.subtitulo && <p className="fam-sub">{tr.subtitulo}</p>}
+                  {tr.descripcion && <p className="lead">{tr.descripcion}</p>}
+                  <dl className="fam-facts">
+                    {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+                  </dl>
+                  <p className="fam-price">{d.common.priceOnRequest}</p>
+                  <FamilyActions codigo={f.codigo} />
                 </div>
-              </section>
-            )}
+              </div>
 
-            {relacionadas(f).length > 0 && (
-              <section className="fam-rel" aria-labelledby="fam-rel-t">
-                <h2 className="h3" id="fam-rel-t">{t.related}</h2>
-                <ul className="cat-cards">
-                  {relacionadas(f).map((r) => {
-                    const rt = ct.fam(r);
-                    return (
-                      <li key={r.codigo}>
-                        <Link className="pcard" href={familyPath(locale, r.codigo)} prefetch={false}>
-                          <ModelPreview className="pcard-pv" familia={{ ...r, nombre: rt.nombre }} />
-                          <span className="pcard-k">{ct.categoria(r.categoria)}</span>
-                          <span className="pcard-nm">{rt.nombre}</span>
-                          {rt.subtitulo && <span className="pcard-sub">{rt.subtitulo}</span>}
-                          <span className="pcard-cd">{r.codigo} · {d.common.models(r.modelos)}</span>
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            )}
-          </section>
-        </main>
-        <Footer />
-        <Configurator />
-        <SelectionSummary />
-        <Toast />
+              {modelos.length > 0 && (
+                <section className="fam-models" aria-labelledby="fam-models-t">
+                  <h2 className="h3" id="fam-models-t">{t.modelsTitle} <span className="fam-n">{modelos.length}</span></h2>
+                  <p className="fam-note">{t.modelsLead}{t.dataLang && <> {t.dataLang}</>}</p>
+                  <div className="fam-table">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th scope="col">{t.cols.code}</th>
+                          {showSize && <th scope="col">{t.cols.size}</th>}
+                          {showDims && <th scope="col">{t.cols.dims}</th>}
+                          {showOpts && <th scope="col">{t.cols.options}</th>}
+                          {showDetail && <th scope="col">{t.cols.detail}</th>}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {modelos.map((m) => (
+                          <tr key={m.codigo}>
+                            <td className="mono" data-label={t.cols.code}>{m.codigo}</td>
+                            {showSize && <td data-label={t.cols.size}>{size(m)}</td>}
+                            {showDims && <td className="mono" data-label={t.cols.dims}>{dims(m)}</td>}
+                            {showOpts && <td data-label={t.cols.options}>{opciones(m)}</td>}
+                            {showDetail && <td data-label={t.cols.detail}>{m.detalle ?? ''}</td>}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              )}
+
+              {relacionadas(f).length > 0 && (
+                <section className="fam-rel" aria-labelledby="fam-rel-t">
+                  <h2 className="h3" id="fam-rel-t">{t.related}</h2>
+                  <ul className="cat-cards">
+                    {relacionadas(f).map((r) => {
+                      const rt = ct.fam(r);
+                      return (
+                        <li key={r.codigo}>
+                          <Link className="pcard" href={familyPath(locale, r.codigo)} prefetch={false}>
+                            <ModelPreview className="pcard-pv" familia={{ ...r, nombre: rt.nombre }} />
+                            <span className="pcard-k">{ct.categoria(r.categoria)}</span>
+                            <span className="pcard-nm">{rt.nombre}</span>
+                            {rt.subtitulo && <span className="pcard-sub">{rt.subtitulo}</span>}
+                            <span className="pcard-cd">{r.codigo} · {d.common.models(r.modelos)}</span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              )}
+            </section>
+          </main>
+          <Footer />
+          <Configurator />
+          <SelectionSummary />
+          <Toast />
+        </RecorridoProvider>
       </SelectionProvider>
     </I18nProvider>
   );

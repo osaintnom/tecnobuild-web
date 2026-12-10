@@ -4,6 +4,7 @@ import { I18nProvider } from '@/i18n/I18nProvider';
 import { es } from '@/i18n/es';
 import { en } from '@/i18n/en';
 import { SelectionProvider } from '@/state/selection';
+import { RecorridoProvider } from '@/state/RecorridoProvider';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import { Reveals } from '@/components/Reveals';
 import { PageChrome } from '@/components/PageChrome';
@@ -26,17 +27,19 @@ export function CatalogPage({ locale }: { locale: Locale }) {
     <I18nProvider locale={locale}>
       <StructuredData locale={locale} page="catalog" />
       <SelectionProvider>
-        <SmoothScroll />
-        <Reveals />
-        <PageChrome page="catalog" />
-        <main className="main-catalog">
-          <CatalogView />
-          <Quote />
-        </main>
-        <Footer />
-        <Configurator />
-        <SelectionSummary />
-        <Toast />
+        <RecorridoProvider>
+          <SmoothScroll />
+          <Reveals />
+          <PageChrome page="catalog" />
+          <main className="main-catalog">
+            <CatalogView />
+            <Quote />
+          </main>
+          <Footer />
+          <Configurator />
+          <SelectionSummary />
+          <Toast />
+        </RecorridoProvider>
       </SelectionProvider>
     </I18nProvider>
   );
