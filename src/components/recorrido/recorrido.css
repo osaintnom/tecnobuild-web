@@ -47,6 +47,7 @@ dialog.sheet.sheet-rc{width:min(600px,100%);overflow:hidden}
 .rc-resumen{margin:0;font-weight:600}
 .rc-nota summary{width:max-content;cursor:pointer;font-size:.88rem;text-decoration:underline;text-underline-offset:3px}
 .rc-nota[open] summary{margin-bottom:8px}
+.rc-nota{margin-bottom:10px}
 .rc-add-row{position:sticky;bottom:0;padding:10px 0 2px;background:var(--hueso)}
 .rc-add{position:relative;width:100%}
 .rc-tick{position:absolute;inset:0;margin:auto;width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:0}

@@ -126,11 +126,12 @@ export function PasoFamilia({ vista, agregar }: { vista: Extract<Vista, { k: 'fa
                 {famTr.descripcion && <p className="cfg-desc">{famTr.descripcion}</p>}
                 {model.materiales && <p className="cfg-mat"><b>{t.materials}</b> {model.materiales}</p>}
                 <span className="price">{common.priceOnRequest}</span>
-                <details className="rc-nota" open={!!a.notaInicial}>
-                  <summary>{t.nota}</summary>
-                  <textarea className="nota" aria-label={t.nota} placeholder={t.notaPh} value={a.nota} onChange={(e) => a.setNota(e.target.value)} />
-                </details>
+                {/* La nota va dentro de la fila fija: si no, el botón la tapa cuando el cuerpo tiene scroll. */}
                 <div className="rc-add-row">
+                  <details className="rc-nota" open={!!a.notaInicial}>
+                    <summary>{t.nota}</summary>
+                    <textarea className="nota" aria-label={t.nota} placeholder={t.notaPh} value={a.nota} onChange={(e) => a.setNota(e.target.value)} />
+                  </details>
                   <button type="button" className="btn btn-primary rc-add" ref={addRef} onClick={onAgregar}>
                     <span className="rc-add-lbl">{selection.has(model.codigo) ? t.update : t.add}</span>
                     <svg className="rc-tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength={1} d="M5 12.5l4.5 4.5L19 7.5" /></svg>
