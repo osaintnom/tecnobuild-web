@@ -59,6 +59,8 @@ export const es = {
     more: '+ Más',
     stripK: 'Del catálogo',
     stripAll: 'Ver el catálogo completo',
+    // Rótulo propio para la franja cuando el nombre del catálogo es una pieza (p. ej. «Spigots para vidrio»)
+    stripRail: { cat: 'Barandas', name: 'Barandas de vidrio' },
   },
 
   offices: [

@@ -61,6 +61,7 @@ export const en: Dict = {
     more: '+ More',
     stripK: 'From the catalog',
     stripAll: 'See the full catalog',
+    stripRail: { cat: 'Railings', name: 'Glass railings' },
   },
 
   offices: [
