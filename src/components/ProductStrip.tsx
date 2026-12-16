@@ -22,11 +22,12 @@ import { familyPath } from '@/i18n/config';
 // `foto`: foto propia de la franja en public/portada/<foto>.jpg (720px) y <foto>-1600.jpg, en vez de la de la familia.
 // Barandas: la foto de mayor resolución del PDF de barandas (la de la familia es chica y borrosa).
 const ITEMS: { codigo: string; fit?: 'contain'; pos?: string; label?: 'stripRail'; foto?: string }[] = [
-  { codigo: 'TB-GR-BE01', fit: 'contain' },
   { codigo: 'TB-HN-DE02' },
   { codigo: 'TB-TK-MP02', pos: '62% 50%' },
   { codigo: 'TB-TK-BV02', label: 'stripRail', foto: 'barandas' },
   { codigo: 'TB-HN-VE01' },
+  // La bacha va última: su foto es la más floja.
+  { codigo: 'TB-GR-BE01', fit: 'contain' },
 ];
 const SECONDS = 5;
 const src = (codigo: string, foto?: string) => ({
@@ -40,7 +41,7 @@ export function ProductStrip() {
   const items = ITEMS.filter((i) => famById[i.codigo]);
   const row = useRef<HTMLUListElement>(null);
   const loop = useAutoCarousel(row, 900, 3);
-  const [active, setActive] = useState(1);
+  const [active, setActive] = useState(0);
   const [held, setHeld] = useState(false);
   const [visible, setVisible] = useState(false);
   const [still, setStill] = useState(false);
