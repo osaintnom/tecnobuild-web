@@ -114,7 +114,7 @@ export const en: Dict = {
       china: [
         { title: prop('Direct contact.'), body: prop('Our team talks to the factory and is there at the service of your order.') },
         { title: prop('Visit and samples.'), body: prop('We travel, analyze and bring samples before deciding.') },
-        { title: prop('Validation in Shenzhen.'), body: <>{prop('Once your order is firm, we check it in Shenzhen, together with')} <PdLink />.</> },
+        { title: prop('Validation in Shenzhen.'), body: <><Prop>Once your order is firm, we check it in Shenzhen, together with</Prop> <PdLink />.</> },
         { title: prop('Check against the plan.'), body: prop('We verify materials and packaging, and measure again.') },
         { title: prop('Shipping.'), body: prop('Only when it is in proper condition does it leave for your site.') },
       ],
@@ -152,7 +152,7 @@ export const en: Dict = {
     trust: {
       title: prop('From technology to the building site.'),
       lead: <Prop>After more than 20 years exporting from China to Latin America, in 2026 we opened a new branch: <Marca />, for building fit-out.</Prop>,
-      group: <>{prop('Part of')} <EtgLink />. <Prop>A group exporting from China to Latin America since 2004.</Prop></>,
+      group: <><Prop>Part of</Prop> <EtgLink />. <Prop>A group exporting from China to Latin America since 2004.</Prop></>,
       clientsK: prop('Already working with'),
       clients: [
         { name: 'Sentire', url: 'https://sentire.com.ar/', logo: '/clientes/sentire.svg', w: 284, h: 103, what: prop('Railings and doors'), year: '2026–2027' },
