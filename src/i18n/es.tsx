@@ -1,6 +1,7 @@
 // Textos del sitio en español (rioplatense, con vos). Fuente de verdad del copy: ver CLAUDE.md.
 // en.tsx tiene que tener exactamente las mismas claves (lo controla el tipo Dict).
 import { EtgLink, PdLink } from '@/components/EtgLink';
+import { Prop } from '@/components/Txt';
 import { pend, prop } from '@/content/pendiente';
 import type { PasoId, RecId } from '@/content/pasos';
 
@@ -89,7 +90,12 @@ export const es = {
         { id: 'mamparas', name: prop('Mamparas de baño'), desc: prop('De vidrio simple, con detalles de aluminio o PVC.'), alt: 'Mampara de vidrio en un baño' },
       ],
       alsoK: prop('También traemos'),
-      also: ['Puertas', 'Pisos', 'Cocinas', 'Baños'],
+      also: [
+        { name: 'Puertas', photo: '/fotos/ambiente-blanco.jpg', pos: '84% 52%', zoom: 2.4, alt: 'Puerta blanca de un ambiente luminoso' },
+        { name: 'Pisos', photo: '/fotos/ambiente-blanco.jpg', pos: '22% 100%', zoom: 2.6, alt: 'Piso de madera clara en un ambiente luminoso' },
+        { name: 'Cocinas', photo: '/fotos/bacha-grifo.jpg', pos: 'center 40%', zoom: 1, alt: 'Grifería y bacha negras sobre una mesada de mármol' },
+        { name: 'Baños', photo: '/fotos/bacha-bano.jpg', pos: 'center 55%', zoom: 1, alt: 'Bacha de baño negra con grifería de bronce' },
+      ],
       // Lista abierta (decisión del usuario, 18/12/2026): se suma la línea propuesta por Negocio.
       alsoMore: prop('Si necesitás otra terminación, la buscamos.'),
     },
@@ -99,8 +105,8 @@ export const es = {
       lead: prop('Seguimos tu pedido en China y en la Argentina.'),
       routeAria: 'Los pasos del pedido, de la reunión a la instalación',
       steps: [
-        prop('Reunión'), prop('Propuesta'), prop('Muestras'), prop('Validación en Shenzhen'),
-        prop('Envío'), prop('Entrega en obra'), prop('Instalación, si la sumás'),
+        prop('Reunión'), prop('Contacto con la fábrica'), prop('Visita y muestras'), prop('Validación en Shenzhen'),
+        prop('Envío directo'), prop('Entrega en obra'), prop('Instalación, si la sumás'),
       ],
       chinaK: 'Nuestro equipo está en China.',
       china: [
@@ -113,13 +119,13 @@ export const es = {
       argK: prop('En la Argentina'),
       // Sin confirmar (ingeniería de instalación, seguimiento de obra): no se publica ningún texto.
       arg: [
-        { title: pend('Argentina · ítem 1 (sin confirmar)'), body: pend('1 línea') },
-        { title: pend('Argentina · ítem 2 (sin confirmar)'), body: pend('1 línea') },
-        { title: pend('Argentina · ítem 3 (sin confirmar)'), body: pend('1 línea') },
+        { title: prop('Equipo local.'), body: prop('Gente operativa y administrativa para los procesos en la Argentina.') },
+        { title: prop('Importación y despacho.'), body: prop('Nos ocupamos de la importación y el despacho de tu pedido.') },
+        { title: prop('Respaldo durante la obra.'), body: prop('Traemos un pequeño excedente para problemas chicos, y gestionamos reparaciones y pedidos si algo falla o se rompe.') },
       ],
       photoChina: 'Corte de un perfil de ventana en un taller',
       photoArg: 'Grúas de una obra al atardecer',
-      map: { aria: 'Mapa: de Shenzhen a Buenos Aires, el recorrido de tu pedido', listAria: 'Lugares del recorrido', roles: { 'Hong Kong': 'Búsqueda de fábricas', Shenzhen: 'Zona de fábricas', 'Buenos Aires': 'Venta e instalación · AMBA' } },
+      map: { aria: 'Mapa: de Shenzhen a Buenos Aires, el recorrido de tu pedido', listAria: 'Lugares del recorrido', roles: { 'Hong Kong': 'Búsqueda de fábricas', Shenzhen: 'Validación con Perfect Display', 'Buenos Aires': 'Venta e instalación · AMBA' } },
       photoRoute: 'Puerto de contenedores con grúas',
     },
     // 4 · ¿Por qué confiar?
@@ -142,19 +148,19 @@ export const es = {
     },
   },
 
-  // Páginas interiores (Nosotros, Qué hacemos, Proyectos). Diseño y medidas: docs/diseno-paginas.md. Todo lo que no figura aprobado
-  // en docs/textos-portada.md está como pend(...) hasta que Negocio lo entregue.
+  // Páginas interiores (Nosotros, Qué hacemos, Proyectos). Diseño y medidas: docs/diseno-paginas.md. Textos: docs/textos-paginas.md
+  // ([A] aprobado = texto plano; [P] propuesta = prop(); [?] sin confirmar = pend()).
   pages: {
     pendingPhoto: 'Foto pendiente',
     about: {
-      heroTitle: pend('Nosotros · título (1–2 líneas)'),
-      heroLead: pend('Nosotros · bajada (1–2 frases)'),
+      heroTitle: prop('Quiénes somos.'),
+      heroLead: prop('Un grupo que importa desde China desde 2004, y una nueva rama para la obra.'),
       heroAlt: 'Grúas de una obra al atardecer',
       timelineTitle: pend('Trayectoria · título'),
       timeline: [
-        { year: '2004', title: pend('hito (≤4 palabras)'), body: pend('1 línea') },
-        { year: pend('año'), title: pend('hito (≤4 palabras)'), body: pend('1 línea') },
-        { year: '2026', title: pend('hito (≤4 palabras)'), body: pend('1 línea') },
+        { year: '2004', title: prop('Empezamos a importar.'), body: <Prop><EtgLink /> empieza a importar tecnología desde China.</Prop> },
+        { year: '2026', title: prop('Nace TECNO.BUILD.'), body: prop('Abrimos una nueva rama, con terminaciones de obra.') },
+        { year: '2026–2027', title: prop('Primeros proyectos.'), body: prop('Barandas, ventanas y puertas para Sentire y Jofranja.') },
       ],
       groupTitle: pend('El grupo · título'),
       group: [
@@ -162,47 +168,50 @@ export const es = {
         { name: 'Eurocase', body: 'Empresa de tecnología, líder en importación de notebooks y tablets.' },
         { name: <PdLink />, body: 'Trabajamos junto a ellos en Shenzhen.' },
       ],
-      teamTitle: pend('Equipo · título'),
+      teamTitle: prop('El equipo.'),
+      teamLead: prop('Las personas detrás de cada pedido.'),
       team: [
-        { name: 'Axel Saintnom', initials: 'AS', big: true, role: pend('cargo (≤4 palabras)'), body: pend('1 línea') },
-        { name: 'Olivier Saint Nom', initials: 'OS', big: true, role: pend('cargo (≤4 palabras)'), body: pend('1 línea') },
-        { name: 'Facundo Llamedo', initials: 'FL', big: true, role: pend('cargo (≤4 palabras)'), body: pend('1 línea') },
-        { name: 'David', initials: 'D', big: false, role: pend('cargo'), body: pend('1 línea') },
-        { name: 'Jerry', initials: 'J', big: false, role: pend('cargo'), body: pend('1 línea') },
+        { name: 'Axel Saintnom', initials: 'AS', big: true, role: pend('cargo (sin confirmar)'), body: prop('Dirige TECNO.BUILD.') },
+        { name: 'Olivier Saint Nom', initials: 'OS', big: true, role: pend('cargo (sin confirmar)'), body: prop('Desarrollo y comunicación.') },
+        { name: 'Facundo Llamedo', initials: 'FL', big: true, role: pend('cargo (sin confirmar)'), body: prop('Ventas e investigación de mercado.') },
+        { name: 'David', initials: 'D', big: false, role: pend('cargo (sin confirmar)'), body: prop('Nos acompaña en Shenzhen.') },
+        { name: 'Jerry', initials: 'J', big: false, role: pend('cargo (sin confirmar)'), body: pend('1 línea (sin confirmar)') },
       ],
-      officesTitle: pend('Oficinas · título'),
-      mapAria: 'Mapa: oficinas en Hong Kong y Buenos Aires, y la zona de fábricas de Shenzhen',
+      officesTitle: prop('Nuestras oficinas.'),
+      mapAria: 'Mapa: oficinas en Hong Kong y Buenos Aires, y la validación en Shenzhen junto a Perfect Display',
       offices: [
-        { city: 'Hong Kong', role: 'Búsqueda de fábricas', body: pend('1 línea') },
-        { city: 'Buenos Aires', role: 'Venta e instalación · AMBA', body: pend('1 línea') },
+        { city: 'Hong Kong', role: 'Búsqueda de fábricas', body: prop('Desde acá buscamos fábricas en China.') },
+        { city: 'Buenos Aires', role: 'Venta e instalación', body: prop('Equipo operativo y administrativo para tu pedido.') },
       ],
     },
     what: {
-      heroTitle: pend('Qué hacemos · título (1–2 líneas)'),
-      heroLead: pend('Qué hacemos · bajada (1–2 frases)'),
+      heroTitle: prop('Del pedido a tu obra.'),
+      heroLead: prop('Cada etapa, en China y en la Argentina.'),
       heroAlt: 'Puerto de contenedores con grúas',
       mapTitle: pend('Mapa · título'),
       stagesTitle: pend('Etapas · título'),
+      columnsTitle: pend('China y Argentina · título'),
+      // Títulos de las etapas: home.how.steps. Cada etapa: frase aprobada [A] plana + detalle [P] marcado.
       stages: [
-        { body: pend('etapa 1 (hasta 40 palabras)'), photo: '/fotos/obra-1.jpg', alt: 'Torres en construcción con grúas, al atardecer' },
-        { body: pend('etapa 2 (hasta 40 palabras)'), photo: '/fotos/taller-corte.jpg', alt: 'Corte de un perfil de ventana en un taller' },
-        { body: pend('etapa 3 (hasta 40 palabras)'), photo: '/fotos/taller-muestra.jpg', alt: 'Muestra de un marco de aluminio negro' },
-        { body: pend('etapa 4 (hasta 40 palabras)'), photo: '/fotos/taller-marco.jpg', alt: 'Manos con la sección de un marco' },
-        { body: pend('etapa 5 (hasta 40 palabras)'), photo: '/fotos/logistica.jpg', alt: 'Puerto de contenedores con grúas' },
-        { body: pend('etapa 6 (hasta 40 palabras)'), photo: '/fotos/obra-2.jpg', alt: 'Grúas de una obra al atardecer' },
-        { body: pend('etapa 7 (hasta 40 palabras)'), photo: '/fotos/baranda-escalera.jpg', alt: 'Baranda de vidrio en una escalera' },
+        { body: prop('Nos contás qué necesitás para tu obra. Con eso buscamos la fábrica adecuada.'), photo: '/fotos/obra-1.jpg', alt: 'Torres en construcción con grúas, al atardecer' },
+        { body: <>Nuestro equipo habla con la fábrica y está ahí, al servicio de tu pedido.</>, photo: '/fotos/taller-corte.jpg', alt: 'Corte de un perfil de ventana en un taller' },
+        { body: <>Viajamos, analizamos y traemos muestras antes de decidir. <Prop>Visitamos fábricas de todo tipo, sobre todo de ventanas y barandas.</Prop></>, photo: '/fotos/taller-muestra.jpg', alt: 'Muestra de un marco de aluminio negro' },
+        { body: <>Con tu pedido en firme, lo revisamos en Shenzhen, junto a <PdLink />. Verificamos materiales y embalaje, y volvemos a medir contra el plano.</>, photo: '/fotos/taller-marco.jpg', alt: 'Manos con la sección de un marco' },
+        { body: <>Recién cuando está en condiciones, sale hacia tu obra. <Prop>Viaja directo de la fábrica a la Argentina.</Prop></>, photo: '/fotos/logistica.jpg', alt: 'Puerto de contenedores con grúas' },
+        { body: <>Contamos con los recursos para llevar el producto hasta tu obra, y nos adaptamos a lo que necesites. <Prop>Traemos un pequeño excedente para resolver problemas chicos durante la obra.</Prop></>, photo: '/fotos/obra-2.jpg', alt: 'Grúas de una obra al atardecer' },
+        { body: 'Si la sumás, nos hacemos cargo de la instalación.', photo: '/fotos/baranda-escalera.jpg', alt: 'Baranda de vidrio en una escalera' },
       ],
-      installTitle: pend('Instalación opcional · título'),
-      installBody: pend('Instalación opcional · 2–3 frases'),
-      installAlt: 'Baranda de vidrio en un balcón',
+      installTitle: prop('La instalación es opcional.'),
+      installBody: <>Si la sumás, nos hacemos cargo de la instalación. <Prop>La hacen especialistas en el AMBA.</Prop> {pend('última frase: qué pasa si no la sumás (sin confirmar)')}</>,
+      installAlt: 'Baranda de vidrio en una escalera',
     },
     projects: {
-      heroTitle: pend('Proyectos · título (1–2 líneas)'),
-      heroLead: pend('Proyectos · bajada (1–2 frases)'),
+      heroTitle: prop('Proyectos.'),
+      heroLead: prop('Obras en las que ya trabajamos, 2026–2027.'),
       heroAlt: 'Fachada de un edificio con ventanas',
       items: [
-        { name: 'Sentire', url: 'https://sentire.com.ar/', logo: '/clientes/sentire.svg', w: 284, h: 103, what: 'Barandas y puertas', year: '2026–2027', body: pend('2–3 frases (≤45 palabras)') },
-        { name: 'Jofranja', url: 'http://jofranja.com.ar/', logo: '/clientes/jofranja.png', w: 446, h: 128, what: 'Barandas y ventanas', year: '2026–2027', body: pend('2–3 frases (≤45 palabras)') },
+        { name: 'Sentire', url: 'https://sentire.com.ar/', logo: '/clientes/sentire.svg', w: 284, h: 103, what: 'Barandas y puertas', year: '2026–2027', body: prop('Les traemos barandas y puertas para su obra, 2026–2027. Compramos directo a la fábrica en China, validamos en Shenzhen y entregamos en obra.') },
+        { name: 'Jofranja', url: 'http://jofranja.com.ar/', logo: '/clientes/jofranja.png', w: 446, h: 128, what: 'Barandas y ventanas', year: '2026–2027', body: prop('Les traemos barandas y ventanas para su obra, 2026–2027. Compramos directo a la fábrica en China, validamos en Shenzhen y entregamos en obra.') },
       ],
     },
   },

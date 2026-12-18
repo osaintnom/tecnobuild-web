@@ -26,9 +26,28 @@ export function ChinaColumn() {
   );
 }
 
+/** Columna «En la Argentina»: foto, título y 3 ítems. Se muestra solo si tiene texto (no marcadores de «sin confirmar»). */
+export function ArgColumn() {
+  const { t: { home: { how: t } } } = useI18n();
+  return (
+    <article className="duo-col">
+      <Foto src={publicUrl('/fotos/obra-2.jpg')} alt={t.photoArg} label="" ratio="16 / 9" pos="center 45%" />
+      <h3 className="duo-k"><Txt>{t.argK}</Txt></h3>
+      <ul className="steps">
+        {t.arg.map((s, i) => (
+          <li key={i}>
+            <span className="st-n st-dot" aria-hidden="true" />
+            <div><b><Txt>{s.title}</Txt></b> <span><Txt>{s.body}</Txt></span></div>
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
 /**
  * 3 · ¿Cómo lo hacen? Un solo bloque: el mapa con el hilo de Shenzhen a Buenos Aires, los 7 pasos en una fila y, debajo, China
- * (la columna Argentina no se publica mientras sus hechos estén sin confirmar). Un solo «Para saber más», hacia Qué hacemos.
+ * (y Argentina, si hay texto). Un solo «Para saber más», hacia Qué hacemos.
  */
 export function How() {
   const { t: { home: { how: t, more } }, href } = useI18n();
@@ -46,20 +65,7 @@ export function How() {
       </ol>
       <div className={`duo${showArg ? '' : ' solo'}`}>
         <ChinaColumn />
-        {showArg && (
-          <article className="duo-col">
-            <Foto src={publicUrl('/fotos/obra-2.jpg')} alt={t.photoArg} label="" ratio="16 / 9" pos="center 45%" />
-            <h3 className="duo-k"><Txt>{t.argK}</Txt></h3>
-            <ul className="steps">
-              {t.arg.map((s, i) => (
-                <li key={i}>
-                  <span className="st-n st-dot" aria-hidden="true" />
-                  <div><b><Txt>{s.title}</Txt></b> <span><Txt>{s.body}</Txt></span></div>
-                </li>
-              ))}
-            </ul>
-          </article>
-        )}
+        {showArg && <ArgColumn />}
       </div>
       <p className="more"><Link className="link" href={href('what')}><Txt>{more.what}</Txt></Link></p>
     </Section>

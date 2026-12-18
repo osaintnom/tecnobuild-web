@@ -36,7 +36,7 @@ export function AboutBody() {
         </ul>
       </Section>
 
-      <Section id="equipo" title={t.teamTitle}>
+      <Section id="equipo" title={t.teamTitle} lead={t.teamLead} split>
         <ul className="team">
           {t.team.map((p) => (
             <li key={p.name} className={p.big ? 'big' : 'small'}>

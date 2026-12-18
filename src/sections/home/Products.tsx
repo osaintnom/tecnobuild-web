@@ -31,8 +31,15 @@ export function Products() {
       </ul>
       <div className="also">
         <p className="also-k"><Txt>{t.alsoK}</Txt></p>
-        <ul>{t.also.map((a) => <li key={a}>{a}</li>)}</ul>
-        <p className="also-more"><Txt>{t.alsoMore}</Txt></p>
+        <ul className="also-tiles">
+          {t.also.map((a) => (
+            <li key={a.name}>
+              <img src={publicUrl(a.photo)} alt={a.alt} loading="lazy" decoding="async" style={{ objectPosition: a.pos, transformOrigin: a.pos, transform: `scale(${a.zoom})` }} />
+              <span>{a.name}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="also-more"><Txt>{t.alsoMore}</Txt> <span className="also-tag">{illustrative}</span></p>
       </div>
     </Section>
   );

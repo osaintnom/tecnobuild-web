@@ -3,7 +3,7 @@ import { PageHero } from '@/components/PageHero';
 import { Section, Foto } from '@/components/Section';
 import { Txt } from '@/components/Txt';
 import { Mapa } from '@/components/mapa/Mapa';
-import { ChinaColumn } from '@/sections/home/How';
+import { ArgColumn, ChinaColumn } from '@/sections/home/How';
 import { publicUrl } from '@/content/catalog';
 import { useI18n } from '@/i18n/I18nProvider';
 
@@ -33,8 +33,8 @@ export function WhatBody() {
         </ol>
       </Section>
 
-      <Section id="china" tone="alt" title={how.title}>
-        <div className="duo solo"><ChinaColumn /></div>
+      <Section id="china" tone="alt" title={t.columnsTitle}>
+        <div className="duo"><ChinaColumn /><ArgColumn /></div>
       </Section>
 
       <Section id="instalacion" title={t.installTitle} lead={t.installBody} split>
