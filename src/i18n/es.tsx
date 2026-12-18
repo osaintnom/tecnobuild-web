@@ -113,9 +113,8 @@ export const es = {
         prop('Reunión'), prop('Fábrica y muestras'), prop('Cotización'), prop('Validación en Shenzhen'),
         prop('Envío por mar'), prop('Entrega y operación'), prop('Instalación, si la sumás'),
       ],
-      // Título común de las dos columnas (docs/textos-portada.md 3b-bis, variante B recomendada por Negocio; la A,
-      // «Ingeniería en China y en la Argentina.», espera que el usuario confirme que hay ingeniería en las dos puntas)
-      duoTitle: prop('Un equipo en China y en la Argentina.'),
+      // Título común de las dos columnas: aprobado por el usuario (18/12/2026). Subtítulos y sus líneas: propuesta de Negocio (3b-bis)
+      duoTitle: 'Un equipo en China y en la Argentina.',
       chinaK: prop('En China'),
       chinaLead: prop('Trabajamos con la fábrica y validamos antes de enviar.'),
       china: [
