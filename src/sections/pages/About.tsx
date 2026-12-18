@@ -22,18 +22,25 @@ export function AboutBody() {
       <PageHero title={t.heroTitle} lead={t.heroLead} />
 
       {/* Trayectoria: línea de tiempo con los hitos en orden; los del medio sin año y con lugar para su logo (por ahora, el nombre) */}
-      <Section id="trayectoria" className="sec-tl" title={t.timelineTitle}>
+      <Section id="trayectoria" className="sec-tl" title={t.timelineTitle} lead={t.timelineLead}>
         <ol className="tl">
           {t.timeline.map((h, i) => (
             <li key={i} className={h.year ? 'tl-hito' : 'tl-marca'}>
               <span className="tl-dot" aria-hidden="true" />
               {h.year
                 ? <span className="tl-year">{h.year}</span>
-                : <span className="tl-logo">{h.logo ? <img src={publicUrl(h.logo)} alt={h.name} loading="lazy" /> : h.name}</span>}
-              <p className="tl-t"><Txt>{h.title}</Txt></p>
+                : <span className="tl-logo">{(() => {
+                    const marca = h.logo ? <img src={publicUrl(h.logo)} alt={h.name} loading="lazy" /> : h.name;
+                    return h.url ? <a href={h.url} target="_blank" rel="noopener noreferrer">{marca}</a> : marca;
+                  })()}</span>}
+              <div className="tl-tx">
+                {h.title && <p className="tl-t"><Txt>{h.title}</Txt></p>}
+                <p className="tl-b"><Txt>{h.body}</Txt></p>
+              </div>
             </li>
           ))}
         </ol>
+        <p className="tl-cifras"><Txt>{t.timelineFigures}</Txt></p>
       </Section>
 
       <Section id="equipo" title={t.teamTitle} lead={t.teamLead} split>

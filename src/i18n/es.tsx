@@ -182,16 +182,20 @@ export const es = {
       heroTitle: prop('Quiénes somos.'),
       heroLead: prop('Las personas y las oficinas detrás de cada pedido.'),
       heroAlt: 'Grúas de una obra al atardecer',
-      timelineTitle: prop('Nuestra trayectoria'),
-      // Línea de tiempo (pedido del usuario, 18/12/2026): 2004 → Eurocase → T-GO → Tabi → 2026. Los hitos del medio van sin año,
-      // solo en orden, con lugar para su logo (`logo`: ruta en public/, vacío mientras no haya). Su texto lo pasa Negocio.
+      // Trayectoria (docs/textos-paginas.md, rehecha el 18/12/2026): 2004 → Eurocase → T-GO → Tabi → 2026. Los hitos del medio
+      // van sin año, solo en orden, con lugar para su logo (`logo`: ruta en public/, vacío mientras no haya) y el nombre en texto.
+      timelineTitle: prop('Cómo llegamos hasta acá.'),
+      timelineLead: prop('Más de 20 años importando, antes de llegar a la obra.'),
       timeline: [
-        { year: '2004', name: '', logo: '', title: prop('Empezamos a importar.') },
-        { year: '', name: 'Eurocase', logo: '', title: pend('qué fue (sin confirmar)') },
-        { year: '', name: 'T-GO', logo: '', title: pend('qué fue (sin confirmar)') },
-        { year: '', name: 'Tabi', logo: '', title: pend('qué fue (sin confirmar)') },
-        { year: '2026', name: '', logo: '', title: prop('Nace TECNO.BUILD.') },
+        { year: '2004', name: '', url: '', logo: '', title: prop('Empezamos a importar.'), body: <><EtgLink /> empieza a importar desde China.</> },
+        { year: '', name: 'Eurocase', url: '', logo: '', title: '', body: 'Importación de tecnología: empresa líder en notebooks y tablets.' },
+        { year: '', name: 'T-GO', url: 'https://t-go.com.ar', logo: '', title: '', body: prop('Importación de productos varios.') },
+        // Tabi: descripción según un texto que pegó el usuario; falta que confirme que es correcta (por eso, propuesta)
+        { year: '', name: 'Tabi', url: '', logo: '', title: '', body: prop('Desarrollamos Tabi, la línea de tablets de Eurocase para chicos, familias y escuelas.') },
+        { year: '2026', name: '', url: '', logo: '', title: prop('Nace TECNO.BUILD.'), body: 'Abrimos una nueva rama, con terminaciones de obra.' },
       ],
+      // Lugar reservado para cifras (cuánto se vendió e importó): sin confirmar, no se publica (solo se ve con ?revision=1)
+      timelineFigures: pend('cifras: cuánto se vendió e importó (sin confirmar)'),
       groupTitle: prop('El grupo'),
       group: [
         { name: <EtgLink />, body: 'Un grupo que importa desde China desde 2004.' },
