@@ -256,8 +256,17 @@ dialog.menu-sheet[open]::backdrop{animation:fadeIn .32s linear}
   .strip-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:calc(var(--gut) * -1);margin-right:calc(var(--gut-r) * -1);padding-left:var(--gut);padding-right:var(--gut-r);scroll-padding-left:var(--gut)}
   .strip-list::-webkit-scrollbar{display:none}
   .strip-list li{flex:none;width:min(42vw,220px);scroll-snap-align:start}
+  /* Foco en la del centro (ProductStrip): la anterior y la siguiente asoman a los costados, más chicas y difuminadas.
+     Los espaciadores (::before/::after) dejan centrar la primera y la última; los 12px son el gap. */
+  .strip-list{--card:min(66%,320px);position:relative;gap:12px;padding-inline:0;scroll-padding-inline:0}
+  .strip-list::before,.strip-list::after{content:"";flex:0 0 calc((100% - var(--card)) / 2 - 12px)}
+  .strip-list li{width:var(--card);scroll-snap-align:center}
+  .strip-list li .strip-item{transition:opacity .45s var(--ease),transform .45s var(--ease),filter .45s var(--ease)}
+  .strip-list li:not(.is-center) .strip-item{opacity:.45;transform:scale(.9);filter:blur(2px)}
+  .strip-list li:not(.is-center) .strip-desc{visibility:hidden}
 }
-@media (max-width:560px){.strip-list li{width:40vw}.strip-hd{flex-direction:column;gap:10px}.strip-nm{font-size:.88rem}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){.strip-list li .strip-item{transition:none}}
+@media (max-width:560px){.strip-hd{flex-direction:column;gap:10px}.strip-nm{font-size:.88rem}
   .hs-places{display:block;margin-top:2px}.hs-sep{display:none}}
 .hero-sign{margin:clamp(40px,6vh,64px) 0 0;font:400 var(--mono-s)/1.6 var(--mono);letter-spacing:.06em;color:var(--gris)}
 

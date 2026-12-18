@@ -17,7 +17,8 @@ import { useI18n } from '@/i18n/I18nProvider';
  * La abierta se ve entera (contain) sobre la misma foto desenfocada, sin recorte;
  * se abre la que tiene el mouse o el foco, y si nadie la toca pasa sola cada SECONDS (no con «reducir movimiento»).
  * En pantalla táctil, el primer toque abre la foto y el segundo lleva a la familia.
- * Celular y tablet (≤900px): fila que se desliza (useAutoCarousel).
+ * Celular y tablet (≤900px): fila que se desliza (useAutoCarousel), con la tarjeta del centro en foco y la anterior y la
+ * siguiente asomando a los costados, más chicas y difuminadas.
  */
 // `foto`: foto propia de la franja en public/portada/<foto>.jpg (720px) y <foto>-1600.jpg, en vez de la de la familia.
 // Barandas: la foto de mayor resolución del PDF de barandas (la de la familia es chica y borrosa).
@@ -45,6 +46,27 @@ export function ProductStrip({ bare = false, descs }: { bare?: boolean; descs?: 
   const [visible, setVisible] = useState(false);
   const [still, setStill] = useState(false);
   const pointer = useRef('');
+  // Mobile: la tarjeta más cerca del centro de la fila es la que está en foco; las de los costados quedan difuminadas.
+  const [centro, setCentro] = useState(0);
+
+  useEffect(() => {
+    const el = row.current;
+    if (!el || !loop) return;
+    let raf = 0;
+    const medir = () => {
+      raf = 0;
+      const mitad = el.scrollLeft + el.clientWidth / 2;
+      const s = [...el.querySelectorAll<HTMLElement>(':scope > [data-slide]')];
+      let mejor = 0, dist = Infinity;
+      s.forEach((li, i) => { const d = Math.abs(li.offsetLeft + li.offsetWidth / 2 - mitad); if (d < dist) { dist = d; mejor = i; } });
+      setCentro(mejor);
+    };
+    const pedir = () => { if (!raf) raf = requestAnimationFrame(medir); };
+    medir();
+    el.addEventListener('scroll', pedir, { passive: true });
+    addEventListener('resize', pedir);
+    return () => { cancelAnimationFrame(raf); el.removeEventListener('scroll', pedir); removeEventListener('resize', pedir); };
+  }, [loop]);
 
   useEffect(() => {
     const mq = matchMedia('(prefers-reduced-motion: reduce)');
@@ -91,8 +113,9 @@ export function ProductStrip({ bare = false, descs }: { bare?: boolean; descs?: 
           const name = label ? t[label].name : ct.fam(f).nombre;
           const copy = j >= items.length;
           const on = !loop && j === active;
+          const enFoco = loop && j === centro;
           return (
-            <li key={j} data-slide aria-hidden={copy || undefined} className={on ? 'on' : undefined} onMouseEnter={() => !loop && setActive(j)}>
+            <li key={j} data-slide aria-hidden={copy || undefined} className={on ? 'on' : enFoco ? 'is-center' : undefined} onMouseEnter={() => !loop && setActive(j)}>
               <Link
                 className="strip-item"
                 href={`${href('catalog')}?cat=${encodeURIComponent(f.categoria)}#cat-results`}
@@ -101,6 +124,12 @@ export function ProductStrip({ bare = false, descs }: { bare?: boolean; descs?: 
                 onPointerDown={(e) => { pointer.current = e.pointerType; }}
                 onClick={(e) => {
                   if (!loop && !on && pointer.current === 'touch') { e.preventDefault(); setActive(j); }
+                  // Mobile: tocar una de los costados la trae al centro; tocar la del centro lleva al catálogo.
+                  if (loop && !enFoco) {
+                    e.preventDefault();
+                    const li = e.currentTarget.parentElement!, ul = row.current!;
+                    ul.scrollTo({ left: li.offsetLeft + li.offsetWidth / 2 - ul.clientWidth / 2, behavior: 'smooth' });
+                  }
                 }}
               >
                 <span className="strip-ph">
