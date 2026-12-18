@@ -1,4 +1,4 @@
-# Diseño de la portada (rebranding v2)
+# Diseño de las páginas (rebranding v2)
 
 Documento de la sesión de Diseño. Dice qué lugares tiene la portada, qué pregunta responde cada uno, cuánto texto entra y qué imagen lleva. **No define copy**: el copy aprobado vive en `docs/textos-portada.md` (checkout principal) y se carga en `src/i18n/es.tsx` y `en.tsx`. Lo que falta se ve en la página como `[PENDIENTE: …]` (borde punteado naranja, componente `Txt`, helper `pend()` en `src/content/pendiente.ts`).
 
@@ -67,3 +67,60 @@ Recomendación: empezar por la opción 1 o 2 y decidir la 3 solo si el usuario q
 - Bloque 2: las variantes en etiquetas salieron; cada producto lleva la descripción propuesta.
 - Faltan (no se agregaron): enlace «Para saber más» (Nosotros no existe todavía) y los ítems Eurocase / Perfect Display del bloque 4.
 - Inglés del hero: el título EN no se puede marcar como propuesta (se parte en líneas para OG y datos estructurados); es propuesta de Negocio.
+
+
+---
+
+# Arquitectura nueva: 4 páginas + catálogo (decisión del usuario, 18/12/2026)
+
+| Página | Ruta ES / EN | Qué es |
+|---|---|---|
+| Inicio | `/` · `/en/` | El pantallazo: los 5 bloques, resumidos e ilustrados. Cada tema termina con «Para saber más» hacia su página de detalle (una vez por tema). |
+| Nosotros | `/nosotros/` · `/en/about/` | Quiénes somos, con detalle: trayectoria 2004 → 2026, el grupo, equipo, oficinas. |
+| Qué hacemos | `/que-hacemos/` · `/en/what-we-do/` | Las etapas del proceso con detalle: China, Shenzhen, envío, entrega, instalación opcional, ingeniería y seguimiento. |
+| Proyectos | `/proyectos/` · `/en/projects/` | Qué hicimos en cada proyecto, con más imágenes. |
+| Catálogo | `/catalogo/` | Sin cambios; segundo plano. |
+
+Navegación: Nosotros · Qué hacemos · Proyectos · Catálogo + botón «Agendá una reunión» (en páginas interiores lleva al cierre de la portada, `/#reunion`). El pie repite las páginas. Cada página interior termina con el mismo bloque de reunión (formulario).
+
+Reglas comunes de las páginas interiores: arrancan con un hero corto (título 1–2 líneas, bajada 1–2 frases, una foto); todo bloque tiene una pregunta; un bloque sin contenido no existe; fotos solo de `fotos-ilustrativas/` con el rótulo «Imagen ilustrativa», y las de obra de clientes con rótulo «Foto pendiente» hasta que lleguen.
+
+## Nosotros
+
+| # | Bloque | Pregunta | Medidas | Imagen |
+|---|---|---|---|---|
+| 1 | Hero | ¿Quiénes son? | Título 1–2 líneas, bajada 1–2 frases | `obra-2.jpg` (grúas) |
+| 2 | Trayectoria | ¿De dónde vienen? | Línea de tiempo 2004 → 2026 con 3 a 5 hitos: año + título (≤ 4 palabras) + 1 línea | Ninguna |
+| 3 | El grupo | ¿Quién los respalda? | Título + 3 ítems (Eurotechnologie Group, Eurocase, Perfect Display): nombre + 1–2 líneas, con enlace | Ninguna (logos si los hay) |
+| 4 | Equipo | ¿Quién está detrás? | 3 personas grandes (Axel Saintnom, Olivier Saint Nom, Facundo Llamedo) y 2 chicas (David, Jerry): nombre + cargo (≤ 4 palabras) + 1 línea. Los cinco con foto; avatares con iniciales hasta que lleguen | Fotos de retrato (pendientes) |
+| 5 | Oficinas | ¿Dónde están? | Mapa Hong Kong ↔ Buenos Aires (Shenzhen como zona de fábricas); 2 oficinas: ciudad + rol + 1 línea | Mapa (SVG) |
+| 6 | Reunión | ¿Cómo sigo? | Formulario existente | — |
+
+## Qué hacemos
+
+| # | Bloque | Pregunta | Medidas | Imagen |
+|---|---|---|---|---|
+| 1 | Hero | ¿Qué hacen exactamente? | Título 1–2 líneas, bajada 1–2 frases | `logistica.jpg` |
+| 2 | Mapa del recorrido | ¿Por dónde pasa mi pedido? | Mapa a todo el ancho: Hong Kong, Shenzhen, Buenos Aires; rótulo = ciudad + rol corto | Mapa (SVG) |
+| 3 | Las etapas | ¿Qué pasa en cada paso? | 7 etapas (reunión, propuesta, muestras, validación en Shenzhen, envío, entrega, instalación): número + título (≤ 4 palabras) + 2–3 líneas (≤ 40 palabras) | Una foto por etapa donde haya: `taller-corte`, `taller-marco`, `taller-muestra`, `logistica`, `obra-2` |
+| 4 | China y Argentina | ¿Quién se ocupa de qué? | Dos columnas, 3 ítems cada una (título ≤ 4 palabras + 1 línea). Argentina no se publica hasta confirmar | Una foto por columna |
+| 5 | Instalación opcional | ¿Y si quiero instalación? | Título 1 línea + 2–3 frases; sin «nuestro equipo de instaladores» | `ventana-fachada` o `baranda-escalera` |
+| 6 | Reunión | ¿Cómo sigo? | Formulario | — |
+
+## Proyectos
+
+| # | Bloque | Pregunta | Medidas | Imagen |
+|---|---|---|---|---|
+| 1 | Hero | ¿Qué hicieron? | Título 1–2 líneas, bajada 1–2 frases | `fachada-declan-sun` o foto de obra |
+| 2 | Un proyecto por ficha | ¿Qué hicieron en cada uno? | Por proyecto (Sentire, Jofranja): logo + qué trajimos + año + 2–3 frases (≤ 45 palabras) + enlace; sin barrio ni testimonios | 3–4 fotos reales de la obra de cada cliente (pendientes: se piden a Sentire y a Jofranja) |
+| 3 | Reunión | ¿Cómo sigo? | Formulario | — |
+
+Fotos para Proyectos: no propongo fotos libres como si fueran de la obra de un cliente (CLAUDE.md lo prohíbe). Se piden las del cliente; mientras tanto la ficha muestra marcadores «Foto pendiente» con el tamaño final.
+
+## Pedido de textos a Negocio (con medidas)
+
+Nosotros: título + bajada del hero; 3–5 hitos de trayectoria (año, título ≤ 4 palabras, 1 línea); 3 ítems del grupo (usar los aprobados); cargo (≤ 4 palabras) y 1 línea por cada una de las 5 personas; texto de las 2 oficinas (ciudad + rol + 1 línea).
+Qué hacemos: título + bajada del hero; rótulos del mapa (rol de cada ciudad, ≤ 4 palabras); 7 etapas (título ≤ 4 palabras + hasta 40 palabras cada una); columnas China / Argentina (3 ítems); bloque de instalación opcional (título + 2–3 frases).
+Proyectos: título + bajada del hero; por proyecto, 2–3 frases (≤ 45 palabras) con lo que trajimos y lo que se hizo.
+Inicio: «Para saber más» hacia cada página (hoy propuesta derivada de la regla).
+Todo en ES y EN.
