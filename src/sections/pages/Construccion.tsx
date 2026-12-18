@@ -22,7 +22,7 @@ const SCROLL_VH = 3.2; // el tramo fijo entero: 320 vh (como en la rama rediseno
  * Mobile o «reducir movimiento»: el edificio terminado arriba y las etapas en lista, sin tramo fijo.
  */
 export function Construccion() {
-  const { t: { pages: { what: t }, home: { how, illustrative, buildingAria } } } = useI18n();
+  const { t: { pages: { what: t }, home: { how, buildingAria } } } = useI18n();
   const etapas = t.stages.map((e, i) => ({ ...e, i })).filter((e) => !esPend(e.body));
   const ref = useRef<HTMLElement>(null);
 
@@ -104,7 +104,7 @@ export function Construccion() {
                 <span className="prod-n" aria-hidden="true">{String(e.i + 1).padStart(2, '0')}</span>
                 <h3 className="h3"><Txt>{how.steps[e.i]}</Txt></h3>
                 <p><Txt>{e.body}</Txt></p>
-                <Foto src={publicUrl(e.photo)} alt={e.alt} label={illustrative} ratio="16 / 9" />
+                <Foto src={publicUrl(e.photo)} alt={e.alt} ratio="16 / 9" />
               </li>
             ))}
           </ol>

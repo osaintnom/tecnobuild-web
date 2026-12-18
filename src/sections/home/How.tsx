@@ -10,10 +10,10 @@ import { useI18n } from '@/i18n/I18nProvider';
 
 /** Columna «Nuestro equipo está en China.» (recorrido aprobado): foto, título y 5 pasos. Se usa en la portada y en Qué hacemos. */
 export function ChinaColumn() {
-  const { t: { home: { how: t, illustrative } } } = useI18n();
+  const { t: { home: { how: t } } } = useI18n();
   return (
     <article className="duo-col">
-      <Foto src={publicUrl('/fotos/taller-corte.jpg')} alt={t.photoChina} label={illustrative} ratio="16 / 9" />
+      <Foto src={publicUrl('/fotos/taller-corte.jpg')} alt={t.photoChina} ratio="16 / 9" />
       <h3 className="duo-k"><Txt>{t.chinaK}</Txt></h3>
       <ol className="steps">
         {t.china.map((s, i) => (

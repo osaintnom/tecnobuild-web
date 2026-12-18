@@ -30,7 +30,7 @@ export function Section({ id, tone = 'light', title, lead, split, className = ''
   );
 }
 
-/** Foto real con rótulo «Imagen ilustrativa» (las que no son de obra nuestra). */
+/** Foto con rótulo opcional. Sin aclaración «imagen ilustrativa» (pedido del usuario, 18/12/2026): por eso ninguna foto ilustrativa va junto a un cliente o en Proyectos. */
 export function Foto({ src, alt, label, ratio = '3 / 2', pos = 'center', loading = 'lazy', className = '' }: {
   src: string; alt: string; label?: string; ratio?: string; pos?: string; loading?: 'lazy' | 'eager'; className?: string;
 }) {

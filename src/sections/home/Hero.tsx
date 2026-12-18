@@ -16,7 +16,6 @@ export function Hero() {
         <p className="sh-lead"><Txt>{hero.lead}</Txt></p>
         <div className="sh-cta"><a className="btn btn-primary" href="#reunion"><Txt>{t.meeting.send}</Txt></a></div>
       </div>
-      <p className="sh-tag">{t.illustrative}</p>
     </section>
   );
 }

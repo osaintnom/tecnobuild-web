@@ -82,7 +82,6 @@ export const en: Dict = {
       projects: prop('To learn more, go to Projects.'),
     },
     buildingAria: 'Building with a ground floor, six floors with balconies and a roof. The windows, glass balconies and railings are highlighted.',
-    illustrative: 'Illustrative image',
     heroAlt: 'Towers under construction with cranes at dusk',
     products: {
       title: 'What we bring, checked against your plan.',

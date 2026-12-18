@@ -12,7 +12,7 @@ import { useI18n } from '@/i18n/I18nProvider';
  * acá solo entran las etapas con información nueva (las pendientes no aparecen hasta que haya hechos confirmados).
  */
 export function WhatBody() {
-  const { t: { pages: { what: t }, home: { illustrative, how } } } = useI18n();
+  const { t: { pages: { what: t }, home: { how } } } = useI18n();
   const etapas = t.stages.map((e, i) => ({ ...e, i })).filter((e) => !esPend(e.body));
   return (
     <>
