@@ -130,3 +130,29 @@ h2 .pend.prop,h3 .pend.prop{font-size:inherit;line-height:inherit}
 @media (max-width:760px){.also-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .also-more{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline}
 .also-tag{font:500 var(--mono-xs)/1 var(--mono);letter-spacing:.06em;color:var(--gris-osc)}
+
+/* ---- Hero con edificio ---- */
+.sec-hero{align-items:stretch}
+.sh-split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:end}
+.sh-text{display:flex;flex-direction:column;align-items:flex-start}
+.sh-split .sh-title{font-size:clamp(2.5rem,5.6vw,5.6rem);max-width:14ch}
+.sh-building{height:clamp(480px,82vh,800px);align-self:end;margin-bottom:-24px}
+.sh-bg{object-position:center 60%}
+@media (max-width:899px){
+  .sh-split{grid-template-columns:1fr;gap:28px}
+  .sh-building{height:min(64vw,270px);justify-self:center;width:min(100%,300px);margin-bottom:-12px}
+  .sec-hero{padding-block:calc(var(--hdr) + 32px) 36px}
+  .sec-hero{align-items:flex-end}
+}
+/* ---- Marcadores: «pendiente» como etiqueta chica; «propuesta» como subrayado, sin cajas ---- */
+.pend{display:inline-block;padding:.12em .55em;border:0;border-radius:2px;background:rgba(209,107,33,.14);color:var(--naranja-osc);font:500 .74rem/1.4 var(--mono);letter-spacing:.02em;text-transform:none;font-stretch:100%;vertical-align:middle}
+.tone-dark .pend{background:rgba(209,107,33,.22);color:var(--naranja-txt)}
+h2 .pend,h3 .pend{font-size:.78rem}
+.pend.prop{display:inline;padding:0 .1em;border:0;border-bottom:1px dotted var(--naranja);border-radius:0;background:rgba(209,107,33,.07);color:inherit;font:inherit;letter-spacing:inherit;vertical-align:baseline;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tone-dark .pend.prop{background:rgba(209,107,33,.14);color:inherit}
+h2 .pend.prop,h3 .pend.prop{font-size:inherit;line-height:inherit}
+.sec-lead .pend.prop,.sh-lead .pend.prop{display:inline}
+/* «Lo que traemos»: el texto va pegado al nombre, sin hueco */
+.prod-body{justify-content:flex-start;gap:16px}
+.prod-head{gap:10px}
+.prod-desc{max-width:38ch}

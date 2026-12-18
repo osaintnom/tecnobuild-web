@@ -1,0 +1,40 @@
+/* Edificio en axonometría (Edificio.tsx). Estado por defecto = terminado: lo que se ve sin JS o con «reducir movimiento».
+   Líneas de 1 px sobre carbón, naranja como acento, hueso para lo terminado. Solo transform, opacity y DrawSVG. */
+.eg{display:block;width:100%;height:100%;overflow:visible}
+.eg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.eg .eg-ground{fill:#232321;stroke:var(--carbon-line);stroke-width:1}
+.eg-thread{stroke:var(--naranja);stroke-width:2}
+.eg-fl{stroke:var(--gris-linea);stroke-width:1}
+.eg .eg-fl.eg-t{fill:#2A2A27}
+.eg .eg-fl.eg-l{fill:#202020}
+.eg .eg-fl.eg-r{fill:#242422}
+.eg .eg-fl.eg-s{fill:#303030}
+/* Caras terminadas, en hueso con tres tonos de luz; la losa, un poco más oscura */
+.eg-dn{stroke:#8E8D87;stroke-width:1}
+.eg .eg-dn.eg-t{fill:#FAFAF5}
+.eg .eg-dn.eg-l{fill:#E1DFD4}
+.eg .eg-dn.eg-r{fill:#C7C5B8}
+.eg .eg-dn.eg-s{fill:#B5B3A6}
+.eg-core{stroke:#8E8D87;stroke-width:1}
+.eg .eg-core.eg-t{fill:#EDEBE1}
+.eg .eg-core.eg-l{fill:#D5D3C7}
+.eg .eg-core.eg-r{fill:#B9B7AA}
+.eg-ln path{stroke:var(--gris-linea);stroke-width:.8;opacity:.6}
+.eg-wn path,.eg-bx path,.eg-rl path{stroke:var(--gris-linea);stroke-width:1}
+.eg .eg-wn path{fill:rgb(28 28 28 / .12)}
+.eg-bal path{stroke:var(--gris-linea);stroke-width:1}
+.eg .eg-bal path{fill:rgb(173 173 168 / .08)}
+.eg-pc path{stroke:var(--naranja);stroke-width:1.4}
+.eg .eg-pc-w path,.eg .eg-pc-b path,.eg .eg-pc-bl path{fill:rgb(209 107 33 / .2)}
+.eg-pc-r path{stroke-width:1.6}
+/* Terminado: las aberturas quedan en vidrio oscuro y la mayoría tiene la luz encendida (--luz) */
+.eg-glass path{stroke:#6B6A64;stroke-width:1}
+.eg .eg-glass path{fill:#2A2A27}
+.eg .eg-lit path{fill:var(--luz);stroke:none}
+/* Terminado: las piezas de adentro no se ven; queda la baranda de la azotea en naranja */
+.eg-pc-w,.eg-pc-b,.eg-pc-bl,.eg-bx,.eg-ln{opacity:0}
+.eg-lb text{font:500 14px/1 var(--mono);fill:var(--gris);letter-spacing:.02em}
+.eg-lb path{stroke:var(--gris-linea);stroke-width:.8;stroke-dasharray:2 3}
+.eg-lb{opacity:0}
+/* En pantallas angostas el dibujo se achica: el rótulo se agranda para que se lea (los pisos distan 30 unidades) */
+@media (max-width:899px){.eg-lb text{font-size:19px}}

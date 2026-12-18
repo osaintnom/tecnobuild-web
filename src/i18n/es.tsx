@@ -78,8 +78,9 @@ export const es = {
       what: prop('Para saber más, andá a Qué hacemos.'),
       projects: prop('Para saber más, andá a Proyectos.'),
     },
+    buildingAria: 'Edificio de planta baja, seis pisos con balcón y azotea. Se resaltan las ventanas, los balcones de vidrio y las barandas.',
     illustrative: 'Imagen ilustrativa',
-    heroAlt: 'Torres en construcción con grúas, al atardecer',
+    heroAlt: 'Grúas de una obra al atardecer',
     // 2 · ¿Qué traen? (propuesta de Negocio, 18/12/2026)
     products: {
       title: prop('Lo que traemos.'),

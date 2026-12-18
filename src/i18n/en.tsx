@@ -78,8 +78,9 @@ export const en: Dict = {
       what: prop('To learn more, go to What we do.'),
       projects: prop('To learn more, go to Projects.'),
     },
+    buildingAria: 'Building with a ground floor, six floors with balconies and a roof. The windows, glass balconies and railings are highlighted.',
     illustrative: 'Illustrative image',
-    heroAlt: 'Towers under construction with cranes at dusk',
+    heroAlt: 'Construction cranes at dusk',
     products: {
       title: prop('What we bring.'),
       lead: prop('Today we specialize in glass and aluminum.'),

@@ -11,6 +11,8 @@
   --naranja:#D16B21; --naranja-txt:#E8843C; --naranja-btn:#B5591A; --naranja-hover:#A9520F;
   /* Texto naranja chico sobre hueso o blanco (5.2:1); el naranja de botón queda justo en letra chica */
   --naranja-osc:#A9520F;
+  /* Ventanas encendidas del edificio del hero: cálido, no es el naranja de marca */
+  --luz:#EFCB8A;
   --display:var(--font-archivo),"Archivo","Helvetica Neue",Arial,sans-serif;
   --body:var(--font-inter),"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:var(--font-plex-mono),"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;

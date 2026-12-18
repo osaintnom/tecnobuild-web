@@ -1,0 +1,12 @@
+/* Edificio del hero: se ve terminado (hueso, vidrio oscuro, algunas ventanas encendidas) y con sombra propia sobre la foto.
+   Sin JS o con «reducir movimiento» las aberturas, balcones y barandas quedan resaltadas en naranja a media intensidad. */
+.he{width:100%;height:100%}
+.he .eg-pc-w,.he .eg-pc-bl,.he .eg-pc-r{opacity:.55}
+.he .eg-lb{display:none}
+.he .eg-ground{fill:rgb(28 28 28 / .55);stroke:rgb(173 173 168 / .35)}
+.he .eg-thread{display:none}
+/* Con movimiento el edificio arranca oculto y el JS lo muestra recién cuando lo arma (sin destello del edificio terminado).
+   Si el JS no llega a correr, a los 3 s se muestra igual. */
+.anim .he{visibility:hidden;animation:fbShowHe 0s 3s forwards}
+@keyframes fbShowHe{to{visibility:visible}}
+@media (prefers-reduced-motion:reduce){.anim .he{visibility:visible;animation:none}}
