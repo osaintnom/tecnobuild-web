@@ -52,7 +52,7 @@ export function Contact({ bare = false }: { bare?: boolean }) {
 
   return (
     <section className="quote tone-dark" id="reunion" data-tone="dark">
-      <div className="wrap q-grid">
+      <div className={`wrap q-grid${bare ? ' q-bare' : ''}`}>
         <div className="q-side">
           {/* Después del cierre (bare) el título ya está arriba: acá va solo la bajada */}
           {!bare && <h2 className="h2 rv"><Txt>{meeting.title}</Txt></h2>}

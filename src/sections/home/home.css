@@ -187,3 +187,33 @@ html[data-revision] .tone-dark .pend.prop{background:var(--naranja-t14)}
 #traemos .strip-ph img{filter:saturate(.92) contrast(1.03)}
 #traemos .strip-ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 55%,var(--velo-55));pointer-events:none}
 #traemos .strip-list li.on .strip-ph .strip-bg{filter:saturate(.92) contrast(1.03);transform:none}
+
+/* ---- Contacto (#reunion) al final de cada página: que se vea entero ----
+   Entra completo debajo del menú fijo (1280×800 y más): menos aire arriba y abajo, y el formulario un poco más compacto.
+   Al llegar por #reunion (menú, botones o desde otra página) el borde de arriba queda debajo del menú: lo compensa
+   html{scroll-padding-top:var(--hdr)} (globals.css) y, en desktop, Lenis con el mismo offset (SmoothScroll.tsx, smooth.ts). Con «bare» (después del cierre, que ya tiene el título) la bajada
+   hace de título de la columna izquierda, así no queda vacía. */
+.q-bare .q-side .lead{margin:0;max-width:16ch;font:600 clamp(1.6rem,2.8vw,2.4rem)/1.12 var(--display);font-stretch:110%;letter-spacing:-.02em;color:var(--hueso);text-wrap:balance}
+@media (min-width:701px){
+  .quote{padding-block:clamp(40px,6vh,64px)}
+  .quote .form{gap:12px;padding:clamp(20px,2.4vw,28px)}
+  .quote .f-row{gap:14px}
+  .quote .field{gap:5px}
+  .quote .field input,.quote .field textarea{padding:10px 12px}
+  .quote .field textarea{min-height:64px}
+}
+@media (max-width:700px){.quote{padding-block:32px 48px}}
+/* Pie más bajo, así al llegar al final el contacto se sigue viendo casi entero; las oficinas van una sola vez */
+.foot{padding-block:44px 28px}
+.foot-nav{margin-bottom:20px;padding-bottom:16px}
+.office{padding-top:12px}
+.office h3{font-size:1.2rem}
+.foot-bottom{margin-top:28px}
+/* Desktop: el menú del pie y las oficinas en una misma fila */
+@media (min-width:901px){
+  .foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px;align-items:start}
+  .foot-nav{margin:0;padding:0;border:0}
+  .offices{grid-template-columns:repeat(2,auto);gap:48px}
+  .office{border-top:0;padding-top:0}
+  .foot-bottom{grid-column:1/-1;padding-top:20px;border-top:1px solid var(--carbon-line)}
+}

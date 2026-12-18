@@ -23,7 +23,6 @@ export function Footer() {
         </div>
         <div className="foot-bottom">
           <span><span className="lg">TECNO.BUILD</span>&nbsp; by <EtgLink /></span>
-          <span>{footer.offices.map((o) => o.city).join(' · ')}</span>
           <span>© {new Date().getFullYear()} TECNO.BUILD</span>
         </div>
       </div>
