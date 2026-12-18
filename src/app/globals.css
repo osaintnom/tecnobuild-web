@@ -90,19 +90,27 @@ button{font:inherit;color:inherit}
 .hdr-menu span::before,.hdr-menu span::after{content:"";left:0}
 .hdr-menu span::before{top:-6px}
 .hdr-menu span::after{top:6px}
-.hdr-menu[aria-expanded="true"] span{background:transparent}
-.hdr-menu[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg);background:currentColor}
-.hdr-menu[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg);background:currentColor}
-.hdr-drawer{display:grid;padding:8px var(--gut-r,16px) 20px;background:inherit;border-top:1px solid rgba(173,173,168,.2);max-height:calc(100svh - var(--hdr));overflow:auto}
-.hdr-drawer a{display:flex;align-items:center;min-height:48px;text-decoration:none;font-weight:600;font-size:1.05rem}
-.hdr-drawer a[aria-current="page"]{color:var(--naranja)}
-.hdr-drawer ul{list-style:none;margin:0 0 4px;padding:0 0 0 14px;border-left:2px solid var(--naranja)}
-.hdr-drawer ul a{min-height:40px;font:500 var(--mono-s)/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.8}
-.hdr-drawer .drawer-lang{justify-self:start;margin-top:12px}
-.hdr-drawer .drawer-lang>*{height:36px;min-width:46px}
-.hdr-drawer .drawer-lang a{display:inline-grid;min-height:0;font-weight:500;font-size:inherit}
 @media (max-width:900px){.hdr-menu{display:block}}
-@media (min-width:901px){.hdr-drawer{display:none}}
+/* Menú mobile (MenuSheet.tsx): hoja desde abajo, a todo el ancho y de alto justo para su contenido (alrededor de media pantalla).
+   Accesos de 52px en Archivo y, al pie, «Agendá una reunión» a todo el ancho con el idioma. Entra deslizando; quieta con «reducir movimiento». */
+dialog.menu-sheet{position:fixed;inset:auto 0 0 0;margin:0;padding:0;width:100%;max-width:none;max-height:88svh;border:0;border-top:2px solid var(--naranja);border-radius:12px 12px 0 0;background:var(--carbon);color:var(--hueso);overflow:auto;overscroll-behavior:contain}
+dialog.menu-sheet[open]{animation:slideUp .32s var(--ease)}
+dialog.menu-sheet::backdrop{background:rgba(28,28,28,.6)}
+dialog.menu-sheet[open]::backdrop{animation:fadeIn .32s linear}
+@keyframes fadeIn{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){dialog.menu-sheet[open],dialog.menu-sheet[open]::backdrop{animation:none}}
+.ms-hd{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 0 var(--gut,22px)}
+.ms-hd p{margin:0;font:500 var(--mono-s)/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--naranja-txt)}
+.menu-sheet .x{width:48px;height:48px;color:var(--hueso)}
+.ms-nav{display:grid;padding:4px var(--gut-r,22px) 12px var(--gut,22px)}
+.ms-nav a{display:flex;align-items:center;min-height:52px;border-bottom:1px solid var(--carbon-line);color:var(--hueso);text-decoration:none;font:600 1.35rem/1.1 var(--display);font-stretch:108%;letter-spacing:-.01em}
+.ms-nav a:last-child{border-bottom:0}
+.ms-nav a[aria-current="page"]{color:var(--naranja-txt)}
+.ms-nav a[aria-current="page"]::after{content:"";width:18px;height:2px;margin-left:12px;background:var(--naranja)}
+.ms-ft{display:grid;gap:14px;justify-items:center;padding:16px var(--gut-r,22px) calc(20px + env(safe-area-inset-bottom,0px)) var(--gut,22px);border-top:1px solid var(--carbon-line)}
+.ms-ft .btn{width:100%;min-height:52px;font-size:1rem}
+.ms-lang>*{height:40px;min-width:52px}
+@media (min-width:901px){dialog.menu-sheet{display:none}}
 .hdr-in{height:var(--hdr);display:flex;align-items:center;gap:28px}
 .logo{position:relative;display:inline-flex;font:700 1.02rem/1 var(--display);font-stretch:115%;letter-spacing:.03em;text-decoration:none}
 .logo .dot{color:var(--naranja)}

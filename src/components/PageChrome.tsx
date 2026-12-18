@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSelection } from '@/state/selection';
 import { Txt } from '@/components/Txt';
+import { MenuSheet } from '@/components/MenuSheet';
 import { useI18n } from '@/i18n/I18nProvider';
 import { LOCALES, ROUTES, type Locale, type PageId } from '@/i18n/config';
 
@@ -35,6 +36,9 @@ export function PageChrome({ page, langHrefs }: Props) {
     </div>
   );
 
+  /** «Agendá una reunión» lleva al cierre de la página (o de la portada, si la página no tiene). */
+  const reunion = CLOSES.includes(page) ? '#reunion' : href('home', 'reunion');
+
   useEffect(() => {
     const secs = [...document.querySelectorAll<HTMLElement>('main [data-tone]')];
     let ticking = false;
@@ -50,14 +54,6 @@ export function PageChrome({ page, langHrefs }: Props) {
     frame();
     return () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); };
   }, []);
-
-  // Menú mobile: se cierra con Escape
-  useEffect(() => {
-    if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false); };
-    addEventListener('keydown', onKey);
-    return () => removeEventListener('keydown', onKey);
-  }, [menuOpen]);
 
   // Pulso del contador cuando se suma un modelo
   useEffect(() => {
@@ -91,20 +87,15 @@ export function PageChrome({ page, langHrefs }: Props) {
               <span className="sel-count" id="selCount" ref={countRef}>{n}</span>
             </button>
             {/* Llamado principal único: «Agendá una reunión» lleva al cierre de la página (o de la portada, si la página no tiene) */}
-            <a className="btn btn-primary btn-sm" href={CLOSES.includes(page) ? '#reunion' : href('home', 'reunion')}><Txt>{home.meeting.send}</Txt></a>
-            <button className="hdr-menu" type="button" aria-expanded={menuOpen} aria-controls="hdr-drawer"
-              aria-label={menuOpen ? t.closeMenu : t.openMenu} onClick={() => setMenuOpen((o) => !o)}>
+            <a className="btn btn-primary btn-sm" href={reunion}><Txt>{home.meeting.send}</Txt></a>
+            <button className="hdr-menu" type="button" aria-haspopup="dialog" aria-expanded={menuOpen} aria-controls="menu-sheet"
+              aria-label={t.openMenu} onClick={() => setMenuOpen(true)}>
               <span aria-hidden="true" />
             </button>
           </div>
         </div>
-        {menuOpen && (
-          <nav className="hdr-drawer" id="hdr-drawer" aria-label={t.menuAria} onClick={(e) => { if ((e.target as HTMLElement).closest('a')) setMenuOpen(false); }}>
-            {NAV.map((id) => <Link key={id} href={href(id)} aria-current={page === id ? 'page' : undefined}>{t.nav[id]}</Link>)}
-            {langToggle('drawer-lang')}
-          </nav>
-        )}
       </header>
+      <MenuSheet open={menuOpen} onClose={() => setMenuOpen(false)} page={page} ctaHref={reunion} lang={langToggle('ms-lang')} />
 
     </>
   );
