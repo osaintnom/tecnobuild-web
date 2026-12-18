@@ -7,11 +7,19 @@ import { CalidadCosto } from '@/components/grafico/CalidadCosto';
 import { publicUrl } from '@/content/catalog';
 import { useI18n } from '@/i18n/I18nProvider';
 
-/** 4 · ¿Por qué confiar? Respaldo del grupo, clientes reales (con enlace) y el esquema calidad/costo, sin cifras. Un «Para saber más» por tema. */
+/** 4 · ¿Por qué confiar? Primero el esquema calidad/costo (sin cifras), después el respaldo del grupo y los clientes reales (con enlace). Un «Para saber más» por tema. */
 export function Trust() {
   const { t: { home: { trust: t, more } }, href } = useI18n();
   return (
     <Section id="confianza" title={t.title} lead={t.lead} split>
+      {/* Esquema calidad/costo sobre el fondo de la página (sin caja), con el llamado debajo del título, en la misma columna */}
+      <div className="panel-cc">
+        <div className="cc-head">
+          <p className="cc-legend"><Txt>{t.chart.legend}</Txt></p>
+          <CtaReunion block="trust" />
+        </div>
+        <CalidadCosto />
+      </div>
       <div className="trust">
         <div className="trust-col">
           <p className="trust-group">{t.group}</p>
@@ -32,14 +40,6 @@ export function Trust() {
           </ul>
           <p className="more"><Link className="link" href={href('projects')}><Txt>{more.projects}</Txt></Link></p>
         </div>
-      </div>
-      {/* Esquema calidad/costo sobre el fondo de la página (sin caja), con el llamado debajo del título, en la misma columna */}
-      <div className="panel-cc">
-        <div className="cc-head">
-          <p className="cc-legend"><Txt>{t.chart.legend}</Txt></p>
-          <CtaReunion block="trust" />
-        </div>
-        <CalidadCosto />
       </div>
     </Section>
   );
