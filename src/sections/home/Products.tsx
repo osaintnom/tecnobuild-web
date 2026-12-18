@@ -18,7 +18,7 @@ export function Products() {
     <Section id="traemos" title={t.title} lead={t.lead}>
       <ProductStrip bare descs={descs} />
       <p className="also-line"><Txt>{t.alsoMore}</Txt></p>
-      <CtaReunion>
+      <CtaReunion block="products">
         <Link className="btn btn-text" href={href('catalog')}>{hero.stripAll}</Link>
       </CtaReunion>
     </Section>

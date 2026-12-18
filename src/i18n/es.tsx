@@ -171,6 +171,16 @@ export const es = {
       title: 'Hablemos de tu obra.',
       lead: prop('Agendá una reunión y vemos qué necesitás.'),
       send: 'Agendá una reunión',
+      // Botón de cierre de cada bloque (propuesta de Negocio, docs/textos-paginas.md «Textos de botón por bloque»): todos llevan
+      // a la reunión. «Agendá una reunión» (send) queda en el menú, el hero, el cierre final de Inicio y el envío del formulario.
+      cta: {
+        products: prop('Contanos qué necesitás'),
+        how: prop('Empecemos tu pedido'),
+        trust: prop('Conversemos tu proyecto'),
+        about: prop('Hablá con nosotros'),
+        what: prop('Planifiquemos tu obra'),
+        projects: prop('Sumá tu obra'),
+      },
     },
   },
 

@@ -160,6 +160,14 @@ export const en: Dict = {
       title: prop("Let's talk about your project."),
       lead: prop("Book a meeting and we'll work out what you need."),
       send: prop('Book a meeting'),
+      cta: {
+        products: prop('Tell us what you need'),
+        how: prop("Let's start your order"),
+        trust: prop("Let's discuss your project"),
+        about: prop('Talk to us'),
+        what: prop("Let's plan your project"),
+        projects: prop('Add your project'),
+      },
     },
   },
 

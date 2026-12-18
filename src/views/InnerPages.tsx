@@ -26,7 +26,7 @@ export function InnerPage({ locale, page }: { locale: Locale; page: Inner }) {
   return (
     <PageShell locale={locale} page={page}>
       <Body />
-      <Closing />
+      <Closing block={page} />
       <Contact bare />
     </PageShell>
   );

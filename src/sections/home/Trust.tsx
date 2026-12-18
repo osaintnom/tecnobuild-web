@@ -37,7 +37,7 @@ export function Trust() {
       <div className="panel-cc">
         <div className="cc-head">
           <p className="cc-legend"><Txt>{t.chart.legend}</Txt></p>
-          <CtaReunion />
+          <CtaReunion block="trust" />
         </div>
         <CalidadCosto />
       </div>
