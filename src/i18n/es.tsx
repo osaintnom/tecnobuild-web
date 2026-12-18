@@ -193,7 +193,7 @@ export const es = {
       heroTitle: prop('Quiénes somos.'),
       heroLead: prop('Las personas y las oficinas detrás de cada pedido.'),
       heroAlt: 'Grúas de una obra al atardecer',
-      // Trayectoria (docs/textos-paginas.md, rehecha el 18/12/2026): 2004 → Eurocase → T-GO → Tabi → 2026. Los hitos del medio
+      // Trayectoria (docs/textos-paginas.md, rehecha el 18/12/2026): 2004 → Eurocase → T-GO → 2026 (Tabi salió por decisión del usuario). Los hitos del medio
       // van sin año, solo en orden, con lugar para su logo (`logo`: ruta en public/, vacío mientras no haya) y el nombre en texto.
       timelineTitle: prop('Cómo llegamos hasta acá.'),
       timelineLead: prop('Más de 20 años importando, antes de llegar a la obra.'),
@@ -201,8 +201,6 @@ export const es = {
         { year: '2004', name: '', url: '', logo: '', title: prop('Empezamos a importar.'), body: <><EtgLink /> empieza a importar desde China.</> },
         { year: '', name: 'Eurocase', url: '', logo: '', title: '', body: 'Importación de tecnología: empresa líder en notebooks y tablets.' },
         { year: '', name: 'T-GO', url: 'https://t-go.com.ar', logo: '/grupo/t-go.png', title: '', body: prop('Importación de productos varios, también del grupo.') }, // pertenencia al grupo confirmada por el usuario (18/12)
-        // Tabi: descripción según un texto que pegó el usuario; falta que confirme que es correcta (por eso, propuesta)
-        { year: '', name: 'Tabi', url: '', logo: '', title: '', body: prop('Desarrollamos Tabi, la línea de tablets de Eurocase para chicos, familias y escuelas.') },
         { year: '2026', name: '', url: '', logo: '', title: prop('Nace TECNO.BUILD.'), body: 'Abrimos una nueva rama, con terminaciones de obra.' },
       ],
       // Lugar reservado para cifras (cuánto se vendió e importó): sin confirmar, no se publica (solo se ve con ?revision=1)
