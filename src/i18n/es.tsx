@@ -239,9 +239,9 @@ export const es = {
       // Títulos de las etapas: home.how.steps. Cada etapa: frase aprobada [A] plana + detalle [P] marcado.
       // Solo se muestran las etapas con texto nuevo (las que Inicio no dice); las pendientes no aparecen hasta que haya hechos.
       stages: [
-        // 01, 03 y 04: textos de Negocio (docs/textos-paginas.md, Qué hacemos), propuesta. Reunión y Validación van sin foto:
-        // no hay ninguna aprobada libre (todas las demás ya se ven en el sitio y ninguna se repite)
-        { body: prop('Es el punto de partida: nos contás cómo es tu obra y qué necesitás, y con eso nuestro equipo empieza a buscar la fábrica.'), photo: '', alt: '' },
+        // 01, 03 y 04: textos de Negocio (docs/textos-paginas.md, Qué hacemos), propuesta. Reunión lleva la foto que dejó libre el hero
+        // (ahora es un video); Validación sigue sin foto: no hay ninguna aprobada libre (ninguna se repite en el sitio)
+        { body: prop('Es el punto de partida: nos contás cómo es tu obra y qué necesitás, y con eso nuestro equipo empieza a buscar la fábrica.'), photo: '/fotos/obra-1.jpg', alt: 'Torres en construcción con grúas, al atardecer' },
         { body: prop('Buscamos las fábricas desde nuestra oficina de Hong Kong. Visitamos fábricas de todo tipo, sobre todo de ventanas y barandas.'), photo: '/fotos/taller-muestra.jpg', alt: 'Muestra de un marco de aluminio negro' },
         // Cotización: misma línea que en Inicio (propuesta de Negocio). La foto del marco pasó acá desde Validación (no se repite ninguna)
         { body: prop('Con la fábrica y las muestras definidas, preparamos la cotización de tu pedido. Es una etapa propia, antes de confirmar la compra.'), photo: '/fotos/taller-marco.jpg', alt: 'Manos con la sección de un marco' },

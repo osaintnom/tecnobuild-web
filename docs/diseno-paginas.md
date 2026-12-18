@@ -176,3 +176,10 @@ Las 14 fotos aprobadas se usan una sola vez en todo el sitio (verificado leyendo
 - Cierre (todas las páginas): la fachada en líneas con el hilo naranja hacia el botón (rama rediseno), «Hablemos de tu obra.», «Agendá una reunión» y «Ver catálogo»; debajo, el formulario sin título repetido.
 - Qué hacemos: la animación de construcción del tramo «Lo que ofrecemos» de rediseno (localhost:3120), con las etapas de Negocio; el edificio termina con detalle (luz en las caras, vidrio con reflejo, parantes y pasamanos).
 - Fotos sin usar por ahora: `ambiente-blanco`, `bacha-grifo`, `bacha-bano` (fuera del foco vidrio y aluminio) y `taller-marco`.
+
+## Video del hero (18/12/2026)
+
+- Archivo: `public/video/hero-obra.mp4` (1920×1080, 14 s, sin audio, H.264 con faststart, 4,5 MB) y su póster `public/video/hero-obra-poster.jpg` (primer cuadro, 350 KB).
+- Fuente: Pexels, «Aerial view of city construction site at dusk», https://www.pexels.com/video/aerial-view-of-city-construction-site-at-dusk-29014087/ (licencia Pexels: uso comercial sin atribución). Elegido y aprobado por el usuario. El original 4K quedó fuera del repo.
+- Cómo se muestra: el póster va siempre como imagen de fondo; el video corre encima solo desde 701 px y sin «reducir movimiento» (en mobile, solo el póster, por los datos). Se pausa fuera de pantalla. El último cuadro no empalma con el primero (el dron sube), así que al final de cada vuelta el video se funde 0,6 s con el póster (que es el primer cuadro) y recién ahí vuelve a empezar.
+- La foto que tenía el hero (`obra-1.jpg`) pasó a la etapa 01 Reunión de Qué hacemos; no se repite en otro lugar.

@@ -218,7 +218,7 @@ export const en: Dict = {
       stagesTitle: prop('Step by step'),
       columnsTitle: prop('In China and in Argentina'),
       stages: [
-        { body: prop('It is the starting point: you tell us about your project and what you need, and with that our team starts looking for the factory.'), photo: '', alt: '' },
+        { body: prop('It is the starting point: you tell us about your project and what you need, and with that our team starts looking for the factory.'), photo: '/fotos/obra-1.jpg', alt: 'Towers under construction with cranes, at dusk' },
         { body: prop('We look for factories from our Hong Kong office. We visit factories of every kind, mostly windows and railings.'), photo: '/fotos/taller-muestra.jpg', alt: 'Sample of a black aluminium frame' },
         { body: prop('With the factory and samples settled, we prepare the quote for your order. It is a stage of its own, before the purchase is confirmed.'), photo: '/fotos/taller-marco.jpg', alt: 'Hands holding a frame section' },
         { body: <Prop>Once your order is firm, we check it in Shenzhen together with <PdLink />: the materials, how it will be shipped and the measurements against your plan. Only then does it ship.</Prop>, photo: '', alt: '' },

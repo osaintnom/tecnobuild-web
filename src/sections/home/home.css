@@ -29,6 +29,8 @@
 /* 1 · Hero */
 .sec-hero{position:relative;overflow:hidden;min-height:min(100svh,880px);display:flex;align-items:flex-end;padding-block:calc(var(--hdr) + 56px) clamp(56px,10vh,110px)}
 .sh-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.sh-video{transition:opacity .6s linear}
+.sh-video.is-fading{opacity:0}
 .sh-shade{position:absolute;inset:0;background:linear-gradient(180deg,var(--velo-55) 0%,var(--velo-25) 38%,var(--velo-82) 100%)}
 .sh-in{position:relative;width:100%}
 .sh-title{margin:0;max-width:15ch;font-family:var(--display);font-stretch:115%;font-weight:600;font-size:clamp(2.7rem,8.4vw,7.6rem);line-height:.94;letter-spacing:-.035em;text-wrap:balance}
