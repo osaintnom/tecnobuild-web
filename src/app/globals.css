@@ -339,6 +339,7 @@ button{font:inherit;color:inherit}
 .bld text{font-family:var(--mono);font-size:10.5px;fill:var(--gris-osc)}
 .bld .lv{font-size:12px;font-weight:500;fill:var(--carbon)}
 .bld .hs{cursor:pointer}
+.bld .hs.off{cursor:default;pointer-events:none}
 .bld .hs path{stroke:#5E5D58;stroke-width:1.15;transition:stroke .35s,stroke-width .35s}
 .bld .hs path.f{fill:var(--hueso)}
 .bld .hs path.g{fill:#E4ECEC;fill-opacity:.55}

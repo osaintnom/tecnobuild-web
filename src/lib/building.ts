@@ -1,7 +1,7 @@
 // Corte técnico del edificio: planta baja + 7 pisos + azotea, organizado por ambientes.
 // Cada elemento del corte es una CATEGORÍA del catálogo real (grupo .hs con data-catg); tocarlo filtra
 // el catálogo. Los rótulos (.lbl) y las llaves por ambiente (.brk) se encienden con el ambiente activo.
-import { AMBIENTES, type AmbId } from '@/content/catalog';
+import { AMBIENTES, FAMILIAS, type AmbId } from '@/content/catalog';
 
 /** Textos del corte en el idioma activo (los arma BuildingSVG desde el diccionario). */
 export interface BuildingText {
@@ -50,9 +50,13 @@ const CORTO: Record<string, string> = {
 type Part = [string, string?]; // [d, clase: 'f' tapa lo de atrás, 'g' vidrio]
 interface Spot { catg: string; parts: Part[]; hit: number[]; label?: [number, number] }
 
+/** Categorías con familias publicadas. Un elemento cuya categoría no se publica queda dibujado, sin rótulo ni clic. */
+export const PUBLICADAS = new Set(FAMILIAS.map((f) => f.categoria));
+
 const labeled = new Set<string>();
 function spot(amb: AmbId, s: Spot, tx: BuildingText) {
   const body = s.parts.map(([d, c]) => P(d, c)).join('');
+  if (!PUBLICADAS.has(s.catg)) return { g: `<g class="hs off">${body}</g>`, lbl: '' };
   const g = `<g class="hs c-${amb}" data-catg="${esc(s.catg)}"><title>${esc(tx.label(s.catg))}</title>${body}${P(R(s.hit[0], s.hit[1], s.hit[2], s.hit[3]), 'hit')}</g>`;
   // Cada categoría lleva rótulo una sola vez (la primera vez que aparece)
   let lbl = '';

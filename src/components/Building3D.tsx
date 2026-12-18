@@ -1,7 +1,7 @@
 'use client';
 import { forwardRef, memo, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
-import { BLD_W, FLOORS, levelBox } from '@/lib/building';
+import { BLD_W, FLOORS, PUBLICADAS, levelBox } from '@/lib/building';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useBuildingText } from './BuildingSVG';
 import { Box, sceneItems, type BoxProps } from './Building3DScenes';
@@ -64,6 +64,8 @@ interface Props {
 
 /** Producto: enlace a su categoría, o grupo sin enlace. Fuera del orden de tabulación: el botón de la sección lleva al catálogo. */
 function Product({ catg, catalogHref, children }: { catg: string; catalogHref?: string; children: React.ReactNode }) {
+  // Categoría sin familias publicadas: queda dibujada como contexto, sin enlace.
+  if (!PUBLICADAS.has(catg)) return <b className="ctx3">{children}</b>;
   return catalogHref
     ? <Link className="hs3" href={`${catalogHref}?cat=${encodeURIComponent(catg)}#cat-results`} data-catg={catg} tabIndex={-1} prefetch={false}>{children}</Link>
     : <b className="hs3" data-catg={catg}>{children}</b>;

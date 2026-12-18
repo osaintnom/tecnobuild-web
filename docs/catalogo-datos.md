@@ -11,5 +11,8 @@
 - **Ambiente:** columna "Ambiente" si existe; si no, sale de "Línea" (Cocina/Lavadero → cocinas, Baño → baños, Vestidor → vestidores, Barandas/Escaleras/Vidrio estructural/Puertas → balcones y escaleras).
 - **Orden:** columna "Orden" si existe; si no, por categoría (bachas y grifería primero, accesorios al final).
 - **Fotos:** `public/catalogo/fotos/<FAMILIA>/principal.(webp|jpg|png)`; el script las detecta. Aberturas de aluminio: renders de fábrica sacados del PDF. PVC: sin render todavía (se ve el dibujo de ventana).
+- **Fotos de bachas, barandas y mamparas (18/12/2026):** salen del proceso de catálogos, ya limpias y escaladas. Producto sobre fondo blanco: lienzo 1200×857 con el producto centrado. Ambiente: recorte 4:3 de 1200×900 (el recuadro del catálogo es 4:3 con la foto contenida).
+- **Recorte del 18/12/2026:** bachas, barandas y mamparas pasaron de 73 a 30 familias y de 3 a 6 modelos por familia (lo demás quedó inactivo en el maestro, no borrado). Las fotos de las familias inactivas siguen en `public/catalogo/fotos/` por si se reactivan.
+- **Categoría sin familias publicadas:** su elemento del corte del edificio queda dibujado, sin rótulo ni clic (`PUBLICADAS` en `src/lib/building.ts`), y su paso del recorrido no aparece.
 - **Colores:** muestra aproximada en `COLOR_HEX` (`src/content/catalog.ts`) hasta que el maestro tenga una hoja Colores.
 - El maestro de prueba todavía no tiene pisos ni puertas, aunque quiénes somos los nombra: revisar cuando se confirme.
