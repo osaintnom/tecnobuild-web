@@ -783,7 +783,17 @@ dialog.sheet::backdrop{background:rgba(28,28,28,.55)}
   a.etg{display:inline;padding-block:12px}
   .copy{min-height:44px}
   .contact a.link,.quote a.link{display:inline-flex;align-items:center;min-height:44px}
+  /* Encabezado: «Agendá una reunión» y la hamburguesa, 44px */
+  .hdr .btn-sm{min-height:44px}
+  .hdr-menu{width:44px;height:44px;margin-right:-10px}
+  .hdr-menu span{left:12px;top:21px}
+  .field input{min-height:44px}
+  /* Links de texto (pie, «Para saber más», WhatsApp del contacto): el área tocable crece a 44px sin mover el diseño */
+  .foot-nav a,a.link,.q-alt a.val,.tl-logo>a{position:relative}
+  .foot-nav a::before,a.link::before,.q-alt a.val::before,.logo::before,.tl-logo>a::before{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
 }
+/* Cotización: «Ver el catálogo →» alineado al margen, con aire antes de la flecha y 44px de alto */
+.qp-sel .btn-text{display:inline-flex;align-items:center;min-height:44px;padding-left:0;background-position:0 calc(50% + .85em);background-size:calc(100% - .4rem) 2px}
 
 /* Link a Eurotechnologie Group: discreto, con el subrayado naranja de la marca */
 a.etg{color:inherit;text-decoration:underline;text-decoration-color:var(--naranja);text-decoration-thickness:1px;text-underline-offset:3px;transition:color .2s}

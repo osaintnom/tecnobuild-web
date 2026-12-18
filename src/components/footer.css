@@ -19,3 +19,5 @@
   .office{border-top:0;padding-top:0}
   .foot-bottom{grid-column:1/-1;padding-top:20px;border-top:1px solid var(--carbon-line)}
 }
+/* Táctil: más aire entre filas, porque cada link tiene un área de toque de 44px (globals.css) */
+@media (pointer:coarse){.foot-nav{row-gap:12px}}
