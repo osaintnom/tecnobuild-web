@@ -117,7 +117,7 @@ export const es = {
         { title: 'Envío.', body: 'Recién cuando está en condiciones, sale hacia tu obra.' },
       ],
       argK: prop('En la Argentina'),
-      // Sin confirmar (ingeniería de instalación, seguimiento de obra): no se publica ningún texto.
+      // No usar «ingeniería de instalación», «seguimiento de obra» ni «presentes durante la obra» (el usuario no los dijo). Sin plazos.
       arg: [
         { title: prop('Equipo local.'), body: prop('Gente operativa y administrativa para los procesos en la Argentina.') },
         { title: prop('Importación y despacho.'), body: prop('Nos ocupamos de la importación y el despacho de tu pedido.') },
@@ -156,19 +156,19 @@ export const es = {
       heroTitle: prop('Quiénes somos.'),
       heroLead: prop('Un grupo que importa desde China desde 2004, y una nueva rama para la obra.'),
       heroAlt: 'Grúas de una obra al atardecer',
-      timelineTitle: pend('Trayectoria · título'),
+      timelineTitle: prop('Nuestra trayectoria'),
       timeline: [
         { year: '2004', title: prop('Empezamos a importar.'), body: <Prop><EtgLink /> empieza a importar tecnología desde China.</Prop> },
         { year: '2026', title: prop('Nace TECNO.BUILD.'), body: prop('Abrimos una nueva rama, con terminaciones de obra.') },
         { year: '2026–2027', title: prop('Primeros proyectos.'), body: prop('Barandas, ventanas y puertas para Sentire y Jofranja.') },
       ],
-      groupTitle: pend('El grupo · título'),
+      groupTitle: prop('El grupo'),
       group: [
         { name: <EtgLink />, body: 'Un grupo que importa desde China desde 2004.' },
         { name: 'Eurocase', body: 'Empresa de tecnología, líder en importación de notebooks y tablets.' },
         { name: <PdLink />, body: 'Trabajamos junto a ellos en Shenzhen.' },
       ],
-      teamTitle: prop('El equipo.'),
+      teamTitle: prop('El equipo'),
       teamLead: prop('Las personas detrás de cada pedido.'),
       team: [
         { name: 'Axel Saintnom', initials: 'AS', big: true, role: pend('cargo (sin confirmar)'), body: prop('Dirige TECNO.BUILD.') },
@@ -177,7 +177,7 @@ export const es = {
         { name: 'David', initials: 'D', big: false, role: pend('cargo (sin confirmar)'), body: prop('Nos acompaña en Shenzhen.') },
         { name: 'Jerry', initials: 'J', big: false, role: pend('cargo (sin confirmar)'), body: pend('1 línea (sin confirmar)') },
       ],
-      officesTitle: prop('Nuestras oficinas.'),
+      officesTitle: prop('Nuestras oficinas'),
       mapAria: 'Mapa: oficinas en Hong Kong y Buenos Aires, y la validación en Shenzhen junto a Perfect Display',
       offices: [
         { city: 'Hong Kong', role: 'Búsqueda de fábricas', body: prop('Desde acá buscamos fábricas en China.') },
@@ -188,9 +188,9 @@ export const es = {
       heroTitle: prop('Del pedido a tu obra.'),
       heroLead: prop('Cada etapa, en China y en la Argentina.'),
       heroAlt: 'Puerto de contenedores con grúas',
-      mapTitle: pend('Mapa · título'),
-      stagesTitle: pend('Etapas · título'),
-      columnsTitle: pend('China y Argentina · título'),
+      mapTitle: prop('Dónde trabajamos'),
+      stagesTitle: prop('Paso a paso'),
+      columnsTitle: prop('En China y en la Argentina'),
       // Títulos de las etapas: home.how.steps. Cada etapa: frase aprobada [A] plana + detalle [P] marcado.
       stages: [
         { body: prop('Nos contás qué necesitás para tu obra. Con eso buscamos la fábrica adecuada.'), photo: '/fotos/obra-1.jpg', alt: 'Torres en construcción con grúas, al atardecer' },
