@@ -2,6 +2,7 @@
 import { Section, Foto } from '@/components/Section';
 import { Txt } from '@/components/Txt';
 import { publicUrl } from '@/content/catalog';
+import { esPend } from '@/content/pendiente';
 import { useI18n } from '@/i18n/I18nProvider';
 
 /**
@@ -10,6 +11,8 @@ import { useI18n } from '@/i18n/I18nProvider';
  */
 export function How() {
   const { t: { home: { how: t, illustrative } } } = useI18n();
+  // La columna Argentina no se publica mientras sus hechos estén sin confirmar (todo marcador): el bloque no deja huecos.
+  const showArg = t.arg.some((a) => !esPend(a.title));
   return (
     <Section id="como" tone="alt" title={t.title} lead={t.lead}>
       <figure className="ruta" role="img" aria-label={t.routeAria}>
@@ -27,7 +30,7 @@ export function How() {
         <figcaption>{illustrative}</figcaption>
       </figure>
 
-      <div className="duo">
+      <div className={`duo${showArg ? '' : ' solo'}`}>
         <article className="duo-col">
           <Foto src={publicUrl('/fotos/taller-corte.jpg')} alt={t.photoChina} label={illustrative} ratio="16 / 9" />
           <h3 className="duo-k"><Txt>{t.chinaK}</Txt></h3>
@@ -40,7 +43,7 @@ export function How() {
             ))}
           </ol>
         </article>
-        <article className="duo-col">
+        {showArg && <article className="duo-col">
           <Foto src={publicUrl('/fotos/obra-2.jpg')} alt={t.photoArg} label={illustrative} ratio="16 / 9" pos="center 45%" />
           <h3 className="duo-k"><Txt>{t.argK}</Txt></h3>
           <ul className="steps">
@@ -51,7 +54,7 @@ export function How() {
               </li>
             ))}
           </ul>
-        </article>
+        </article>}
       </div>
     </Section>
   );
