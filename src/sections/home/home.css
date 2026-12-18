@@ -231,3 +231,11 @@ html[data-revision] .tone-dark .pend.prop{background:var(--naranja-t14)}
 }
 /* Mobile: la fachada del cierre, centrada debajo de los botones */
 @media (max-width:899px){.cf{justify-self:center;margin:8px auto 0}}
+
+/* Mobile: «En China» y «En la Argentina» como dos cuadros (pedido del usuario), con el estilo de las tarjetas de clientes:
+   fondo claro, borde fino y filo naranja arriba; la foto va a sangre arriba y el resto lleva su aire. Solo en una columna. */
+@media (max-width:900px){
+  .duo:not(.solo) .duo-col{gap:16px;padding:0 20px 24px;background:var(--papel);border:1px solid var(--hueso-line);border-top:2px solid var(--naranja)}
+  .duo:not(.solo) .duo-col>.foto{margin:0 -21px 4px;width:auto}
+  .duo:not(.solo){gap:20px}
+}
