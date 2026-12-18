@@ -110,7 +110,7 @@ export const es = {
       routeAria: 'Los pasos del pedido, de la reunión a la instalación',
       steps: [
         prop('Reunión'), prop('Fábrica y muestras'), prop('Cotización'), prop('Validación en Shenzhen'),
-        prop('Envío por mar'), prop('Entrega en obra'), prop('Instalación, si la sumás'),
+        prop('Envío por mar'), prop('Entrega y operación'), prop('Instalación, si la sumás'),
       ],
       chinaK: 'Nuestro equipo está en China.',
       china: [
@@ -239,12 +239,14 @@ export const es = {
       // Títulos de las etapas: home.how.steps. Cada etapa: frase aprobada [A] plana + detalle [P] marcado.
       // Solo se muestran las etapas con texto nuevo (las que Inicio no dice); las pendientes no aparecen hasta que haya hechos.
       stages: [
-        { body: pend('Reunión: quién la atiende y qué se trata'), photo: '/fotos/obra-1.jpg', alt: 'Torres en construcción con grúas, al atardecer' },
+        // 01, 03 y 04: textos de Negocio (docs/textos-paginas.md, Qué hacemos), propuesta. Reunión y Validación van sin foto:
+        // no hay ninguna aprobada libre (todas las demás ya se ven en el sitio y ninguna se repite)
+        { body: prop('Es el punto de partida: nos contás cómo es tu obra y qué necesitás, y con eso nuestro equipo empieza a buscar la fábrica.'), photo: '', alt: '' },
         { body: prop('Buscamos las fábricas desde nuestra oficina de Hong Kong. Visitamos fábricas de todo tipo, sobre todo de ventanas y barandas.'), photo: '/fotos/taller-muestra.jpg', alt: 'Muestra de un marco de aluminio negro' },
         // Cotización: misma línea que en Inicio (propuesta de Negocio). La foto del marco pasó acá desde Validación (no se repite ninguna)
-        { body: prop('Con la fábrica elegida y las muestras probadas, te pasamos la cotización.'), photo: '/fotos/taller-marco.jpg', alt: 'Manos con la sección de un marco' },
+        { body: prop('Con la fábrica y las muestras definidas, preparamos la cotización de tu pedido. Es una etapa propia, antes de confirmar la compra.'), photo: '/fotos/taller-marco.jpg', alt: 'Manos con la sección de un marco' },
         // Validación: sin texto ni foto todavía (cuando tenga texto, hace falta una foto que no esté en otro lugar del sitio)
-        { body: pend('Validación: qué pone cada uno'), photo: '', alt: '' },
+        { body: <Prop>Con tu pedido en firme, lo revisamos en Shenzhen junto a <PdLink />: los materiales, cómo se va a enviar y las medidas contra tu plano. Recién después sale el envío.</Prop>, photo: '', alt: '' },
         { body: prop('Los pedidos viajan por vía marítima, directo de la fábrica a la Argentina.'), photo: '/fotos/logistica-puerto.jpg', alt: 'Terminal de contenedores vista desde arriba' },
         { body: prop('Desde la oficina de Buenos Aires, un equipo operativo y administrativo se ocupa de la administración, la comunicación y el manejo del personal.'), photo: '/fotos/obra-2.jpg', alt: 'Grúas de una obra al atardecer' },
         { body: prop('La hacen especialistas en el AMBA. La oficina de Buenos Aires administra y comunica el trabajo.'), photo: '/fotos/baranda-escalera.jpg', alt: 'Baranda de vidrio en una escalera' },

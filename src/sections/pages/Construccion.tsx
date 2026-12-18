@@ -101,8 +101,8 @@ export function Construccion() {
           <ol className="cs-list">
             {etapas.map((e, k) => (
               <li className={`cs-st${k === 0 ? ' on' : ''}`} key={e.i}>
-                {/* Numeración correlativa de las etapas que se muestran (las que no tienen texto todavía no aparecen) */}
-                <span className="prod-n" aria-hidden="true">{String(k + 1).padStart(2, '0')}</span>
+                {/* Mismos números que el recorrido de Inicio (01–07) */}
+                <span className="prod-n" aria-hidden="true">{String(e.i + 1).padStart(2, '0')}</span>
                 <h3 className="h3"><Txt>{how.steps[e.i]}</Txt></h3>
                 <p><Txt>{e.body}</Txt></p>
                 {e.photo && <Foto src={publicUrl(e.photo)} alt={e.alt} ratio="16 / 9" />}

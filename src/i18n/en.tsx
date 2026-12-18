@@ -105,7 +105,7 @@ export const en: Dict = {
       routeAria: 'The steps of an order, from the first meeting to installation',
       steps: [
         prop('Meeting'), prop('Factory and samples'), prop('Quote'), prop('Validation in Shenzhen'),
-        prop('Shipping by sea'), prop('Delivery on site'), prop('Installation, if you add it'),
+        prop('Shipping by sea'), prop('Delivery and operations'), prop('Installation, if you add it'),
       ],
       chinaK: prop('Our team is in China.'),
       china: [
@@ -218,10 +218,10 @@ export const en: Dict = {
       stagesTitle: prop('Step by step'),
       columnsTitle: prop('In China and in Argentina'),
       stages: [
-        { body: pend('EN: Reunión'), photo: '/fotos/obra-1.jpg', alt: '' },
+        { body: prop('It is the starting point: you tell us about your project and what you need, and with that our team starts looking for the factory.'), photo: '', alt: '' },
         { body: prop('We look for factories from our Hong Kong office. We visit factories of every kind, mostly windows and railings.'), photo: '/fotos/taller-muestra.jpg', alt: 'Sample of a black aluminium frame' },
-        { body: prop('Once the factory is chosen and the samples tested, we send you the quote.'), photo: '/fotos/taller-marco.jpg', alt: 'Hands holding a frame section' },
-        { body: pend('EN: Validación'), photo: '', alt: '' },
+        { body: prop('With the factory and samples settled, we prepare the quote for your order. It is a stage of its own, before the purchase is confirmed.'), photo: '/fotos/taller-marco.jpg', alt: 'Hands holding a frame section' },
+        { body: <Prop>Once your order is firm, we check it in Shenzhen together with <PdLink />: the materials, how it will be shipped and the measurements against your plan. Only then does it ship.</Prop>, photo: '', alt: '' },
         { body: prop('Orders travel by sea, straight from the factory to Argentina.'), photo: '/fotos/logistica-puerto.jpg', alt: 'Container terminal seen from above' },
         { body: prop('From the Buenos Aires office, an operations and administration team handles administration, communication and staff management.'), photo: '/fotos/obra-2.jpg', alt: 'Construction cranes at dusk' },
         { body: prop('It is done by specialists in the Buenos Aires area. The Buenos Aires office administers and communicates the work.'), photo: '/fotos/baranda-escalera.jpg', alt: 'Glass railing on a staircase' },
