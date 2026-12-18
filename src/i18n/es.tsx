@@ -219,7 +219,7 @@ export const es = {
       teamLead: prop('Las personas detrás de cada pedido.'),
       team: [
         { name: 'Axel Saint-Nom', label: 'Axel Saint-Nom', initials: 'AS', big: true, lado: 'ba' as const, role: prop('Director y fundador'), body: <Prop>Dirige <Marca />.</Prop> },
-        { name: 'Olivier' /* apellido pendiente: docs/textos-paginas.md */, label: 'Olivier', initials: 'O', big: true, lado: 'ba' as const, role: prop('Fundador'), body: pend('qué hace (sin confirmar)') },
+        { name: 'Olivier Saint-Nom', label: 'Olivier Saint-Nom', initials: 'OS', big: true, lado: 'ba' as const, role: prop('Fundador'), body: pend('qué hace (sin confirmar)') },
         { name: 'Facundo Llamedo', label: 'Facundo Llamedo', initials: 'FL', big: true, lado: 'ba' as const, role: prop('Fundador'), body: pend('qué hace (sin confirmar)') },
         { name: 'David', label: 'David', initials: 'D', big: false, lado: 'china' as const, role: prop('Perfect Display'), body: prop('Nos acompaña en Shenzhen.') },
         { name: 'Jerry', label: 'Jerry', initials: 'J', big: false, lado: 'china' as const, role: prop('Búsqueda de fábricas'), body: pend('1 línea (sin confirmar)') },
