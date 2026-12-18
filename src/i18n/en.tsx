@@ -180,7 +180,7 @@ export const en: Dict = {
       teamLead: prop('The people behind every order.'),
       team: [
         { name: 'Axel Saint-Nom', label: 'Axel Saint-Nom', initials: 'AS', big: true, role: prop('Director and founder'), body: prop('Leads TECNO.BUILD.') },
-        { name: <>Olivier <Txt>{pend('EN: apellido')}</Txt></>, label: 'Olivier', initials: 'O', big: true, role: prop('Founder'), body: pend('EN: qué hace (sin confirmar)') },
+        { name: 'Olivier' /* apellido pendiente: docs/textos-paginas.md */, label: 'Olivier', initials: 'O', big: true, role: prop('Founder'), body: pend('EN: qué hace (sin confirmar)') },
         { name: 'Facundo Llamedo', label: 'Facundo Llamedo', initials: 'FL', big: true, role: prop('Founder'), body: pend('EN: qué hace (sin confirmar)') },
         { name: 'David', label: 'David', initials: 'D', big: false, role: prop('Perfect Display'), body: prop('Works with us in Shenzhen.') },
         { name: 'Jerry', label: 'Jerry', initials: 'J', big: false, role: prop('Factory search'), body: pend('EN: 1 línea (sin confirmar)') },
