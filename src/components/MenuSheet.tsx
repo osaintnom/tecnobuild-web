@@ -32,7 +32,8 @@ export function MenuSheet({ open, onClose, page, ctaHref, lang }: Props) {
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
-    if (open && !d.open) { d.showModal(); lockScroll(true); }
+    // El foco va a la hoja y no a su primer botón: si no, Safari le dibuja el anillo de foco a la × apenas abre. Con Tab se entra igual.
+    if (open && !d.open) { d.showModal(); d.focus(); lockScroll(true); }
     else if (!open && d.open) d.close();
   }, [open]);
 
@@ -63,7 +64,7 @@ export function MenuSheet({ open, onClose, page, ctaHref, lang }: Props) {
   };
 
   return (
-    <dialog ref={ref} className="menu-sheet tone-dark" id="menu-sheet" aria-label={t.menuAria}
+    <dialog ref={ref} className="menu-sheet tone-dark" id="menu-sheet" aria-label={t.menuAria} tabIndex={-1}
       onClose={alCerrar} onClick={(e) => { if (e.target === ref.current) ref.current.close(); else alTocar(e); }}>
       <div className="ms-hd">
         <p>{t.menuAria}</p>

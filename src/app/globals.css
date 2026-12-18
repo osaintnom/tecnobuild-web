@@ -95,6 +95,7 @@ button{font:inherit;color:inherit}
    Accesos de 52px en Archivo y, al pie, «Agendá una reunión» a todo el ancho con el idioma. Entra deslizando; quieta con «reducir movimiento». */
 dialog.menu-sheet{position:fixed;inset:auto 0 0 0;margin:0;padding:0;width:100%;max-width:none;max-height:88svh;border:0;border-top:2px solid var(--naranja);border-radius:12px 12px 0 0;background:var(--carbon);color:var(--hueso);overflow:auto;overscroll-behavior:contain}
 dialog.menu-sheet[open]{animation:slideUp .32s var(--ease)}
+dialog.menu-sheet:focus{outline:none}
 dialog.menu-sheet::backdrop{background:rgba(28,28,28,.6)}
 dialog.menu-sheet[open]::backdrop{animation:fadeIn .32s linear}
 @keyframes fadeIn{from{opacity:0}}
