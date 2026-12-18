@@ -5,7 +5,6 @@ import { useAutoCarousel } from '@/lib/carousel';
 import Link from 'next/link';
 import { famById, publicUrl } from '@/content/catalog';
 import { useI18n } from '@/i18n/I18nProvider';
-import { familyPath } from '@/i18n/config';
 
 /**
  * Franja de fotos de producto bajo el hero: una por ambiente del edificio.
@@ -25,6 +24,7 @@ import { familyPath } from '@/i18n/config';
 // Solo vidrio y aluminio (foco de TECNO.BUILD, pedido del usuario 18/12/2026): barandas, ventanas y cerramientos, mamparas de baño.
 // Pedido del usuario: todas con el mismo estilo, fotos ilustrativas a sangre (public/fotos/car-*.jpg), no renders de catálogo.
 // Ninguna de estas fotos se usa en otro lugar del sitio. El nombre y la categoría salen del catálogo.
+// Cada foto lleva al catálogo filtrado por su categoría (?cat=), no a una pieza suelta (pedido del usuario, 18/12/2026).
 // `fam`: a qué familia de «Lo que traemos» pertenece (su línea corta va debajo del nombre, si se pasa `descs`).
 const ITEMS: { codigo: string; fam: string; img: string; pos?: string; label?: 'stripRail' }[] = [
   { codigo: 'TB-TK-BV02', fam: 'barandas', img: '/fotos/car-barandas.jpg', pos: 'center 40%', label: 'stripRail' },
@@ -36,7 +36,7 @@ const SECONDS = 5;
 
 /** `bare`: sin la cabecera «Del catálogo» (el bloque ya tiene título y cierra con el link al catálogo). */
 export function ProductStrip({ bare = false, descs }: { bare?: boolean; descs?: Record<string, ReactNode> }) {
-  const { t: { hero: t }, href, cat: ct, locale } = useI18n();
+  const { t: { hero: t }, href, cat: ct } = useI18n();
   const items = ITEMS.filter((i) => famById[i.codigo]);
   const row = useRef<HTMLUListElement>(null);
   const loop = useAutoCarousel(row, 900, 3);
@@ -95,7 +95,7 @@ export function ProductStrip({ bare = false, descs }: { bare?: boolean; descs?: 
             <li key={j} data-slide aria-hidden={copy || undefined} className={on ? 'on' : undefined} onMouseEnter={() => !loop && setActive(j)}>
               <Link
                 className="strip-item"
-                href={familyPath(locale, codigo)}
+                href={`${href('catalog')}?cat=${encodeURIComponent(f.categoria)}#cat-results`}
                 tabIndex={copy ? -1 : undefined}
                 onFocus={() => !loop && setActive(j)}
                 onPointerDown={(e) => { pointer.current = e.pointerType; }}
