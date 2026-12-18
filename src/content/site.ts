@@ -15,6 +15,16 @@ export const FORMS_ENDPOINT: string | null =
 /** ID de medición de Google Analytics 4 (G-XXXXXXXXXX). Mientras sea null, el sitio no carga Analytics. */
 export const GA_ID: string | null = 'G-BGG28GBZWZ';
 
+/**
+ * Lugares del mapa (Mapa.tsx). Oficinas: Hong Kong y Buenos Aires; Shenzhen es zona de fábricas y no es oficina.
+ * `leg`: puntas del hilo naranja (de Shenzhen a Buenos Aires). `label`/`compact`: de qué lado va el rótulo en pantalla ancha y en mobile.
+ */
+export const PLACES = [
+  { city: 'Hong Kong', office: true, lat: 22.32, lon: 114.17, leg: null, label: 'up-left', compact: 'up-right' },
+  { city: 'Shenzhen', office: false, lat: 22.54, lon: 114.06, leg: 'from', label: 'down-right', compact: 'down2-right' },
+  { city: 'Buenos Aires', office: true, lat: -34.6, lon: -58.38, leg: 'to', label: 'down-left', compact: 'down-left' },
+] as const;
+
 export const CONTACT = {
   email: 'facundo@tecno.build',
   /** Para mostrar. El link sale de acá: wa.me/<solo dígitos>. */

@@ -20,8 +20,10 @@ export function Products() {
           <li className="prod" key={p.id}>
             <Foto src={publicUrl(FOTO[p.id].src)} alt={p.alt} pos={FOTO[p.id].pos} label={illustrative} ratio="4 / 3" />
             <div className="prod-body">
-              <span className="prod-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="h3"><Txt>{p.name}</Txt></h3>
+              <div className="prod-head">
+                <span className="prod-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="h3"><Txt>{p.name}</Txt></h3>
+              </div>
               <p className="prod-desc"><Txt>{p.desc}</Txt></p>
             </div>
           </li>

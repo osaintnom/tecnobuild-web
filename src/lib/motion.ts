@@ -1,11 +1,14 @@
 'use client';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import { useGSAP } from '@gsap/react';
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, useGSAP);
+// iOS: la barra de direcciones que se esconde cambia el alto del viewport; sin esto refresca y desfasa los tramos.
+ScrollTrigger.config({ ignoreMobileResize: true });
 
-export { gsap, ScrollTrigger, useGSAP };
+export { gsap, ScrollTrigger, DrawSVGPlugin, useGSAP };
 
 // Tramos fijados y animaciones sincronizadas solo en desktop y sin "reducir movimiento".
 export const MQ_PIN = '(min-width: 900px) and (prefers-reduced-motion: no-preference)';

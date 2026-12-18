@@ -5,12 +5,12 @@ export const LOCALES = ['es', 'en'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'es';
 
-export type PageId = 'home' | 'catalog' | 'quote';
+export type PageId = 'home' | 'about' | 'what' | 'projects' | 'catalog' | 'quote';
 
 /** Ruta de cada página en cada idioma (con barra final: el sitio usa trailingSlash). */
 export const ROUTES: Record<Locale, Record<PageId, string>> = {
-  es: { home: '/', catalog: '/catalogo/', quote: '/cotizar/' },
-  en: { home: '/en/', catalog: '/en/catalog/', quote: '/en/quote/' },
+  es: { home: '/', about: '/nosotros/', what: '/que-hacemos/', projects: '/proyectos/', catalog: '/catalogo/', quote: '/cotizar/' },
+  en: { home: '/en/', about: '/en/about/', what: '/en/what-we-do/', projects: '/en/projects/', catalog: '/en/catalog/', quote: '/en/quote/' },
 };
 
 /** canonical + hreflang de una página, para sus metadatos. */

@@ -10,6 +10,7 @@ const pl = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : man
 
 export const en: Dict = {
   meta: {
+    pageTitles: { about: 'About us · TECNO.BUILD', what: 'What we do · TECNO.BUILD', projects: 'Projects · TECNO.BUILD' },
     homeTitle: 'Imported building fit-out for Argentina · TECNO.BUILD',
     homeDesc: 'Imported fit-out for developers and builders: flooring, doors, kitchens and bathrooms. Sourced at the factory and shipped direct. Optional installation across Greater Buenos Aires.',
     catalogTitle: 'Catalog: sinks, faucets, hardware, shower enclosures and railings · TECNO.BUILD',
@@ -36,6 +37,8 @@ export const en: Dict = {
 
   chrome: {
     homeAria: 'TECNO.BUILD, home',
+    home: 'Home',
+    nav: { about: 'About us', what: 'What we do', projects: 'Projects', catalog: 'Catalog' },
     navAria: 'Main',
     about: 'About',
     catalog: 'Catalog',
@@ -69,6 +72,11 @@ export const en: Dict = {
   },
 
   home: {
+    more: {
+      about: prop('To learn more, go to About us.'),
+      what: prop('To learn more, go to What we do.'),
+      projects: prop('To learn more, go to Projects.'),
+    },
     illustrative: 'Illustrative image',
     heroAlt: 'Towers under construction with cranes at dusk',
     products: {
@@ -107,6 +115,7 @@ export const en: Dict = {
       ],
       photoChina: 'Cutting a window profile in a workshop',
       photoArg: 'Construction cranes at dusk',
+      map: { aria: 'Map: from Shenzhen to Buenos Aires, the route of your order', listAria: 'Places on the route', roles: { 'Hong Kong': 'Factory sourcing', Shenzhen: 'Factory zone', 'Buenos Aires': 'Sales and installation · Greater Buenos Aires' } },
       photoRoute: 'Container port with cranes',
     },
     trust: {
@@ -124,6 +133,69 @@ export const en: Dict = {
       title: prop("Let's talk about your project."),
       lead: prop("Book a meeting and we'll work out what you need."),
       send: prop('Book a meeting'),
+    },
+  },
+
+  pages: {
+    pendingPhoto: 'Photo pending',
+    about: {
+      heroTitle: pend('EN: Nosotros · título'),
+      heroLead: pend('EN: Nosotros · bajada'),
+      heroAlt: 'Construction cranes at dusk',
+      timelineTitle: pend('EN: Trayectoria · título'),
+      timeline: [
+        { year: '2004', title: pend('EN: hito'), body: pend('EN: 1 línea') },
+        { year: pend('EN: año'), title: pend('EN: hito'), body: pend('EN: 1 línea') },
+        { year: '2026', title: pend('EN: hito'), body: pend('EN: 1 línea') },
+      ],
+      groupTitle: pend('EN: El grupo · título'),
+      group: [
+        { name: <EtgLink />, body: pend('EN: «Un grupo que importa desde China desde 2004.»') },
+        { name: 'Eurocase', body: pend('EN: «Empresa de tecnología, líder en importación de notebooks y tablets.»') },
+        { name: <PdLink />, body: pend('EN: «Trabajamos junto a ellos en Shenzhen.»') },
+      ],
+      teamTitle: pend('EN: Equipo · título'),
+      team: [
+        { name: 'Axel Saintnom', initials: 'AS', big: true, role: pend('EN: cargo'), body: pend('EN: 1 línea') },
+        { name: 'Olivier Saint Nom', initials: 'OS', big: true, role: pend('EN: cargo'), body: pend('EN: 1 línea') },
+        { name: 'Facundo Llamedo', initials: 'FL', big: true, role: pend('EN: cargo'), body: pend('EN: 1 línea') },
+        { name: 'David', initials: 'D', big: false, role: pend('EN: cargo'), body: pend('EN: 1 línea') },
+        { name: 'Jerry', initials: 'J', big: false, role: pend('EN: cargo'), body: pend('EN: 1 línea') },
+      ],
+      officesTitle: pend('EN: Oficinas · título'),
+      mapAria: 'Map: offices in Hong Kong and Buenos Aires, and the Shenzhen factory zone',
+      offices: [
+        { city: 'Hong Kong', role: 'Factory sourcing', body: pend('EN: 1 línea') },
+        { city: 'Buenos Aires', role: 'Sales and installation · Greater Buenos Aires', body: pend('EN: 1 línea') },
+      ],
+    },
+    what: {
+      heroTitle: pend('EN: Qué hacemos · título'),
+      heroLead: pend('EN: Qué hacemos · bajada'),
+      heroAlt: 'Container port with cranes',
+      mapTitle: pend('EN: Mapa · título'),
+      stagesTitle: pend('EN: Etapas · título'),
+      stages: [
+        { body: pend('EN: etapa 1'), photo: '/fotos/obra-1.jpg', alt: 'Towers under construction with cranes at dusk' },
+        { body: pend('EN: etapa 2'), photo: '/fotos/taller-corte.jpg', alt: 'Cutting a window profile in a workshop' },
+        { body: pend('EN: etapa 3'), photo: '/fotos/taller-muestra.jpg', alt: 'Sample of a black aluminium frame' },
+        { body: pend('EN: etapa 4'), photo: '/fotos/taller-marco.jpg', alt: 'Hands holding a frame section' },
+        { body: pend('EN: etapa 5'), photo: '/fotos/logistica.jpg', alt: 'Container port with cranes' },
+        { body: pend('EN: etapa 6'), photo: '/fotos/obra-2.jpg', alt: 'Construction cranes at dusk' },
+        { body: pend('EN: etapa 7'), photo: '/fotos/baranda-escalera.jpg', alt: 'Glass railing on a staircase' },
+      ],
+      installTitle: pend('EN: Instalación opcional · título'),
+      installBody: pend('EN: Instalación opcional · 2–3 frases'),
+      installAlt: 'Glass railing on a balcony',
+    },
+    projects: {
+      heroTitle: pend('EN: Proyectos · título'),
+      heroLead: pend('EN: Proyectos · bajada'),
+      heroAlt: 'Building facade with windows',
+      items: [
+        { name: 'Sentire', url: 'https://sentire.com.ar/', logo: '/clientes/sentire.svg', w: 284, h: 103, what: prop('Railings and doors'), year: '2026–2027', body: pend('EN: 2–3 frases') },
+        { name: 'Jofranja', url: 'http://jofranja.com.ar/', logo: '/clientes/jofranja.png', w: 446, h: 128, what: prop('Railings and windows'), year: '2026–2027', body: pend('EN: 2–3 frases') },
+      ],
     },
   },
 

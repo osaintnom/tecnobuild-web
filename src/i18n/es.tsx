@@ -8,6 +8,7 @@ const pl = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : man
 
 export const es = {
   meta: {
+    pageTitles: { about: 'Nosotros · TECNO.BUILD', what: 'Qué hacemos · TECNO.BUILD', projects: 'Proyectos · TECNO.BUILD' },
     homeTitle: 'Importación de terminaciones de obra en Argentina · TECNO.BUILD',
     homeDesc: 'Importamos directo de fábrica terminaciones para desarrolladoras y constructoras: pisos y revestimientos, puertas, cocinas y baños. Instalación opcional en el AMBA.',
     catalogTitle: 'Catálogo: bachas, grifería, herrajes, mamparas y barandas · TECNO.BUILD',
@@ -34,6 +35,8 @@ export const es = {
 
   chrome: {
     homeAria: 'TECNO.BUILD, inicio',
+    home: 'Inicio',
+    nav: { about: 'Nosotros', what: 'Qué hacemos', projects: 'Proyectos', catalog: 'Catálogo' },
     navAria: 'Principal',
     about: 'Quiénes somos',
     catalog: 'Catálogo',
@@ -69,6 +72,11 @@ export const es = {
   },
 
   home: {
+    more: {
+      about: prop('Para saber más, andá a Nosotros.'),
+      what: prop('Para saber más, andá a Qué hacemos.'),
+      projects: prop('Para saber más, andá a Proyectos.'),
+    },
     illustrative: 'Imagen ilustrativa',
     heroAlt: 'Torres en construcción con grúas, al atardecer',
     // 2 · ¿Qué traen? (propuesta de Negocio, 18/12/2026)
@@ -111,6 +119,7 @@ export const es = {
       ],
       photoChina: 'Corte de un perfil de ventana en un taller',
       photoArg: 'Grúas de una obra al atardecer',
+      map: { aria: 'Mapa: de Shenzhen a Buenos Aires, el recorrido de tu pedido', listAria: 'Lugares del recorrido', roles: { 'Hong Kong': 'Búsqueda de fábricas', Shenzhen: 'Zona de fábricas', 'Buenos Aires': 'Venta e instalación · AMBA' } },
       photoRoute: 'Puerto de contenedores con grúas',
     },
     // 4 · ¿Por qué confiar?
@@ -130,6 +139,71 @@ export const es = {
       title: 'Hablemos de tu obra.',
       lead: prop('Agendá una reunión y vemos qué necesitás.'),
       send: 'Agendá una reunión',
+    },
+  },
+
+  // Páginas interiores (Nosotros, Qué hacemos, Proyectos). Diseño y medidas: docs/diseno-paginas.md. Todo lo que no figura aprobado
+  // en docs/textos-portada.md está como pend(...) hasta que Negocio lo entregue.
+  pages: {
+    pendingPhoto: 'Foto pendiente',
+    about: {
+      heroTitle: pend('Nosotros · título (1–2 líneas)'),
+      heroLead: pend('Nosotros · bajada (1–2 frases)'),
+      heroAlt: 'Grúas de una obra al atardecer',
+      timelineTitle: pend('Trayectoria · título'),
+      timeline: [
+        { year: '2004', title: pend('hito (≤4 palabras)'), body: pend('1 línea') },
+        { year: pend('año'), title: pend('hito (≤4 palabras)'), body: pend('1 línea') },
+        { year: '2026', title: pend('hito (≤4 palabras)'), body: pend('1 línea') },
+      ],
+      groupTitle: pend('El grupo · título'),
+      group: [
+        { name: <EtgLink />, body: 'Un grupo que importa desde China desde 2004.' },
+        { name: 'Eurocase', body: 'Empresa de tecnología, líder en importación de notebooks y tablets.' },
+        { name: <PdLink />, body: 'Trabajamos junto a ellos en Shenzhen.' },
+      ],
+      teamTitle: pend('Equipo · título'),
+      team: [
+        { name: 'Axel Saintnom', initials: 'AS', big: true, role: pend('cargo (≤4 palabras)'), body: pend('1 línea') },
+        { name: 'Olivier Saint Nom', initials: 'OS', big: true, role: pend('cargo (≤4 palabras)'), body: pend('1 línea') },
+        { name: 'Facundo Llamedo', initials: 'FL', big: true, role: pend('cargo (≤4 palabras)'), body: pend('1 línea') },
+        { name: 'David', initials: 'D', big: false, role: pend('cargo'), body: pend('1 línea') },
+        { name: 'Jerry', initials: 'J', big: false, role: pend('cargo'), body: pend('1 línea') },
+      ],
+      officesTitle: pend('Oficinas · título'),
+      mapAria: 'Mapa: oficinas en Hong Kong y Buenos Aires, y la zona de fábricas de Shenzhen',
+      offices: [
+        { city: 'Hong Kong', role: 'Búsqueda de fábricas', body: pend('1 línea') },
+        { city: 'Buenos Aires', role: 'Venta e instalación · AMBA', body: pend('1 línea') },
+      ],
+    },
+    what: {
+      heroTitle: pend('Qué hacemos · título (1–2 líneas)'),
+      heroLead: pend('Qué hacemos · bajada (1–2 frases)'),
+      heroAlt: 'Puerto de contenedores con grúas',
+      mapTitle: pend('Mapa · título'),
+      stagesTitle: pend('Etapas · título'),
+      stages: [
+        { body: pend('etapa 1 (hasta 40 palabras)'), photo: '/fotos/obra-1.jpg', alt: 'Torres en construcción con grúas, al atardecer' },
+        { body: pend('etapa 2 (hasta 40 palabras)'), photo: '/fotos/taller-corte.jpg', alt: 'Corte de un perfil de ventana en un taller' },
+        { body: pend('etapa 3 (hasta 40 palabras)'), photo: '/fotos/taller-muestra.jpg', alt: 'Muestra de un marco de aluminio negro' },
+        { body: pend('etapa 4 (hasta 40 palabras)'), photo: '/fotos/taller-marco.jpg', alt: 'Manos con la sección de un marco' },
+        { body: pend('etapa 5 (hasta 40 palabras)'), photo: '/fotos/logistica.jpg', alt: 'Puerto de contenedores con grúas' },
+        { body: pend('etapa 6 (hasta 40 palabras)'), photo: '/fotos/obra-2.jpg', alt: 'Grúas de una obra al atardecer' },
+        { body: pend('etapa 7 (hasta 40 palabras)'), photo: '/fotos/baranda-escalera.jpg', alt: 'Baranda de vidrio en una escalera' },
+      ],
+      installTitle: pend('Instalación opcional · título'),
+      installBody: pend('Instalación opcional · 2–3 frases'),
+      installAlt: 'Baranda de vidrio en un balcón',
+    },
+    projects: {
+      heroTitle: pend('Proyectos · título (1–2 líneas)'),
+      heroLead: pend('Proyectos · bajada (1–2 frases)'),
+      heroAlt: 'Fachada de un edificio con ventanas',
+      items: [
+        { name: 'Sentire', url: 'https://sentire.com.ar/', logo: '/clientes/sentire.svg', w: 284, h: 103, what: 'Barandas y puertas', year: '2026–2027', body: pend('2–3 frases (≤45 palabras)') },
+        { name: 'Jofranja', url: 'http://jofranja.com.ar/', logo: '/clientes/jofranja.png', w: 446, h: 128, what: 'Barandas y ventanas', year: '2026–2027', body: pend('2–3 frases (≤45 palabras)') },
+      ],
     },
   },
 

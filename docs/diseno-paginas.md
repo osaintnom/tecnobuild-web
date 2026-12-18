@@ -124,3 +124,10 @@ Qué hacemos: título + bajada del hero; rótulos del mapa (rol de cada ciudad, 
 Proyectos: título + bajada del hero; por proyecto, 2–3 frases (≤ 45 palabras) con lo que trajimos y lo que se hizo.
 Inicio: «Para saber más» hacia cada página (hoy propuesta derivada de la regla).
 Todo en ES y EN.
+
+## Estado de la tanda 3 (18/12/2026)
+
+- Portada pulida: mapa del rediseño (Shenzhen → Buenos Aires, trazo de 1 px sobre carbón) en el bloque 3; esquema calidad/costo de dos curvas que se cruzan (rescatado de `rediseno`, sin los textos «de intermediarios a directo» ni «esquema conceptual», que no están en la propuesta de Negocio); filos y alturas parejas en «Qué traen»; pasos en una fila; «Para saber más» por tema (propuesta). No se trajo la animación «Conexión» de íconos que viajan por el hilo (más cerca del diseño sintético).
+- Páginas nuevas construidas con marcadores: `/nosotros/`, `/que-hacemos/`, `/proyectos/` (y `/en/…`). Menú y pie con las 4 páginas; el botón «Agendá una reunión» apunta al cierre de la página (o al de la portada desde el catálogo y la cotización).
+- Foto pendiente en Proyectos: 4 marcadores por cliente. Foto pendiente en Equipo: avatares con iniciales.
+- Sin tocar el catálogo (solo cambia el menú y el botón del encabezado, que son compartidos).

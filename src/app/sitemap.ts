@@ -6,7 +6,7 @@ import { CATALOGO, FAMILIAS } from '@/content/catalog';
 // sitemap.xml: cada página y cada familia del catálogo en los dos idiomas, con sus alternativas (hreflang).
 export const dynamic = 'force-static';
 
-const PRIORITY: Record<PageId, number> = { home: 1, catalog: 0.8, quote: 0.5 };
+const PRIORITY: Record<PageId, number> = { home: 1, about: 0.8, what: 0.8, projects: 0.8, catalog: 0.8, quote: 0.5 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return (Object.keys(PRIORITY) as PageId[]).flatMap((page) =>

@@ -1,0 +1,20 @@
+/* Esquema «más calidad, menos costo» (CalidadCosto.tsx), dentro de un panel carbón. Líneas de 1 px; solo transform, opacity y DrawSVG.
+   Con html.anim (JS y movimiento) las curvas y los rótulos arrancan ocultos y entran al llegar; sin eso quedan dibujados.
+   Si el JS no llega a correr, a los 3 s se muestran igual (fbShow). Rescatado de la rama rediseno y simplificado. */
+.cc-fig{margin:0}
+.cc-plot{position:relative;aspect-ratio:16/11;margin:0 0 0 2px}
+.cc-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cc-axis,.cc-curve{fill:none;stroke-width:1;vector-effect:non-scaling-stroke}
+.cc-axis{stroke:var(--gris-linea)}
+.cc-q{stroke:var(--hueso)}
+.cc-c{stroke:var(--gris)}
+.cc-lbl{position:absolute;right:0;font:500 var(--mono-s)/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.cc-lbl-q{bottom:calc(80% + 8px);color:var(--hueso)}
+.cc-lbl-c{top:calc(76% + 8px);color:var(--gris)}
+.cc-guide{position:absolute;left:var(--x);top:25%;width:1px;height:calc(var(--y) - 25% - 8px);background:var(--naranja)}
+.cc-pt{position:absolute;left:var(--x);top:var(--y);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--naranja);box-shadow:0 0 0 5px rgb(209 107 33 / .4)}
+.cc-pt-lbl{position:absolute;left:var(--x);top:25%;transform:translate(-50%,-100%);white-space:nowrap;padding-bottom:6px;font:600 clamp(1.05rem,1.5vw,1.3rem)/1.2 var(--display);font-stretch:110%;letter-spacing:-.01em;color:var(--hueso)}
+.anim .cc-fig [data-cc]{visibility:hidden;animation:fbShow 0s 3s forwards}
+@media (prefers-reduced-motion:reduce){.anim .cc-fig [data-cc]{visibility:visible;animation:none}}
+@keyframes fbShow{to{visibility:visible}}
+@media (max-width:899px){.cc-plot{aspect-ratio:1/1}}

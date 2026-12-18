@@ -7,6 +7,10 @@ import { useI18n } from '@/i18n/I18nProvider';
 import { LOCALES, ROUTES, type Locale, type PageId } from '@/i18n/config';
 
 type Tone = 'dark' | 'light';
+/** Páginas del menú, en orden. */
+const NAV = ['about', 'what', 'projects', 'catalog'] as const;
+/** Páginas que terminan con el bloque «Agendá una reunión» (#reunion). */
+const CLOSES: PageId[] = ['home', 'about', 'what', 'projects'];
 
 interface Props {
   page: PageId;
@@ -77,8 +81,7 @@ export function PageChrome({ page, langHrefs }: Props) {
             </svg>
           </Link>
           <nav className="hdr-nav" aria-label={t.navAria}>
-            <Link href={href('home')} aria-current={page === 'home' ? 'page' : undefined}>{t.about}</Link>
-            <Link href={href('catalog')} aria-current={page === 'catalog' ? 'page' : undefined}>{t.catalog}</Link>
+            {NAV.map((id) => <Link key={id} href={href(id)} aria-current={page === id ? 'page' : undefined}>{t.nav[id]}</Link>)}
           </nav>
           <div className="hdr-actions">
             {langToggle('lang')}
@@ -87,11 +90,8 @@ export function PageChrome({ page, langHrefs }: Props) {
               <span className="sel-label">{common.yourSelection}</span>
               <span className="sel-count" id="selCount" ref={countRef}>{n}</span>
             </button>
-            {page === 'home' && <Link className="btn btn-ghost btn-sm hdr-cat" href={href('catalog')}>{t.seeCatalog}</Link>}
-            {/* Llamado principal único: en la portada lleva al cierre «Agendá una reunión» */}
-            {page === 'home'
-              ? <a className="btn btn-primary btn-sm" href="#reunion"><Txt>{home.meeting.send}</Txt></a>
-              : <Link className="btn btn-primary btn-sm" href={href('quote')} aria-current={page === 'quote' ? 'page' : undefined}>{t.quote}</Link>}
+            {/* Llamado principal único: «Agendá una reunión» lleva al cierre de la página (o de la portada, si la página no tiene) */}
+            <a className="btn btn-primary btn-sm" href={CLOSES.includes(page) ? '#reunion' : href('home', 'reunion')}><Txt>{home.meeting.send}</Txt></a>
             <button className="hdr-menu" type="button" aria-expanded={menuOpen} aria-controls="hdr-drawer"
               aria-label={menuOpen ? t.closeMenu : t.openMenu} onClick={() => setMenuOpen((o) => !o)}>
               <span aria-hidden="true" />
@@ -100,9 +100,7 @@ export function PageChrome({ page, langHrefs }: Props) {
         </div>
         {menuOpen && (
           <nav className="hdr-drawer" id="hdr-drawer" aria-label={t.menuAria} onClick={(e) => { if ((e.target as HTMLElement).closest('a')) setMenuOpen(false); }}>
-            <Link href={href('home')} aria-current={page === 'home' ? 'page' : undefined}>{t.about}</Link>
-            <Link href={href('catalog')} aria-current={page === 'catalog' ? 'page' : undefined}>{t.catalog}</Link>
-            <Link href={href('quote')} aria-current={page === 'quote' ? 'page' : undefined}>{t.quote}</Link>
+            {NAV.map((id) => <Link key={id} href={href(id)} aria-current={page === id ? 'page' : undefined}>{t.nav[id]}</Link>)}
             {langToggle('drawer-lang')}
           </nav>
         )}
