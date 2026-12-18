@@ -130,7 +130,7 @@ export const es = {
     },
     // Bloque 3 · recorrido fijado (docs/textos-portada.md, 3a-bis). Todo propuesta; el lugar de reunión y cotización, sin confirmar.
     route: {
-      title: prop('De la fábrica a tu obra.'),
+      title: 'De la fábrica a tu obra.',
       lead: prop('Cada pedido hace este recorrido. Lo seguimos etapa por etapa y te mantenemos al tanto.'),
       signK: prop('Seguimiento'),
       sign: prop('Sabés siempre dónde está tu material.'),

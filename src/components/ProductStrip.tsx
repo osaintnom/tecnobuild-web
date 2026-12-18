@@ -21,23 +21,16 @@ import { familyPath } from '@/i18n/config';
  */
 // `foto`: foto propia de la franja en public/portada/<foto>.jpg (720px) y <foto>-1600.jpg, en vez de la de la familia.
 // Barandas: la foto de mayor resolución del PDF de barandas (la de la familia es chica y borrosa).
-// Solo vidrio y aluminio (foco de TECNO.BUILD, pedido del usuario 18/12/2026): barandas, aberturas de aluminio, mamparas y aleros de vidrio.
-// Nada de bachas, cocinas ni herrajes de cocina en la portada.
-const ITEMS: { codigo: string; fit?: 'contain'; pos?: string; label?: 'stripRail'; foto?: string }[] = [
-  { codigo: 'TB-TK-BV02', label: 'stripRail', foto: 'barandas' },
-  { codigo: 'TB-JY-LC06', fit: 'contain' },
-  { codigo: 'TB-TK-MP02', pos: '62% 50%' },
-  { codigo: 'TB-JY-LA03', fit: 'contain' },
-  { codigo: 'TB-TK-FV02', fit: 'contain' },
+// Solo vidrio y aluminio (foco de TECNO.BUILD, pedido del usuario 18/12/2026): barandas, ventanas y cerramientos, mamparas de baño.
+// Pedido del usuario: todas con el mismo estilo, fotos ilustrativas a sangre (public/fotos/car-*.jpg), no renders de catálogo.
+// Ninguna de estas fotos se usa en otro lugar del sitio. El nombre y la categoría salen del catálogo.
+const ITEMS: { codigo: string; img: string; pos?: string; label?: 'stripRail' }[] = [
+  { codigo: 'TB-TK-BV02', img: '/fotos/car-barandas.jpg', pos: 'center 40%', label: 'stripRail' },
+  { codigo: 'TB-JY-LC06', img: '/fotos/car-corredizas.jpg', pos: 'center 30%' },
+  { codigo: 'TB-JY-LA03', img: '/fotos/car-abrir.jpg', pos: 'center 30%' },
+  { codigo: 'TB-TK-MP02', img: '/fotos/car-mamparas.jpg', pos: 'center' },
 ];
-/** Familias con foto chica propia en public/portada/<codigo>.jpg; las demás usan la foto del catálogo en los dos tamaños. */
-const PORTADA = new Set(['TB-TK-MP02']);
 const SECONDS = 5;
-const src = (codigo: string, foto?: string) => {
-  const chica = foto || PORTADA.has(codigo) ? `/portada/${foto ?? codigo}.jpg` : `/catalogo/fotos/${codigo}/principal.jpg`;
-  const grande = foto ? `/portada/${foto}-1600.jpg` : `/catalogo/fotos/${codigo}/principal.jpg`;
-  return { src: publicUrl(chica), srcSet: `${publicUrl(chica)} 720w, ${publicUrl(grande)} ${foto ? 1600 : 1200}w`, sizes: '(min-width: 901px) 60vw, 42vw' };
-};
 
 export function ProductStrip() {
   const { t: { hero: t }, href, cat: ct, locale } = useI18n();
@@ -89,7 +82,7 @@ export function ProductStrip() {
         onFocus={() => setHeld(true)}
         onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHeld(false); }}
       >
-        {(loop ? [...items, ...items] : items).map(({ codigo, fit, pos, label, foto }, j) => {
+        {(loop ? [...items, ...items] : items).map(({ codigo, img, pos, label }, j) => {
           const f = famById[codigo];
           const cat = label ? t[label].cat : ct.categoria(f.categoria);
           const name = label ? t[label].name : ct.fam(f).nombre;
@@ -107,9 +100,8 @@ export function ProductStrip() {
                   if (!loop && !on && pointer.current === 'touch') { e.preventDefault(); setActive(j); }
                 }}
               >
-                <span className={`strip-ph${fit === 'contain' ? ' contain' : ''}`}>
-                  <img className="strip-bg" {...src(codigo, foto)} alt="" loading="lazy" decoding="async" style={pos ? { objectPosition: pos } : undefined} />
-                  <img className="strip-full" {...src(codigo, foto)} alt="" loading="lazy" decoding="async" aria-hidden="true" />
+                <span className="strip-ph">
+                  <img className="strip-bg" src={publicUrl(img)} alt="" loading="lazy" decoding="async" style={pos ? { objectPosition: pos } : undefined} />
                 </span>
                 <span className="strip-tx">
                   <span className="strip-cat">{cat}</span>

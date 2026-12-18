@@ -202,3 +202,10 @@ html[data-revision] .tone-dark .pend.prop{background:var(--naranja-t14)}
 /* Carrusel «Del catálogo» (ProductStrip, del sitio publicado) dentro de «Lo que traemos», sobre hueso */
 #traemos .strip{margin-top:clamp(48px,7vw,96px);background:var(--carbon);color:var(--hueso);padding:clamp(20px,3vw,40px)}
 .also-line{margin:clamp(20px,3vw,32px) 0 0;font-size:var(--t-lead);color:var(--gris-osc)}
+
+/* «Lo que traemos»: sin fotos en las filas (las fotos de cada producto están en el carrusel de abajo) */
+.pe-item{grid-template-columns:minmax(0,1fr)}
+/* Carrusel: un solo tratamiento para todas las fotos (a sangre, mismo tono) */
+#traemos .strip-ph img{filter:saturate(.92) contrast(1.03)}
+#traemos .strip-ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 55%,var(--velo-55));pointer-events:none}
+#traemos .strip-list li.on .strip-ph .strip-bg{filter:saturate(.92) contrast(1.03);transform:none}

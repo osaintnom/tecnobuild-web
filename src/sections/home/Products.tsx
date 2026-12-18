@@ -1,18 +1,12 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { Section, Foto } from '@/components/Section';
+import { Section } from '@/components/Section';
 import { Txt } from '@/components/Txt';
 import { Edificio } from '@/components/edificio/Edificio';
 import { ProductStrip } from '@/components/ProductStrip';
-import { publicUrl } from '@/content/catalog';
 import { MQ_ANIM } from '@/lib/motion';
 import { useI18n } from '@/i18n/I18nProvider';
 
-const FOTO: Record<string, { src: string; pos: string }> = {
-  barandas: { src: '/fotos/baranda-balcon.jpg', pos: 'center 40%' },
-  ventanas: { src: '/fotos/ventana-fachada.jpg', pos: 'center 35%' },
-  mamparas: { src: '/fotos/mampara.jpg', pos: 'center' },
-};
 const ORDEN = ['barandas', 'ventanas', 'mamparas'] as const;
 
 /**
@@ -21,7 +15,7 @@ const ORDEN = ['barandas', 'ventanas', 'mamparas'] as const;
  * Debajo, el carrusel «Del catálogo» del sitio publicado (solo vidrio y aluminio) y una línea para lo demás que traemos.
  */
 export function Products() {
-  const { t: { home: { products: t, illustrative, buildingAria } } } = useI18n();
+  const { t: { home: { products: t, buildingAria } } } = useI18n();
   const [active, setActive] = useState<string>('todos');
   const ref = useRef<HTMLDivElement>(null);
   const hover = useRef(false);
@@ -47,7 +41,6 @@ export function Products() {
           {t.items.map((p, i) => (
             <li className="pe-item" data-id={p.id} key={p.id}
               onMouseEnter={() => { hover.current = true; setActive(p.id); }} onMouseLeave={() => { hover.current = false; }}>
-              <Foto src={publicUrl(FOTO[p.id].src)} alt={p.alt} pos={FOTO[p.id].pos} label={illustrative} ratio="1 / 1" />
               <div className="pe-head">
                 <span className="prod-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="h3"><Txt>{p.name}</Txt></h3>

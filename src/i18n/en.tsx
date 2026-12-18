@@ -95,7 +95,7 @@ export const en: Dict = {
         { name: 'Kitchens', photo: '/fotos/bacha-grifo.jpg', pos: 'center 40%', zoom: 1, alt: 'Black tap and sink on a marble countertop' },
         { name: 'Bathrooms', photo: '/fotos/bacha-bano.jpg', pos: 'center 55%', zoom: 1, alt: 'Black bathroom sink with a bronze tap' },
       ],
-      alsoMore: prop('If you need another fit-out, we bring it too.'),
+      alsoMore: prop('If you need another fit-out, we bring that too.'),
     },
     how: {
       title: prop('From order to site.'),

@@ -2,6 +2,12 @@
 
 Lista de todo lo que se vende, esté o no en el catálogo. Es la base de la promesa del sitio (hero, metadatos, `llms.txt`, diagrama de proceso). Si cambia lo que se vende, se cambia acá primero.
 
+## Qué se destaca hoy (18/12/2026, dirección del usuario)
+
+El sitio pone el foco en **vidrio y aluminio, sin mezclarlo con lo demás**: barandas (exterior, balcón, escalera; hierro o aluminio), ventanas y cerramientos (PVC o aluminio, con o sin rotura de puente térmico, vidrio simple o DVH) y mamparas de baño (vidrio simple con detalles de aluminio o PVC). Es lo que muestran el hero, el bloque «Lo que traemos» y el carrusel de productos.
+
+Lo demás de esta lista (cocinas, baños, pisos, puertas, vestidor, etc.) **se sigue pudiendo traer** y sigue en el catálogo, pero en la portada y las páginas de detalle no se nombra ni se muestra: solo hay una línea corta, «Si necesitás otra terminación, también la traemos.». Las puertas no son de vidrio. El catálogo se rehace al final.
+
 Estado al 09/12/2026. «En catálogo» = tiene familias con código TB en `/catalogo/` (datos de prueba, sin confirmar).
 
 ## Cocina

@@ -6,7 +6,7 @@ Sitio estático (Next.js + TypeScript, GSAP, Lenis) en español e inglés: quié
 
 ## La empresa
 
-- **TECNO.BUILD by Eurotechnologie Group:** terminaciones de obra importadas directo de fábrica, desde China. Foco hoy: vidrio y aluminio (barandas, ventanas, mamparas); también traemos puertas, pisos, cocinas y baños. Nunca «expertos en vidrio». Sin «un solo responsable» ni «un solo contacto».
+- **TECNO.BUILD by Eurotechnologie Group:** terminaciones de obra importadas directo de fábrica, desde China. Foco hoy: vidrio y aluminio (barandas, ventanas, mamparas); cocinas, baños, pisos y puertas se pueden traer pero no se muestran en la portada ni en las páginas de detalle: solo una línea, «Si necesitás otra terminación, también la traemos.». Nunca «expertos en vidrio». Sin «un solo responsable» ni «un solo contacto».
 - **Instalación opcional**, nunca incluida ni obligatoria. Si el cliente la suma, la hacen especialistas en el AMBA.
 - **Origen:** fábricas en Asia. Shenzhen es zona de fábricas, no una oficina. Visitan las fábricas y prueban muestras antes de comprar en volumen.
 - **Oficinas:** Hong Kong (búsqueda de fábricas) y Buenos Aires (venta e instalación). Miami no es parte de TECNO.BUILD: no se menciona. El producto viaja directo de la fábrica a la Argentina.
