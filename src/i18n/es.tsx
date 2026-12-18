@@ -164,7 +164,7 @@ export const es = {
         { name: 'Sentire', url: 'https://sentire.com.ar/', logo: '/clientes/sentire.svg', w: 284, h: 103, what: 'Barandas y puertas', year: '2026–2027' },
         { name: 'Jofranja', url: 'http://jofranja.com.ar/', logo: '/clientes/jofranja.png', w: 446, h: 128, what: 'Barandas y ventanas', year: '2026–2027' },
       ],
-      chart: { legend: prop('Buscamos la mejor calidad al menor costo posible.'), x: prop('Costo'), y: prop('Calidad'), aria: 'Esquema sin cifras: buscamos el punto de más calidad con menos costo.' },
+      chart: { legend: prop('Buscamos la mejor calidad al menor costo posible.'), x: prop('Costo'), y: prop('Calidad'), axisX: pend('eje horizontal (sin confirmar)'), axisY: pend('eje vertical (sin confirmar)'), aria: 'Esquema sin cifras: buscamos el punto de más calidad con menos costo.' },
     },
     // 5 · Agendá una reunión
     meeting: {

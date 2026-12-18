@@ -1,20 +1,33 @@
-/* Esquema «más calidad, menos costo» (CalidadCosto.tsx), dentro de un panel carbón. Líneas de 1 px; solo transform, opacity y DrawSVG.
-   Con html.anim (JS y movimiento) las curvas y los rótulos arrancan ocultos y entran al llegar; sin eso quedan dibujados.
-   Si el JS no llega a correr, a los 3 s se muestran igual (fbShow). Rescatado de la rama rediseno y simplificado. */
-.cc-fig{margin:0}
-.cc-plot{position:relative;aspect-ratio:16/11;margin:0 0 0 2px}
+/* Esquema «más calidad, menos costo» (CalidadCosto.tsx), sobre el fondo claro de la página: líneas y texto oscuros, el punto de
+   TECNO.BUILD en naranja. Solo transform, opacity y DrawSVG. Con html.anim (JS y movimiento) las curvas y los rótulos arrancan ocultos
+   y entran al llegar; sin eso quedan dibujados. Si el JS no llega a correr, a los 3 s se muestran igual (fbShow).
+   .cc-marco reserva aire arriba (rótulo de TECNO.BUILD), a la izquierda (eje vertical) y abajo (eje horizontal): nada se corta. */
+.cc-fig{margin:0;min-width:0}
+.cc-marco{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;row-gap:10px;padding-top:clamp(36px,4vw,48px)}
+.cc-plot{grid-column:2;grid-row:1;position:relative;aspect-ratio:16/10;min-width:0}
 .cc-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.cc-axis,.cc-curve{fill:none;stroke-width:1;vector-effect:non-scaling-stroke}
-.cc-axis{stroke:var(--gris-linea)}
-.cc-q{stroke:var(--hueso)}
+.cc-axis,.cc-curve{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.cc-axis{stroke:var(--carbon);stroke-width:1.5}
+.cc-curve{stroke-width:2.5}
+.cc-q{stroke:var(--carbon)}
 .cc-c{stroke:var(--gris)}
-.cc-lbl{position:absolute;right:0;font:500 var(--mono-s)/1.2 var(--body)}
-.cc-lbl-q{bottom:calc(80% + 8px);color:var(--hueso)}
-.cc-lbl-c{top:calc(76% + 8px);color:var(--gris)}
-.cc-guide{position:absolute;left:var(--x);top:25%;width:1px;height:calc(var(--y) - 25% - 8px);background:var(--naranja)}
-.cc-pt{position:absolute;left:var(--x);top:var(--y);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--naranja);box-shadow:0 0 0 5px rgb(209 107 33 / .4)}
-.cc-pt-lbl{position:absolute;left:var(--x);top:25%;transform:translate(-50%,-100%);white-space:nowrap;padding-bottom:6px;font:600 clamp(1.05rem,1.5vw,1.3rem)/1.2 var(--display);font-stretch:110%;letter-spacing:-.01em;color:var(--hueso)}
+/* Rótulos de las curvas: al final de cada una, dentro del área (alineados a la derecha) */
+.cc-lbl{position:absolute;right:0;font:600 clamp(.95rem,1.3vw,1.1rem)/1.2 var(--body)}
+.cc-lbl-q{bottom:calc(80% + 10px);color:var(--carbon)}
+.cc-lbl-c{top:calc(76% + 10px);color:var(--gris-osc)}
+/* Ejes: el vertical, de costado; el horizontal, abajo a la derecha. Sin cifras */
+.cc-ax{font-size:.9rem;line-height:1.3;color:var(--gris-osc)}
+.cc-ax-y{grid-column:1;grid-row:1;writing-mode:vertical-rl;transform:rotate(180deg);align-self:start;text-align:right}
+.cc-ax-x{grid-column:2;grid-row:2;justify-self:end;text-align:right}
+/* El punto en el cruce, con una guía hasta el nombre */
+.cc-guide{position:absolute;left:var(--x);top:22%;width:1px;height:calc(var(--y) - 22% - 9px);background:var(--naranja)}
+.cc-pt{position:absolute;left:var(--x);top:var(--y);width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--naranja);box-shadow:0 0 0 6px var(--naranja-t22)}
+.cc-pt-lbl{position:absolute;left:var(--x);top:22%;transform:translate(-50%,-100%);white-space:nowrap;padding-bottom:6px;font:600 clamp(1.1rem,1.6vw,1.35rem)/1.2 var(--display);font-stretch:110%;letter-spacing:-.01em;color:var(--naranja-osc)}
 .anim .cc-fig [data-cc]{visibility:hidden;animation:fbShow 0s 3s forwards}
 @media (prefers-reduced-motion:reduce){.anim .cc-fig [data-cc]{visibility:visible;animation:none}}
 @keyframes fbShow{to{visibility:visible}}
-@media (max-width:899px){.cc-plot{aspect-ratio:1/1}}
+@media (max-width:899px){
+  .cc-plot{aspect-ratio:4/3}
+  /* En angosto el nombre va a la izquierda de la guía, para no chocar con «Calidad» */
+  .cc-pt-lbl{transform:translate(calc(-100% + 1px),-100%);padding-right:8px}
+}

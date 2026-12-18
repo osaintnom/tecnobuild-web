@@ -33,11 +33,14 @@ export function Trust() {
           <p className="more"><Link className="link" href={href('projects')}><Txt>{more.projects}</Txt></Link></p>
         </div>
       </div>
-      <div className="panel-cc tone-dark">
-        <p className="cc-legend"><Txt>{t.chart.legend}</Txt></p>
+      {/* Esquema calidad/costo sobre el fondo de la página (sin caja), con el llamado debajo del título, en la misma columna */}
+      <div className="panel-cc">
+        <div className="cc-head">
+          <p className="cc-legend"><Txt>{t.chart.legend}</Txt></p>
+          <CtaReunion />
+        </div>
         <CalidadCosto />
       </div>
-      <CtaReunion />
     </Section>
   );
 }

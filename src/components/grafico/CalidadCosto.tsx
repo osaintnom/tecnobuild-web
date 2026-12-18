@@ -6,7 +6,7 @@ import { Txt } from '@/components/Txt';
 import './grafico.css';
 
 /**
- * Esquema conceptual (sin números): a medida que se compra más directo de fábrica, la calidad sube y el costo baja, y TECNO.BUILD
+ * Esquema conceptual (sin números), sobre fondo claro (pedido del usuario, 18/12/2026): a medida que se compra más directo de fábrica, la calidad sube y el costo baja, y TECNO.BUILD
  * es el punto donde las dos curvas se cruzan. Las curvas son espejo una de la otra: con los mismos puntos de control en x
  * (0, 55, 75, 100 % del ancho) se cruzan a la mitad entre sus alturas (48 %) y en x = 61,25 % (el punto medio de la curva en t = 0,5):
  * esos dos números, PUNTO, son los del punto y de su guía (--x, --y en el CSS).
@@ -61,9 +61,13 @@ export function CalidadCosto() {
 
   return (
     <figure className="cc-fig" role="img" aria-label={t.aria} ref={ref}>
+      {/* .cc-marco deja aire alrededor del área del gráfico para los rótulos de los ejes: nada queda fuera ni se corta */}
+      <div className="cc-marco">
+      <span className="cc-ax cc-ax-y"><Txt>{t.axisY}</Txt></span>
       <div className="cc-plot" ref={plotRef} style={{ '--x': `${PUNTO.x}%`, '--y': `${PUNTO.y}%` } as CSSProperties}>
         <svg className="cc-svg" viewBox={`0 0 ${tam.w} ${tam.h}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path className="cc-axis" d={`M0 0V${tam.h}H${tam.w}`} />
+          {/* Ejes con flecha en la punta: hacia arriba y hacia la derecha */}
+          <path className="cc-axis" d={`M0 0V${tam.h}H${tam.w}M-5 8L0 0L5 8M${tam.w - 8} ${tam.h - 5}L${tam.w} ${tam.h}L${tam.w - 8} ${tam.h + 5}`} />
           <path className="cc-curve cc-q" d={curvaCalidad(tam)} data-cc="" />
           <path className="cc-curve cc-c" d={curvaCosto(tam)} data-cc="" />
         </svg>
@@ -72,6 +76,8 @@ export function CalidadCosto() {
         <i className="cc-guide" data-cc="" />
         <i className="cc-pt" data-cc="" />
         <span className="cc-pt-lbl" data-cc="">TECNO.BUILD</span>
+      </div>
+      <span className="cc-ax cc-ax-x"><Txt>{t.axisX}</Txt></span>
       </div>
     </figure>
   );

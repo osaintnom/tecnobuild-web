@@ -155,7 +155,7 @@ export const en: Dict = {
         { name: 'Sentire', url: 'https://sentire.com.ar/', logo: '/clientes/sentire.svg', w: 284, h: 103, what: prop('Railings and doors'), year: '2026–2027' },
         { name: 'Jofranja', url: 'http://jofranja.com.ar/', logo: '/clientes/jofranja.png', w: 446, h: 128, what: prop('Railings and windows'), year: '2026–2027' },
       ],
-      chart: { legend: prop('We look for the best quality at the lowest possible cost.'), x: prop('Cost'), y: prop('Quality'), aria: 'Schematic without figures: we look for the point of highest quality at the lowest cost.' },
+      chart: { legend: prop('We look for the best quality at the lowest possible cost.'), x: prop('Cost'), y: prop('Quality'), axisX: pend('EN: eje horizontal (sin confirmar)'), axisY: pend('EN: eje vertical (sin confirmar)'), aria: 'Schematic without figures: we look for the point of highest quality at the lowest cost.' },
     },
     meeting: {
       title: prop("Let's talk about your project."),
