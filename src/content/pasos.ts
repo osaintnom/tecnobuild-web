@@ -42,7 +42,7 @@ export type PasoId = (typeof PASOS)[number]['id'];
 export type Paso = (typeof PASOS)[number];
 
 /** Orden de los recorridos (botones «Armá tu …» y «Seguir con otro ambiente»). */
-export const RECORRIDOS: readonly RecId[] = ['cocina', 'bano', 'balcon', 'vestidor', 'aberturas'];
+export const RECORRIDOS: readonly RecId[] = ['aberturas', 'balcon', 'bano', 'cocina', 'vestidor'];
 /** Dibujo de cada recorrido. */
 export const DIBUJO_RECORRIDO: Record<RecId, Dibujo> = { cocina: 'sink-drain', bano: 'screen', balcon: 'rail-glass', vestidor: 'wardrobe', aberturas: 'window-slide' };
 

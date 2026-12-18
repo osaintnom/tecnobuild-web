@@ -140,14 +140,23 @@ for (const f of familias) {
   });
 }
 
-// Orden: la columna "Orden" del maestro si existe; si no, por categoría (lo más buscado primero)
-const CATEGORY_ORDER = ['Bachas con escurridor', 'Bachas sin escurridor', 'Bachas de esquinas rectas y bajo mesada', 'Bachas redondas',
-  'Bachas hechas a mano', 'Grifería de cocina', 'Despenseros', 'Columnas y laterales extraíbles', 'Canastos bajo mesada', 'Esquineros',
-  'Alacenas', 'Especieros', 'Paneles perforados extraíbles', 'Canastos de puerta', 'Cestos de residuos', 'Mesadas de acero', 'Lavadero',
-  'Bachas de baño', 'Grifería de baño', 'Mamparas de baño', 'Herrajes de mampara', 'Vestidor', 'Barandas de vidrio', 'Barandas de cable',
-  'Rellenos y barandas de aluminio', 'Postes de baranda', 'Pasamanos y accesorios', 'Escaleras', 'Fachadas y aleros de vidrio',
-  'Herrajes de puertas de vidrio y corredizas', 'Madera y materia prima', 'Corredizas de aluminio', 'Ventanas de abrir de aluminio',
-  'Batientes de PVC', 'Corredizas de PVC', 'Accesorios de bacha'];
+// Orden: la columna "Orden" del maestro si existe; si no, por categoría. Primero el foco (vidrio y aluminio:
+// ventanas, barandas, mamparas); después bachas y grifería, y al final los herrajes de cocina y vestidor.
+const CATEGORY_ORDER = [
+  // Aberturas
+  'Corredizas de aluminio', 'Ventanas de abrir de aluminio', 'Batientes de PVC', 'Corredizas de PVC',
+  // Barandas
+  'Barandas de vidrio', 'Barandas de cable', 'Rellenos y barandas de aluminio', 'Postes de baranda', 'Pasamanos y accesorios', 'Escaleras',
+  'Fachadas y aleros de vidrio', 'Madera y materia prima',
+  // Mamparas y herrajes de baño
+  'Mamparas de baño', 'Herrajes de mampara', 'Herrajes de puertas de vidrio y corredizas',
+  // Bachas y grifería
+  'Bachas con escurridor', 'Bachas sin escurridor', 'Bachas de esquinas rectas y bajo mesada', 'Bachas redondas', 'Bachas hechas a mano',
+  'Grifería de cocina', 'Mesadas de acero', 'Lavadero', 'Bachas de baño', 'Grifería de baño',
+  // Herrajes de cocina y vestidor
+  'Despenseros', 'Columnas y laterales extraíbles', 'Canastos bajo mesada', 'Esquineros', 'Alacenas', 'Especieros',
+  'Paneles perforados extraíbles', 'Canastos de puerta', 'Cestos de residuos', 'Vestidor',
+  'Accesorios de bacha'];
 const rank = (c) => { const i = CATEGORY_ORDER.indexOf(c); return i < 0 ? CATEGORY_ORDER.length - 1 : i; };
 index.sort((a, b) => (a.orden ?? 999) - (b.orden ?? 999) || rank(a.categoria) - rank(b.categoria) || a.codigo.localeCompare(b.codigo));
 writeFileSync(OUT_INDEX, JSON.stringify({
