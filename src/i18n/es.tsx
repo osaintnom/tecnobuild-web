@@ -202,7 +202,7 @@ export const es = {
         { body: 'Si la sumás, nos hacemos cargo de la instalación.', photo: '/fotos/baranda-escalera.jpg', alt: 'Baranda de vidrio en una escalera' },
       ],
       installTitle: prop('La instalación es opcional.'),
-      installBody: <>Si la sumás, nos hacemos cargo de la instalación. <Prop>La hacen especialistas en el AMBA.</Prop> {pend('última frase: qué pasa si no la sumás (sin confirmar)')}</>,
+      installBody: <>Si la sumás, nos hacemos cargo de la instalación. <Prop>La hacen especialistas en el AMBA.</Prop> <Txt>{pend('última frase: qué pasa si no la sumás (sin confirmar)')}</Txt></>,
       installAlt: 'Baranda de vidrio en una escalera',
     },
     projects: {

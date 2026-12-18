@@ -193,7 +193,7 @@ export const en: Dict = {
         { body: prop('If you add it, we take care of the installation.'), photo: '/fotos/baranda-escalera.jpg', alt: 'Glass railing on a staircase' },
       ],
       installTitle: prop('Installation is optional.'),
-      installBody: <><Prop>If you add it, we take care of the installation. It is done by specialists in the Buenos Aires area.</Prop> {pend('EN: última frase (sin confirmar)')}</>,
+      installBody: <><Prop>If you add it, we take care of the installation. It is done by specialists in the Buenos Aires area.</Prop> <Txt>{pend('EN: última frase (sin confirmar)')}</Txt></>,
       installAlt: 'Glass railing on a staircase',
     },
     projects: {
