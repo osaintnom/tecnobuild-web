@@ -127,7 +127,7 @@ export const es = {
         { title: 'Control contra el plano.', body: 'Verificamos materiales y embalaje, y volvemos a medir.' },
         { title: 'Envío.', body: 'Recién cuando está en condiciones, sale hacia tu obra.' },
       ],
-      argK: prop('En la Argentina'),
+      argK: prop('En Argentina'),
       argLead: prop('Nos ocupamos de la importación, el despacho y el respaldo en obra.'),
       // No usar «ingeniería de instalación», «seguimiento de obra» ni «presentes durante la obra» (el usuario no los dijo). Sin plazos.
       arg: [
