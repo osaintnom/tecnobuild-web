@@ -1,6 +1,6 @@
 # Lo que ofrece TECNO.BUILD
 
-Lista de todo lo que se vende, esté o no en el catálogo. Es la base de la promesa del sitio (hero, metadatos, `llms.txt`, diagrama «Un solo responsable»). Si cambia lo que se vende, se cambia acá primero.
+Lista de todo lo que se vende, esté o no en el catálogo. Es la base de la promesa del sitio (hero, metadatos, `llms.txt`, diagrama de proceso). Si cambia lo que se vende, se cambia acá primero.
 
 Estado al 09/12/2026. «En catálogo» = tiene familias con código TB en `/catalogo/` (datos de prueba, sin confirmar).
 
@@ -54,7 +54,7 @@ Estado al 09/12/2026. «En catálogo» = tiene familias con código TB en `/cata
 
 ## Servicio
 
-- Importación directa de fábrica, con un solo responsable desde la compra hasta la obra.
+- Importación directa de fábrica, desde China, con seguimiento desde la compra hasta la obra.
 - Instalación **opcional**, con especialistas en el AMBA.
 
 ## Pendiente

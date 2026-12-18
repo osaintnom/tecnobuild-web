@@ -6,7 +6,7 @@ Los textos viven en `src/i18n/es.tsx` y `src/i18n/en.tsx`. Las restricciones de 
 
 - **Tagline:** "Construimos con el mundo." En inglés: "Built with the world."
 - **Orden del hero:** título → rótulo "Importación de terminaciones de obra:" → categorías con "+ Más" → bajada → botones. Arriba del título no va ningún rótulo.
-- **Bajada:** "Las traemos directo de fábrica, con un solo responsable desde la compra hasta tu obra." Dice "hasta tu obra" porque la instalación es opcional. Sin nombrar el AMBA, para no acotar el público. "Terminaciones de obra" no se repite.
+- **Bajada:** (reemplazada por el hero aprobado el 17/12/2026, ver `docs/textos-portada.md`; antes: "Las traemos directo de fábrica, con un solo responsable desde la compra hasta tu obra.", que ya no va) Dice "hasta tu obra" porque la instalación es opcional. Sin nombrar el AMBA, para no acotar el público. "Terminaciones de obra" no se repite.
 - **Registro:** español rioplatense con **vos** ("Pedí tu cotización", "Contanos tu obra").
 - **Estilo:** hechos antes que adjetivos, frases cortas, voz activa. Evitar "líderes del mercado", "soluciones integrales", "equipo altamente capacitado".
 

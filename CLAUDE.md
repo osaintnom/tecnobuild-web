@@ -6,13 +6,13 @@ Sitio estático (Next.js + TypeScript, GSAP, Lenis) en español e inglés: quié
 
 ## La empresa
 
-- **TECNO.BUILD by Eurotechnologie Group:** terminaciones de edificios importadas directo de fábrica, con un solo responsable. Categorías: pisos y revestimientos, puertas, cocinas, baños.
+- **TECNO.BUILD by Eurotechnologie Group:** terminaciones de obra importadas directo de fábrica, desde China. Foco hoy: vidrio y aluminio (barandas, ventanas, mamparas); también traemos puertas, pisos, cocinas y baños. Nunca «expertos en vidrio». Sin «un solo responsable» ni «un solo contacto».
 - **Instalación opcional**, nunca incluida ni obligatoria. Si el cliente la suma, la hacen especialistas en el AMBA.
 - **Origen:** fábricas en Asia. Shenzhen es zona de fábricas, no una oficina. Visitan las fábricas y prueban muestras antes de comprar en volumen.
-- **Oficinas:** Hong Kong (búsqueda de fábricas), Miami (solo administración), Buenos Aires (venta e instalación). El producto viaja directo de la fábrica a la Argentina.
+- **Oficinas:** Hong Kong (búsqueda de fábricas) y Buenos Aires (venta e instalación). Miami no es parte de TECNO.BUILD: no se menciona. El producto viaja directo de la fábrica a la Argentina.
 - **Validación en Shenzhen** (confirmada 18/12/2026): equipo en China que contacta a la fábrica directo; con el pedido en firme, el producto se revisa en Shenzhen junto a Perfect Display (materiales, envío y medidas contra el plano) antes de enviarlo. No es oficina ni depósito propio de TECNO.BUILD.
 - **Alcance:** AMBA.
-- **Respaldo:** Eurotechnologie Group importa productos de computación desde 2001. TECNO.BUILD arrancó a mediados de 2026.
+- **Respaldo:** Eurotechnologie Group importa desde China desde 2004 (tecnología). TECNO.BUILD arrancó a mediados de 2026.
 - **Cliente principal:** desarrolladoras y constructoras.
 
 ## Qué se puede afirmar
@@ -20,7 +20,7 @@ Sitio estático (Next.js + TypeScript, GSAP, Lenis) en español e inglés: quié
 Solo hechos confirmados. Todavía no hay, así que no se mencionan:
 
 - Garantía con años, plazos en contrato o por etapa ("a definir"), plazo de respuesta.
-- Certificaciones, logística en Miami.
+- Certificaciones.
 - Equipo propio de instalación: decir "trabajamos con especialistas".
 - Obras, testimonios, cifras ni frases entre comillas de clientes. "Mejor precio", con cautela y sin números.
 
