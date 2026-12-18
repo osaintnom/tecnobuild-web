@@ -15,6 +15,7 @@ export function ChinaColumn() {
     <article className="duo-col">
       <Foto src={publicUrl('/fotos/taller-corte.jpg')} alt={t.photoChina} ratio="16 / 9" />
       <h3 className="duo-k"><Txt>{t.chinaK}</Txt></h3>
+      <p className="duo-lead"><Txt>{t.chinaLead}</Txt></p>
       <ol className="steps">
         {t.china.map((s, i) => (
           <li key={i}>
@@ -34,6 +35,7 @@ export function ArgColumn() {
     <article className="duo-col">
       <Foto src={publicUrl('/fotos/logistica.jpg')} alt={t.photoArg} label="" ratio="16 / 9" pos="center 55%" />
       <h3 className="duo-k"><Txt>{t.argK}</Txt></h3>
+      <p className="duo-lead"><Txt>{t.argLead}</Txt></p>
       <ul className="steps">
         {t.arg.map((s, i) => (
           <li key={i}>

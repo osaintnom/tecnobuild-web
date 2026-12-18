@@ -108,8 +108,9 @@ export const en: Dict = {
         prop('Meeting'), prop('Factory and samples'), prop('Quote'), prop('Validation in Shenzhen'),
         prop('Shipping by sea'), prop('Delivery and operations'), prop('Installation, if you add it'),
       ],
-      duoTitle: prop('Engineering in China and in Argentina.'),
+      duoTitle: prop('A team in China and in Argentina.'),
       chinaK: prop('In China'),
+      chinaLead: prop('We work with the factory and validate before shipping.'),
       china: [
         { title: prop('Direct contact.'), body: prop('Our team talks to the factory and is there at the service of your order.') },
         { title: prop('Visit and samples.'), body: prop('We travel, analyze and bring samples before deciding.') },
@@ -118,6 +119,7 @@ export const en: Dict = {
         { title: prop('Shipping.'), body: prop('Only when it is in proper condition does it leave for your site.') },
       ],
       argK: prop('In Argentina'),
+      argLead: prop('We handle the import, the dispatch and the on-site backup.'),
       arg: [
         { title: prop('Local team.'), body: prop('Operations and administration staff for the processes in Argentina.') },
         { title: prop('Import and dispatch.'), body: prop('We handle the import and dispatch of your order.') },
