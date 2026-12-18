@@ -67,7 +67,7 @@ export function How() {
             {showArg && <ArgColumn />}
           </div>
           <p className="more"><Link className="link" href={href('what')}><Txt>{more.what}</Txt></Link></p>
-          <CtaReunion block="how" />
+          <CtaReunion block="how" destacado />
         </div>
       </section>
     </>
