@@ -10,6 +10,12 @@
   --mono-xs:.75rem; --mono-s:.8125rem;
   --naranja:#D16B21; --naranja-txt:#E8843C; --naranja-btn:#B5591A; --naranja-hover:#A9520F;
   /* Texto naranja chico sobre hueso o blanco (5.2:1); el naranja de botón queda justo en letra chica */
+  /* Velos y tintes del portal v2 (antes literales sueltos) */
+  --velo-25:rgb(28 28 28 / .25); --velo-55:rgb(28 28 28 / .55); --velo-72:rgb(28 28 28 / .72); --velo-75:rgb(28 28 28 / .75); --velo-82:rgb(28 28 28 / .82);
+  --naranja-t05:rgb(209 107 33 / .05); --naranja-t07:rgb(209 107 33 / .07); --naranja-t14:rgb(209 107 33 / .14); --naranja-t22:rgb(209 107 33 / .22); --naranja-t45:rgb(209 107 33 / .45);
+  --gris-t08:rgb(173 173 168 / .08); --gris-t30:rgb(173 173 168 / .3);
+  --papel:#FEFEFB; /* superficie clara de tarjetas y logos (hueso levantado, no blanco puro) */
+  --col-gap:clamp(28px,5vw,80px); /* una sola separación de columnas para todas las grillas de dos columnas */
   --naranja-osc:#A9520F;
   /* Ventanas encendidas del edificio del hero: cálido, no es el naranja de marca */
   --luz:#EFCB8A;

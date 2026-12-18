@@ -9,17 +9,17 @@ export function AboutBody() {
   const { t: { pages: { about: t, pendingPhoto } } } = useI18n();
   return (
     <>
-      <PageHero title={t.heroTitle} />
+      <PageHero title={t.heroTitle} lead={t.heroLead} />
 
-      <Section id="grupo" tone="alt" title={t.groupTitle}>
-        <ul className="grupo">
-          {t.group.slice(1).map((g, i) => (
+      <Section id="trayectoria" tone="alt" title={t.timelineTitle}>
+        <ol className="tl">
+          {t.timeline.map((h, i) => (
             <li key={i}>
-              <h3 className="h3">{g.name}</h3>
-              <p><Txt>{g.body}</Txt></p>
+              <span className="tl-year"><Txt>{h.year}</Txt></span>
+              <h3 className="h3"><Txt>{h.title}</Txt></h3>
             </li>
           ))}
-        </ul>
+        </ol>
       </Section>
 
       <Section id="equipo" title={t.teamTitle} lead={t.teamLead} split>

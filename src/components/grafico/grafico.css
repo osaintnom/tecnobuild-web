@@ -8,7 +8,7 @@
 .cc-axis{stroke:var(--gris-linea)}
 .cc-q{stroke:var(--hueso)}
 .cc-c{stroke:var(--gris)}
-.cc-lbl{position:absolute;right:0;font:500 var(--mono-s)/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.cc-lbl{position:absolute;right:0;font:500 var(--mono-s)/1.2 var(--body)}
 .cc-lbl-q{bottom:calc(80% + 8px);color:var(--hueso)}
 .cc-lbl-c{top:calc(76% + 8px);color:var(--gris)}
 .cc-guide{position:absolute;left:var(--x);top:25%;width:1px;height:calc(var(--y) - 25% - 8px);background:var(--naranja)}

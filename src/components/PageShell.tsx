@@ -9,6 +9,7 @@ import { Recorrido } from '@/components/recorrido/Recorrido';
 import { SelectionSummary } from '@/components/SelectionSummary';
 import { Toast } from '@/components/Toast';
 import { Footer } from '@/components/Footer';
+import { SiteMotion } from '@/components/SiteMotion';
 import { RevisionMode } from '@/components/RevisionMode';
 import { StructuredData } from '@/components/StructuredData';
 
@@ -22,6 +23,7 @@ export function PageShell({ locale, page, children }: { locale: Locale; page: Pa
           <SmoothScroll />
           <Reveals />
           <RevisionMode />
+          <SiteMotion />
           <PageChrome page={page} />
           <main>{children}</main>
           <Footer />

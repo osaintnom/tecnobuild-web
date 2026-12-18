@@ -20,8 +20,6 @@ export function ProjectsBody() {
                   <a className="proy-logo" href={p.url} target="_blank" rel="noopener noreferrer">
                     <img src={publicUrl(p.logo)} alt={p.name} width={p.w} height={p.h} loading="lazy" />
                   </a>
-                  <p className="proy-what"><Txt>{p.what}</Txt></p>
-                  <p className="logo-cli-anio">{p.year}</p>
                   <p className="proy-body"><Txt>{p.body}</Txt></p>
                 </div>
                 <ul className="proy-fotos" aria-label={p.name}>

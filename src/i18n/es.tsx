@@ -124,7 +124,7 @@ export const es = {
         { title: prop('Respaldo durante la obra.'), body: prop('Traemos un pequeño excedente para problemas chicos, y gestionamos reparaciones y pedidos si algo falla o se rompe.') },
       ],
       photoChina: 'Corte de un perfil de ventana en un taller',
-      photoArg: 'Grúas de una obra al atardecer',
+      photoArg: 'Puerto de contenedores con grúas',
       map: { aria: 'Mapa: de Shenzhen a Buenos Aires, el recorrido de tu pedido', listAria: 'Lugares del recorrido', roles: { 'Hong Kong': 'Búsqueda de fábricas', Shenzhen: 'Validación con Perfect Display', 'Buenos Aires': 'Venta e instalación · AMBA' } },
       photoRoute: 'Puerto de contenedores con grúas',
     },
@@ -154,13 +154,13 @@ export const es = {
     pendingPhoto: 'Foto pendiente',
     about: {
       heroTitle: prop('Quiénes somos.'),
-      heroLead: prop('Un grupo que importa desde China desde 2004, y una nueva rama para la obra.'),
+      heroLead: prop('Las personas y las oficinas detrás de cada pedido.'),
       heroAlt: 'Grúas de una obra al atardecer',
       timelineTitle: prop('Nuestra trayectoria'),
       timeline: [
-        { year: '2004', title: prop('Empezamos a importar.'), body: <Prop><EtgLink /> empieza a importar tecnología desde China.</Prop> },
-        { year: '2026', title: prop('Nace TECNO.BUILD.'), body: prop('Abrimos una nueva rama, con terminaciones de obra.') },
-        { year: '2026–2027', title: prop('Primeros proyectos.'), body: prop('Barandas, ventanas y puertas para Sentire y Jofranja.') },
+        { year: '2004', title: prop('Empezamos a importar.'), body: '' },
+        { year: '2026', title: prop('Nace TECNO.BUILD.'), body: '' },
+        { year: '2026–2027', title: prop('Primeros proyectos.'), body: '' },
       ],
       groupTitle: prop('El grupo'),
       group: [
@@ -185,21 +185,22 @@ export const es = {
       ],
     },
     what: {
-      heroTitle: prop('Del pedido a tu obra.'),
-      heroLead: prop('Cada etapa, en China y en la Argentina.'),
+      heroTitle: prop('Qué pasa en cada etapa.'),
+      heroLead: prop('Y quién se ocupa de cada una.'),
       heroAlt: 'Puerto de contenedores con grúas',
       mapTitle: prop('Dónde trabajamos'),
       stagesTitle: prop('Paso a paso'),
       columnsTitle: prop('En China y en la Argentina'),
       // Títulos de las etapas: home.how.steps. Cada etapa: frase aprobada [A] plana + detalle [P] marcado.
+      // Solo se muestran las etapas con texto nuevo (las que Inicio no dice); las pendientes no aparecen hasta que haya hechos.
       stages: [
-        { body: prop('Nos contás qué necesitás para tu obra.'), photo: '/fotos/obra-2.jpg', alt: 'Grúas de una obra al atardecer' },
-        { body: prop('Después de la reunión, te pasamos la cotización.'), photo: '/fotos/taller-corte.jpg', alt: 'Corte de un perfil de ventana en un taller' },
-        { body: <>Nuestro equipo habla con la fábrica y está ahí, al servicio de tu pedido. Viajamos, analizamos y traemos muestras antes de decidir.</>, photo: '/fotos/taller-muestra.jpg', alt: 'Muestra de un marco de aluminio negro' },
-        { body: <>Con tu pedido en firme, lo revisamos en Shenzhen, junto a <PdLink />. Verificamos materiales y embalaje, y volvemos a medir contra el plano.</>, photo: '/fotos/taller-marco.jpg', alt: 'Manos con la sección de un marco' },
-        { body: <>Recién cuando está en condiciones, sale hacia tu obra. <Prop>Viaja por mar, directo de la fábrica a la Argentina. Seguimos el envío durante todo el viaje y te avisamos en qué etapa está tu material.</Prop></>, photo: '/fotos/logistica-puerto.jpg', alt: 'Terminal de contenedores vista desde arriba' },
-        { body: 'Contamos con los recursos para llevar el producto hasta tu obra, y nos adaptamos a lo que necesites.', photo: '/fotos/logistica.jpg', alt: 'Puerto de contenedores con grúas' },
-        { body: <>Si la sumás, nos hacemos cargo de la instalación. <Prop>La hacen especialistas en el AMBA.</Prop></>, photo: '/fotos/baranda-escalera.jpg', alt: 'Baranda de vidrio en una escalera' },
+        { body: pend('Reunión: quién la atiende y qué se trata'), photo: '/fotos/obra-1.jpg', alt: 'Torres en construcción con grúas, al atardecer' },
+        { body: pend('Cotización: qué incluye y quién la prepara'), photo: '/fotos/obra-1.jpg', alt: '' },
+        { body: prop('Buscamos las fábricas desde nuestra oficina de Hong Kong. Visitamos fábricas de todo tipo, sobre todo de ventanas y barandas.'), photo: '/fotos/taller-muestra.jpg', alt: 'Muestra de un marco de aluminio negro' },
+        { body: pend('Validación: qué pone cada uno'), photo: '/fotos/taller-marco.jpg', alt: 'Manos con la sección de un marco' },
+        { body: prop('Los pedidos viajan por vía marítima, directo de la fábrica a la Argentina.'), photo: '/fotos/logistica-puerto.jpg', alt: 'Terminal de contenedores vista desde arriba' },
+        { body: prop('Desde la oficina de Buenos Aires, un equipo operativo y administrativo se ocupa de la administración, la comunicación y el manejo del personal.'), photo: '/fotos/obra-2.jpg', alt: 'Grúas de una obra al atardecer' },
+        { body: prop('La hacen especialistas en el AMBA. La oficina de Buenos Aires administra y comunica el trabajo.'), photo: '/fotos/baranda-escalera.jpg', alt: 'Baranda de vidrio en una escalera' },
       ],
       installTitle: prop('La instalación es opcional.'),
       installBody: <>Si la sumás, nos hacemos cargo de la instalación. <Prop>La hacen especialistas en el AMBA.</Prop> <Txt>{pend('última frase: qué pasa si no la sumás (sin confirmar)')}</Txt></>,
@@ -207,7 +208,7 @@ export const es = {
     },
     projects: {
       heroTitle: prop('Proyectos.'),
-      heroLead: prop('Obras en las que ya trabajamos, 2026–2027.'),
+      heroLead: prop('Qué hicimos en cada obra.'),
       heroAlt: 'Fachada de un edificio con ventanas',
       items: [
         { name: 'Sentire', url: 'https://sentire.com.ar/', logo: '/clientes/sentire.svg', w: 284, h: 103, what: 'Barandas y puertas', year: '2026–2027', body: prop('Les traemos barandas y puertas para su obra, 2026–2027. Compramos directo a la fábrica en China, validamos en Shenzhen y entregamos en obra.') },
