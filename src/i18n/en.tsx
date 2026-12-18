@@ -172,9 +172,11 @@ export const en: Dict = {
       heroAlt: 'Construction cranes at dusk',
       timelineTitle: prop('Our history'),
       timeline: [
-        { year: '2004', title: prop('We start importing.'), body: '' },
-        { year: '2026', title: prop('TECNO.BUILD begins.'), body: '' },
-        { year: '2026–2027', title: prop('First projects.'), body: '' },
+        { year: '2004', name: '', logo: '', title: prop('We start importing.') },
+        { year: '', name: 'Eurocase', logo: '', title: pend('EN: qué fue (sin confirmar)') },
+        { year: '', name: 'T-GO', logo: '', title: pend('EN: qué fue (sin confirmar)') },
+        { year: '', name: 'Tabi', logo: '', title: pend('EN: qué fue (sin confirmar)') },
+        { year: '2026', name: '', logo: '', title: prop('TECNO.BUILD begins.') },
       ],
       groupTitle: prop('The group'),
       group: [

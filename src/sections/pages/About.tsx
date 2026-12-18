@@ -3,9 +3,10 @@ import { PageHero } from '@/components/PageHero';
 import { Section } from '@/components/Section';
 import { Txt } from '@/components/Txt';
 import { Mapa } from '@/components/mapa/Mapa';
+import { publicUrl } from '@/content/catalog';
 import { useI18n } from '@/i18n/I18nProvider';
 
-/** Nosotros: ¿quiénes son? Hero, trayectoria 2004 → 2026, el grupo, equipo (3 grandes y 2 chicos) y oficinas. */
+/** Nosotros: ¿quiénes son? Hero, trayectoria (2004 → Eurocase → T-GO → Tabi → 2026), el equipo en círculos y, de cierre, el mapa con las oficinas. */
 export function AboutBody() {
   const { t: { pages: { about: t, pendingPhoto }, home: { how } } } = useI18n();
   // Avatares chicos sobre el mapa (iniciales; la foto cuando la haya). Decorativos: el equipo completo está arriba.
@@ -20,12 +21,16 @@ export function AboutBody() {
     <>
       <PageHero title={t.heroTitle} lead={t.heroLead} />
 
-      <Section id="trayectoria" tone="alt" title={t.timelineTitle}>
+      {/* Trayectoria: línea de tiempo con los hitos en orden; los del medio sin año y con lugar para su logo (por ahora, el nombre) */}
+      <Section id="trayectoria" className="sec-tl" title={t.timelineTitle}>
         <ol className="tl">
           {t.timeline.map((h, i) => (
-            <li key={i}>
-              <span className="tl-year"><Txt>{h.year}</Txt></span>
-              <h3 className="h3"><Txt>{h.title}</Txt></h3>
+            <li key={i} className={h.year ? 'tl-hito' : 'tl-marca'}>
+              <span className="tl-dot" aria-hidden="true" />
+              {h.year
+                ? <span className="tl-year">{h.year}</span>
+                : <span className="tl-logo">{h.logo ? <img src={publicUrl(h.logo)} alt={h.name} loading="lazy" /> : h.name}</span>}
+              <p className="tl-t"><Txt>{h.title}</Txt></p>
             </li>
           ))}
         </ol>

@@ -183,10 +183,14 @@ export const es = {
       heroLead: prop('Las personas y las oficinas detrás de cada pedido.'),
       heroAlt: 'Grúas de una obra al atardecer',
       timelineTitle: prop('Nuestra trayectoria'),
+      // Línea de tiempo (pedido del usuario, 18/12/2026): 2004 → Eurocase → T-GO → Tabi → 2026. Los hitos del medio van sin año,
+      // solo en orden, con lugar para su logo (`logo`: ruta en public/, vacío mientras no haya). Su texto lo pasa Negocio.
       timeline: [
-        { year: '2004', title: prop('Empezamos a importar.'), body: '' },
-        { year: '2026', title: prop('Nace TECNO.BUILD.'), body: '' },
-        { year: '2026–2027', title: prop('Primeros proyectos.'), body: '' },
+        { year: '2004', name: '', logo: '', title: prop('Empezamos a importar.') },
+        { year: '', name: 'Eurocase', logo: '', title: pend('qué fue (sin confirmar)') },
+        { year: '', name: 'T-GO', logo: '', title: pend('qué fue (sin confirmar)') },
+        { year: '', name: 'Tabi', logo: '', title: pend('qué fue (sin confirmar)') },
+        { year: '2026', name: '', logo: '', title: prop('Nace TECNO.BUILD.') },
       ],
       groupTitle: prop('El grupo'),
       group: [

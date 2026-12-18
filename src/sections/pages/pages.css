@@ -2,10 +2,28 @@
 /* Páginas interiores: Nosotros, Qué hacemos y Proyectos. Misma grilla que la portada (home.css). */
 
 /* Nosotros · trayectoria */
-.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--col-gap)}
-.tl li{display:grid;gap:12px;align-content:start;padding-top:20px;border-top:2px solid var(--carbon)}
-.tl-year{font:600 clamp(2.6rem,6vw,5rem)/1 var(--display);font-stretch:115%;letter-spacing:-.04em;color:var(--naranja-osc)}
-.tl p{margin:0;color:var(--gris-osc);line-height:1.5}
+/* Trayectoria: misma base que la apertura (sin franja gris en el medio) y la línea de tiempo en fila, con un punto naranja por hito.
+   Los hitos con año llevan el año grande; los del medio, el lugar del logo (alto fijo) con el nombre mientras no haya logo. */
+.page-hero:has(+.sec-tl){border-bottom:0}
+.sec-tl{padding-top:clamp(8px,2vw,24px)}
+.sec-tl .sec-head{margin-bottom:clamp(28px,4vw,48px)}
+.tl{--tl-h:clamp(48px,6vw,80px);list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--col-gap);position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--carbon)}
+.tl li{position:relative;display:grid;grid-template-rows:var(--tl-h) auto;gap:12px;align-content:start;padding-top:28px;min-width:0}
+.tl-dot{position:absolute;left:0;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--naranja)}
+.tl-year{align-self:end;font:600 clamp(2.4rem,4.6vw,4.4rem)/1 var(--display);font-stretch:115%;letter-spacing:-.04em;color:var(--naranja-osc)}
+.tl-logo{align-self:end;display:flex;align-items:flex-end;height:var(--tl-h);font:600 clamp(1.4rem,2.2vw,2rem)/1 var(--display);font-stretch:112%;letter-spacing:-.02em;color:var(--carbon);overflow-wrap:break-word;min-width:0}
+.tl-logo img{display:block;max-width:100%;max-height:100%;object-fit:contain;object-position:left bottom}
+.tl-t{margin:0;max-width:24ch;color:var(--gris-osc);line-height:1.5}
+@media (max-width:900px){
+  .tl{grid-template-columns:minmax(0,1fr);gap:28px;padding-left:28px}
+  .tl::before{left:5px;right:auto;top:6px;bottom:6px;width:2px;height:auto}
+  .tl li{grid-template-rows:auto;padding-top:0}
+  /* El punto va a la altura del año o del nombre: los dos en una fila de 48 px, centrados */
+  .tl-year,.tl-logo{display:flex;align-items:center;height:48px;min-height:0}
+  .tl li{gap:6px}
+  .tl-dot{left:-28px;top:18px}
+}
 /* El grupo */
 .grupo{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--col-gap)}
 .grupo li{display:grid;gap:12px;align-content:start;padding-top:20px;border-top:2px solid var(--carbon)}
