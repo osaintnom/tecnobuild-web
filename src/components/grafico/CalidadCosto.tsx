@@ -63,7 +63,7 @@ export function CalidadCosto() {
     <figure className="cc-fig" role="img" aria-label={t.aria} ref={ref}>
       {/* .cc-marco deja aire alrededor del área del gráfico para los rótulos de los ejes: nada queda fuera ni se corta */}
       <div className="cc-marco">
-      <span className="cc-ax cc-ax-y"><Txt>{t.axisY}</Txt></span>
+      <span className="cc-ax cc-ax-y" aria-hidden="true"><span><Txt>{t.yMore}</Txt></span><span><Txt>{t.yLess}</Txt></span></span>
       <div className="cc-plot" ref={plotRef} style={{ '--x': `${PUNTO.x}%`, '--y': `${PUNTO.y}%` } as CSSProperties}>
         <svg className="cc-svg" viewBox={`0 0 ${tam.w} ${tam.h}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
           {/* Ejes con flecha en la punta: hacia arriba y hacia la derecha */}
@@ -77,7 +77,7 @@ export function CalidadCosto() {
         <i className="cc-pt" data-cc="" />
         <span className="cc-pt-lbl" data-cc="">TECNO.BUILD</span>
       </div>
-      <span className="cc-ax cc-ax-x"><Txt>{t.axisX}</Txt></span>
+      <span className="cc-ax cc-ax-x" aria-hidden="true"><span><Txt>{t.xFrom}</Txt></span><span><Txt>{t.xTo}</Txt></span></span>
       </div>
     </figure>
   );

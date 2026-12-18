@@ -17,8 +17,9 @@
 .cc-lbl-c{top:calc(76% + 10px);color:var(--gris-osc)}
 /* Ejes: el vertical, de costado; el horizontal, abajo a la derecha. Sin cifras */
 .cc-ax{font-size:.9rem;line-height:1.3;color:var(--gris-osc)}
-.cc-ax-y{grid-column:1;grid-row:1;writing-mode:vertical-rl;transform:rotate(180deg);align-self:start;text-align:right}
-.cc-ax-x{grid-column:2;grid-row:2;justify-self:end;text-align:right}
+.cc-ax-y{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;padding-block:2px}
+.cc-ax-x{grid-column:2;grid-row:2;display:flex;justify-content:space-between;gap:16px}
+.cc-ax-x>span:last-child{text-align:right;color:var(--carbon);font-weight:600}
 /* El punto en el cruce, con una guía hasta el nombre */
 .cc-guide{position:absolute;left:var(--x);top:22%;width:1px;height:calc(var(--y) - 22% - 9px);background:var(--naranja)}
 .cc-pt{position:absolute;left:var(--x);top:var(--y);width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--naranja);box-shadow:0 0 0 6px var(--naranja-t22)}
