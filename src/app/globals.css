@@ -842,3 +842,10 @@ a.etg:hover{color:var(--naranja-osc)}
 @media (prefers-reduced-motion:reduce){.wa-float{transition:none}.wa-float.is-off,body:has(dialog[open]) .wa-float{transform:none}}
 @media (forced-colors:active){.wa-float{border:2px solid ButtonText}}
 @media print{.wa-float{display:none}}
+
+/* Red de seguridad de la entrada de cada cabecera (SiteMotion.tsx): GSAP arranca título, filo, bajada y botón ocultos y los
+   muestra en ~1,2 s. Si eso no llega a correr (pestaña o panel en segundo plano, que frenan requestAnimationFrame, o un error de JS),
+   a los 2 s esta animación de CSS los deja visibles igual: sus valores le ganan a los estilos en línea de GSAP. Cuando GSAP sí corre,
+   para ese momento ya terminó y los valores coinciden, así que no se nota. Sin JS o con «reducir movimiento» no hay nada oculto. */
+@keyframes cabeceraVisible{to{opacity:1;visibility:visible;transform:none}}
+html.anim :is(.sh-title,.page-title,.sh-line,.sh-lead,.page-lead,.sh-cta){animation:cabeceraVisible 0s 2s forwards}
