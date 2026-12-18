@@ -197,7 +197,7 @@ export const es = {
         { body: <>Nuestro equipo habla con la fábrica y está ahí, al servicio de tu pedido.</>, photo: '/fotos/taller-corte.jpg', alt: 'Corte de un perfil de ventana en un taller' },
         { body: <>Viajamos, analizamos y traemos muestras antes de decidir. <Prop>Visitamos fábricas de todo tipo, sobre todo de ventanas y barandas.</Prop></>, photo: '/fotos/taller-muestra.jpg', alt: 'Muestra de un marco de aluminio negro' },
         { body: <>Con tu pedido en firme, lo revisamos en Shenzhen, junto a <PdLink />. Verificamos materiales y embalaje, y volvemos a medir contra el plano.</>, photo: '/fotos/taller-marco.jpg', alt: 'Manos con la sección de un marco' },
-        { body: <>Recién cuando está en condiciones, sale hacia tu obra. <Prop>Viaja directo de la fábrica a la Argentina.</Prop></>, photo: '/fotos/logistica.jpg', alt: 'Puerto de contenedores con grúas' },
+        { body: <>Recién cuando está en condiciones, sale hacia tu obra. <Prop>Viaja directo de la fábrica a la Argentina.</Prop></>, photo: '/fotos/logistica-puerto.jpg', alt: 'Terminal de contenedores vista desde arriba' },
         { body: <>Contamos con los recursos para llevar el producto hasta tu obra, y nos adaptamos a lo que necesites. <Prop>Traemos un pequeño excedente para resolver problemas chicos durante la obra.</Prop></>, photo: '/fotos/obra-2.jpg', alt: 'Grúas de una obra al atardecer' },
         { body: 'Si la sumás, nos hacemos cargo de la instalación.', photo: '/fotos/baranda-escalera.jpg', alt: 'Baranda de vidrio en una escalera' },
       ],

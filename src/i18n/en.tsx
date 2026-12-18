@@ -188,7 +188,7 @@ export const en: Dict = {
         { body: prop('Our team talks to the factory and is there at the service of your order.'), photo: '/fotos/taller-corte.jpg', alt: 'Cutting a window profile in a workshop' },
         { body: prop('We travel, analyze and bring samples before deciding. We visit factories of every kind, mostly windows and railings.'), photo: '/fotos/taller-muestra.jpg', alt: 'Sample of a black aluminium frame' },
         { body: <Prop>Once your order is firm, we check it in Shenzhen, together with <PdLink />. We verify materials and packaging, and measure again against the plan.</Prop>, photo: '/fotos/taller-marco.jpg', alt: 'Hands holding a frame section' },
-        { body: prop('Only when it is in proper condition does it leave for your site. It travels straight from the factory to Argentina.'), photo: '/fotos/logistica.jpg', alt: 'Container port with cranes' },
+        { body: prop('Only when it is in proper condition does it leave for your site. It travels straight from the factory to Argentina.'), photo: '/fotos/logistica-puerto.jpg', alt: 'Container terminal seen from above' },
         { body: prop('We have the resources to take the product all the way to your site, and we adapt to what you need. We bring a small surplus to solve minor problems during the project.'), photo: '/fotos/obra-2.jpg', alt: 'Construction cranes at dusk' },
         { body: prop('If you add it, we take care of the installation.'), photo: '/fotos/baranda-escalera.jpg', alt: 'Glass railing on a staircase' },
       ],

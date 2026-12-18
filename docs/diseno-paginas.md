@@ -131,3 +131,7 @@ Todo en ES y EN.
 - Páginas nuevas construidas con marcadores: `/nosotros/`, `/que-hacemos/`, `/proyectos/` (y `/en/…`). Menú y pie con las 4 páginas; el botón «Agendá una reunión» apunta al cierre de la página (o al de la portada desde el catálogo y la cotización).
 - Foto pendiente en Proyectos: 4 marcadores por cliente. Foto pendiente en Equipo: avatares con iniciales.
 - Sin tocar el catálogo (solo cambia el menú y el botón del encabezado, que son compartidos).
+
+## Foto de logística de Unsplash (decisión del usuario, 18/12/2026)
+
+`public/fotos/logistica-puerto.jpg`: terminal de contenedores vista desde arriba, de Ali Mkumbwa (Unsplash License, https://unsplash.com/). Recortada a la parte izquierda de la foto, donde no se lee ningún nombre de naviera. Va en la etapa «Envío directo» de Qué hacemos, siempre con «Imagen ilustrativa» y sin texto que sugiera relación con ninguna naviera. El logo de Jofranja queda en el PNG de `public/clientes/jofranja.png` (su web no tiene SVG).
