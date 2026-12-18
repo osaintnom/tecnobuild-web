@@ -214,3 +214,16 @@ html[data-revision] .tone-dark .pend.prop{background:var(--naranja-t14)}
 }
 @media (max-width:700px){.quote{padding-block:32px 48px}}
 
+
+/* Mobile: un solo criterio para los botones (revisión mobile del 18/12/2026). Antes convivían cuatro: a todo el ancho, centrado
+   angosto, a la izquierda angosto y lado a lado según el largo del texto. Ahora, en todo cierre de bloque, cierre de página y en
+   el hero, el botón ocupa el ancho de la columna; el secundario va debajo (fantasma a todo el ancho, o el link centrado). */
+@media (max-width:560px){
+  .cta-row,.close-cta{flex-direction:column;align-items:stretch;gap:14px}
+  .cta-row>.btn,.close-cta>.btn,.cta-glow .btn-primary{flex:none;width:100%}
+  .cta-row>.btn-text{align-self:center}
+  .cc-head .cta-row,.close-cta{justify-self:stretch}
+  .sh-cta .btn{width:100%}
+}
+/* Mobile: la fachada del cierre, centrada debajo de los botones */
+@media (max-width:899px){.cf{justify-self:center;margin:8px auto 0}}
