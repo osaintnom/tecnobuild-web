@@ -21,6 +21,7 @@ import { Footer } from '@/components/Footer';
 import { ModelPreview } from '@/components/ModelPreview';
 import { FamilyActions } from '@/components/FamilyActions';
 import { JsonLd, siteNodes } from '@/components/StructuredData';
+import '@/sections/catalog.css';
 import './family.css';
 
 // Página propia de cada familia del catálogo, generada en el build: así buscadores y asistentes de IA

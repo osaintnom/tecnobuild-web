@@ -13,7 +13,7 @@ export function FamilyActions({ codigo }: { codigo: string }) {
   return (
     <div className="fam-actions">
       <button type="button" className="btn btn-primary" onClick={() => abrirFamilia(codigo, null, 'ficha')}>{t.configure}</button>
-      <Link className="btn btn-ghost" href={href('catalog')}>{t.toCatalog}</Link>
+      <Link className="btn btn-text" href={href('catalog')}>{t.toCatalog}</Link>
       {k > 0 && <p className="fam-in">{catalog.inQuote(k)}</p>}
     </div>
   );

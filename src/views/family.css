@@ -1,30 +1,35 @@
-/* Página de una familia del catálogo (src/views/FamilyPage.tsx). Reusa .pcard y .cat-cards del catálogo. */
+/* Página de una familia del catálogo (src/views/FamilyPage.tsx), con el estilo de Inicio y de la grilla del catálogo: rótulos en la letra
+   del cuerpo, foto sin marco, un solo estilo de botón y toques de 44 px. Reusa .pcard y .cat-cards (catalog.css) en «Otras familias». */
 .fam{padding-block:calc(var(--hdr) + clamp(28px,5vh,56px)) clamp(64px,10vh,112px)}
-.fam-crumbs{display:flex;flex-wrap:wrap;gap:6px 10px;margin-bottom:clamp(20px,4vh,36px);font:500 var(--mono-s)/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gris-osc)}
-.fam-crumbs a{color:var(--carbon);text-decoration:none;border-bottom:1.5px solid var(--naranja)}
+.fam-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;margin-bottom:clamp(16px,3vh,28px);font:500 .9rem/1.4 var(--body);color:var(--gris-osc)}
+.fam-crumbs a{display:inline-flex;align-items:center;min-height:44px;color:var(--carbon);text-decoration:underline;text-decoration-color:var(--naranja);text-decoration-thickness:2px;text-underline-offset:4px}
+.fam-crumbs a:focus-visible{outline:2px solid var(--naranja);outline-offset:3px}
 .fam-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:start}
-.fam-pv{display:grid;place-items:center;aspect-ratio:4/3;background:var(--hueso-2);border:1px solid var(--hueso-line)}
+.fam-pv{display:grid;place-items:center;aspect-ratio:4/3;background:var(--hueso-2);border-radius:2px}
+.fam-pv:has(img){background:#fff}
 /* La foto entra entera aunque sea vertical (renders de ventanas): no estira el recuadro */
 .fam-pv{position:relative;overflow:hidden}
 .fam-pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:3%}
 .fam-pv svg{width:68%;height:auto}
 .fam-info{display:grid;gap:16px;align-content:start}
-.fam-sub{margin:-4px 0 0;font:500 .82rem/1.4 var(--mono);letter-spacing:.04em;color:var(--gris-osc)}
+.fam-sub{margin:-4px 0 0;font:500 .95rem/1.4 var(--body);color:var(--gris-osc)}
+/* Rótulo de la categoría y título en la letra de Inicio, sin mayúsculas espaciadas */
+.fam-info .eyebrow{font:500 .9rem/1.3 var(--body);letter-spacing:0;text-transform:none;color:var(--gris-osc)}
 .fam-facts{display:grid;margin:8px 0 0;border-top:1px solid var(--hueso-line)}
 .fam-facts div{display:grid;grid-template-columns:minmax(110px,1fr) 2fr;gap:16px;padding:10px 0;border-bottom:1px solid var(--hueso-line)}
-.fam-facts dt{font:500 var(--mono-s)/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gris-osc)}
+.fam-facts dt{font:500 .88rem/1.5 var(--body);color:var(--gris-osc)}
 .fam-facts dd{margin:0;font-size:.95rem}
-.fam-price{margin:0;font:500 var(--mono-s)/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--naranja-osc)}
+.fam-price{margin:0;font:600 .95rem/1.4 var(--body);color:var(--naranja-osc)}
 .fam-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.fam-in{flex-basis:100%;margin:0;font:500 var(--mono-s)/1.5 var(--mono);color:var(--naranja-osc)}
+.fam-in{flex-basis:100%;margin:0;font:500 .9rem/1.5 var(--body);color:var(--naranja-osc)}
 .fam-models,.fam-rel{margin-top:clamp(48px,9vh,96px);display:grid;gap:14px}
-.fam-n{font:500 .8rem/1 var(--mono);color:var(--gris-osc);vertical-align:middle}
+.fam-n{font:500 .85rem/1 var(--body);color:var(--gris-osc);vertical-align:middle}
 .fam-note{margin:0;max-width:70ch;color:var(--gris-osc);font-size:.95rem}
-.fam-table{overflow-x:auto;border:1px solid var(--hueso-line)}
+.fam-table{overflow-x:auto;border-block:1px solid var(--hueso-line)}
 .fam-table table{width:100%;border-collapse:collapse;font-size:.9rem}
-.fam-table th{position:sticky;top:0;text-align:left;padding:10px 14px;background:var(--hueso-2);font:500 var(--mono-xs)/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gris-osc);white-space:nowrap}
+.fam-table th{position:sticky;top:0;text-align:left;padding:12px 14px;background:var(--hueso-2);font:600 .85rem/1.4 var(--body);color:var(--gris-osc);white-space:nowrap}
 .fam-table td{padding:9px 14px;border-top:1px solid var(--hueso-line);vertical-align:top}
-.fam-table td.mono{font-size:.82rem;white-space:nowrap}
+.fam-table td.mono{font:500 .85rem/1.5 var(--body);font-variant-numeric:tabular-nums;white-space:nowrap}
 .fam-rel .pcard{text-decoration:none;color:inherit}
 @media (max-width:820px){
   .fam-top{grid-template-columns:1fr}
@@ -35,6 +40,6 @@
   .fam-table tr{display:grid;gap:4px;padding:12px 2px;border-top:1px solid var(--hueso-line)}
   .fam-table td{display:grid;grid-template-columns:minmax(96px,1fr) 2fr;gap:12px;padding:0;border:0}
   .fam-table td:empty{display:none}
-  .fam-table td::before{content:attr(data-label);font:500 var(--mono-xs)/1.7 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gris-osc)}
+  .fam-table td::before{content:attr(data-label);font:500 .82rem/1.7 var(--body);color:var(--gris-osc)}
   .fam-table td.mono{white-space:normal}
 }

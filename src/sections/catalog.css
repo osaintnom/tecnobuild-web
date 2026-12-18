@@ -1,36 +1,36 @@
-/* Catálogo v2 (CatalogView.tsx): misma estética que Inicio. Una sola columna (sin el edificio), tarjetas con la foto a sangre,
+/* Catálogo v2 (CatalogView.tsx; las tarjetas también valen en «Otras familias» de la ficha, FamilyPage.tsx): misma estética que Inicio. Una sola columna (sin el edificio), tarjetas con la foto a sangre,
    rótulos en la letra del cuerpo (sin mayúsculas espaciadas ni monoespaciada) y el botón «Sumar a tu selección» en cada tarjeta.
    Pisa reglas viejas de globals.css; solo para la página del catálogo. */
-.catalog .cat-grid{grid-template-columns:minmax(0,1fr)}
-.catalog .cat-row.sin-ancho{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
-@media (max-width:700px){.catalog .cat-row.sin-ancho{grid-template-columns:minmax(0,1fr)}}
+:is(.catalog,.fam-rel) .cat-grid{grid-template-columns:minmax(0,1fr)}
+:is(.catalog,.fam-rel) .cat-row.sin-ancho{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+@media (max-width:700px){:is(.catalog,.fam-rel) .cat-row.sin-ancho{grid-template-columns:minmax(0,1fr)}}
 .cat-prueba{display:none}
 html[data-revision] .cat-prueba{display:inline-flex}
 
 /* Rótulos: letra del cuerpo, un paso más chica, en minúscula */
-.catalog .cat-sel span,.catalog .cat-search span{font:500 .82rem/1.2 var(--body);letter-spacing:0;text-transform:none;color:var(--gris-osc)}
-.catalog .cat-meta{font:400 .9rem/1.4 var(--body);letter-spacing:0}
-.catalog .cat-chip small{font:500 .78rem/1 var(--body)}
-.catalog .cat-pill{font:500 .82rem/1 var(--body)}
-.catalog .cat-color-name{font:500 .85rem/1 var(--body)}
+:is(.catalog,.fam-rel) .cat-sel span,:is(.catalog,.fam-rel) .cat-search span{font:500 .82rem/1.2 var(--body);letter-spacing:0;text-transform:none;color:var(--gris-osc)}
+:is(.catalog,.fam-rel) .cat-meta{font:400 .9rem/1.4 var(--body);letter-spacing:0}
+:is(.catalog,.fam-rel) .cat-chip small{font:500 .78rem/1 var(--body)}
+:is(.catalog,.fam-rel) .cat-pill{font:500 .82rem/1 var(--body)}
+:is(.catalog,.fam-rel) .cat-color-name{font:500 .85rem/1 var(--body)}
 
 /* Grilla: tres o cuatro por fila en desktop, dos en tablet, una en mobile angosto */
-.catalog .cat-cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(20px,2.4vw,32px) clamp(16px,2vw,24px)}
-.catalog .cat-cards>li{display:grid;grid-template-rows:1fr auto;gap:10px}
+:is(.catalog,.fam-rel) .cat-cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(20px,2.4vw,32px) clamp(16px,2vw,24px)}
+:is(.catalog,.fam-rel) .cat-cards>li{display:grid;grid-template-rows:1fr auto;gap:10px}
 
 /* Tarjeta: foto a sangre arriba, nombre en la letra de los títulos, código chico */
-.catalog .pcard{padding:0;border:0;background:none;gap:6px;box-shadow:none;text-decoration:none;color:var(--carbon)}
-.catalog .pcard:hover,.catalog .pcard:focus-visible{box-shadow:none}
-.catalog .pcard:focus-visible{outline:2px solid var(--naranja);outline-offset:4px}
-.catalog .pcard-pv{margin-bottom:8px;border-radius:2px;transition:transform .4s var(--ease)}
-.catalog .pcard-pv img{transition:transform .6s var(--ease)}
-.catalog .pcard:hover .pcard-pv img{transform:scale(1.04)}
-.catalog .pcard-k{font:500 .8rem/1.3 var(--body);letter-spacing:0;text-transform:none;color:var(--gris-osc)}
-.catalog .pcard-nm{font:600 1.12rem/1.2 var(--display);font-stretch:108%;letter-spacing:-.01em}
-.catalog .pcard:hover .pcard-nm{color:var(--naranja-osc)}
-.catalog .pcard-cd{font:400 .78rem/1.4 var(--body);color:var(--gris-osc)}
-.catalog .pcard-st{margin-top:2px;font:500 .85rem/1.4 var(--body);color:var(--gris-osc);text-decoration:underline;text-decoration-color:var(--naranja);text-underline-offset:3px}
-.catalog .pcard.in{background:none}
+:is(.catalog,.fam-rel) .pcard{padding:0;border:0;background:none;gap:6px;box-shadow:none;text-decoration:none;color:var(--carbon)}
+:is(.catalog,.fam-rel) .pcard:hover,:is(.catalog,.fam-rel) .pcard:focus-visible{box-shadow:none}
+:is(.catalog,.fam-rel) .pcard:focus-visible{outline:2px solid var(--naranja);outline-offset:4px}
+:is(.catalog,.fam-rel) .pcard-pv{margin-bottom:8px;border-radius:2px;transition:transform .4s var(--ease)}
+:is(.catalog,.fam-rel) .pcard-pv img{transition:transform .6s var(--ease)}
+:is(.catalog,.fam-rel) .pcard:hover .pcard-pv img{transform:scale(1.04)}
+:is(.catalog,.fam-rel) .pcard-k{font:500 .8rem/1.3 var(--body);letter-spacing:0;text-transform:none;color:var(--gris-osc)}
+:is(.catalog,.fam-rel) .pcard-nm{font:600 1.12rem/1.2 var(--display);font-stretch:108%;letter-spacing:-.01em}
+:is(.catalog,.fam-rel) .pcard:hover .pcard-nm{color:var(--naranja-osc)}
+:is(.catalog,.fam-rel) .pcard-cd{font:400 .78rem/1.4 var(--body);color:var(--gris-osc)}
+:is(.catalog,.fam-rel) .pcard-st{margin-top:2px;font:500 .85rem/1.4 var(--body);color:var(--gris-osc);text-decoration:underline;text-decoration-color:var(--naranja);text-underline-offset:3px}
+:is(.catalog,.fam-rel) .pcard.in{background:none}
 
 /* «Sumar a tu selección»: un clic; sumada, queda marcada en naranja (otro clic la quita) */
 .pcard-add{min-height:44px;padding:0 14px;border:1px solid var(--carbon);border-radius:2px;background:transparent;color:var(--carbon);font:600 .9rem/1 var(--body);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
@@ -39,20 +39,20 @@ html[data-revision] .cat-prueba{display:inline-flex}
 .pcard-add:active{transform:translateY(1px)}
 .pcard-add.on{border-color:var(--naranja);background:var(--naranja-t14);color:var(--naranja-osc)}
 .pcard-add.on::before{content:"✓ "}
-@media (prefers-reduced-motion:reduce){.catalog .pcard-pv img,.pcard-add{transition:none}.catalog .pcard:hover .pcard-pv img{transform:none}}
+@media (prefers-reduced-motion:reduce){:is(.catalog,.fam-rel) .pcard-pv img,.pcard-add{transition:none}:is(.catalog,.fam-rel) .pcard:hover .pcard-pv img{transform:none}}
 
 /* Destacado de la cabecera: rótulos en la letra del cuerpo */
-.catalog .feat .eyebrow{font:500 .85rem/1.2 var(--body);letter-spacing:0;text-transform:none}
-.catalog .feat-kind{font:500 .85rem/1.2 var(--body);letter-spacing:0;text-transform:none}
-.catalog .feat-code{font:500 .8rem/1.2 var(--body);letter-spacing:0}
-.catalog .feat-tab b{font:500 .8rem/1 var(--body)}
+:is(.catalog,.fam-rel) .feat .eyebrow{font:500 .85rem/1.2 var(--body);letter-spacing:0;text-transform:none}
+:is(.catalog,.fam-rel) .feat-kind{font:500 .85rem/1.2 var(--body);letter-spacing:0;text-transform:none}
+:is(.catalog,.fam-rel) .feat-code{font:500 .8rem/1.2 var(--body);letter-spacing:0}
+:is(.catalog,.fam-rel) .feat-tab b{font:500 .8rem/1 var(--body)}
 
 /* Mobile: dos tarjetas por fila (la mitad de scroll) y el botón en su versión corta («Sumar») */
 .add-short{display:none}
 @media (max-width:560px){
-  .catalog .cat-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
-  .catalog .pcard-nm{font-size:.98rem}
-  .catalog .pcard-sub,.catalog .pcard-sw{display:none}
+  :is(.catalog,.fam-rel) .cat-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+  :is(.catalog,.fam-rel) .pcard-nm{font-size:.98rem}
+  :is(.catalog,.fam-rel) .pcard-sub,:is(.catalog,.fam-rel) .pcard-sw{display:none}
   .add-full{display:none}
   .add-short{display:inline}
 }
