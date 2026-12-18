@@ -1,0 +1,50 @@
+/* De la fábrica a la obra (FabricaObra.tsx): fábrica, hilo naranja con las piezas que viajan, obra.
+   Desktop: en fila. Menos de 900 px: fábrica arriba, hilo vertical, obra abajo. Solo transform y opacity se animan;
+   sin JS o sin movimiento todo queda quieto y completo (CSS por defecto). */
+
+.sec-fo{padding-top:0}
+.sec-fo .fo{margin-top:0}
+.fo{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,1.5fr) minmax(0,1fr);align-items:center;gap:clamp(8px,1.6vw,24px);margin-top:clamp(36px,6vh,64px);padding:clamp(20px,3vw,40px);background:var(--carbon-2);border:1px solid var(--carbon-line)}
+.fo-end{margin:0;display:grid;gap:12px;justify-items:center;min-width:0}
+.fo-svg{display:block;width:100%;max-width:340px;height:auto;overflow:visible}
+.fo-place{margin:0;font-size:1rem;font-weight:600;color:var(--hueso);text-align:center}
+
+/* Dibujo: líneas finas hueso y gris, vidrio con un velo claro, lo que se mueve en naranja */
+.fo-svg path,.fo-svg rect,.fo-svg circle{vector-effect:non-scaling-stroke}
+.fo-ln{fill:none;stroke:var(--hueso);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.fo-thin{stroke:var(--gris-linea);stroke-width:1}
+.fo-ground{fill:none;stroke:var(--gris-linea);stroke-width:1}
+.fo-glass{fill:var(--hueso);fill-opacity:.12;stroke:none}
+.fo-humo circle{fill:none;stroke:var(--gris-claro);stroke-width:1;opacity:.55}
+.fo-pieza-in{fill:var(--naranja);fill-opacity:.7;stroke:none}
+.fo-belt{fill:none;stroke:var(--hueso);stroke-width:1.4}
+.fo-rodillos circle{fill:none;stroke:var(--gris-linea);stroke-width:1}
+.fo-panel{fill:var(--hueso);fill-opacity:.16;stroke:var(--naranja);stroke-width:1.4}
+.fo-cell{fill:var(--hueso);fill-opacity:.14;stroke:var(--hueso);stroke-width:.8;stroke-opacity:.6}
+.fo-rail{fill:none;stroke:var(--naranja);stroke-width:1.4;stroke-linecap:round}
+.fo-cable,.fo-hook{fill:none;stroke:var(--gris-claro);stroke-width:1}
+
+/* El hilo: línea naranja de 2 px con un remate en cada punta; las piezas van encima, en pastillas del color del fondo */
+.fo-thread{position:relative;height:48px;align-self:center}
+.fo-line{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--naranja)}
+.fo-line::before,.fo-line::after{content:"";position:absolute;top:50%;width:2px;height:16px;margin-top:-8px;background:var(--naranja)}
+.fo-line::before{left:0}
+.fo-line::after{right:0}
+.fo-chip{position:absolute;left:calc(var(--p) * 100%);top:50%;display:grid;place-items:center;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--carbon-2);border:1px solid var(--gris-linea);color:var(--hueso)}
+.fo-ico{display:block;width:24px;height:24px}
+
+@media (max-width:899px){
+  .fo{grid-template-columns:minmax(0,1fr);justify-items:center;gap:0;padding:24px 16px}
+  .fo-svg{max-width:240px}
+  .fo-thread{width:48px;height:clamp(200px,48vw,260px);margin-block:12px}
+  .fo-line{left:50%;right:auto;top:0;bottom:0;width:2px;height:auto;margin:0 0 0 -1px}
+  .fo-line::before,.fo-line::after{left:50%;top:auto;width:16px;height:2px;margin:0 0 0 -8px}
+  .fo-line::before{top:0}
+  .fo-line::after{bottom:0;right:auto}
+  .fo-chip{left:50%;top:calc(var(--p) * 100%)}
+  /* En vertical el hilo es más corto: una pieza de cada tipo (las primeras tres), repartidas parejo */
+  .fo-chip:nth-child(n+5){display:none}
+  .fo-chip:nth-child(2){--p:.17!important}
+  .fo-chip:nth-child(3){--p:.5!important}
+  .fo-chip:nth-child(4){--p:.83!important}
+}

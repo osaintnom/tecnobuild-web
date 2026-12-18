@@ -130,6 +130,8 @@ export const en: Dict = {
     route: {
       title: prop('From factory to site.'),
       lead: prop('Every order follows this route. We follow it stage by stage and keep you posted.'),
+      from: 'Hong Kong · Shenzhen',
+      to: 'Buenos Aires',
       signK: prop('Tracking'),
       sign: prop('You always know where your material is.'),
       notice: prop('Tracking'),

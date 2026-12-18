@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { Foto } from '@/components/Section';
 import { Txt } from '@/components/Txt';
 import { Recorrido } from './Recorrido';
+import { CtaReunion } from '@/components/CtaReunion';
+import { FabricaObra } from '@/components/flujo/FabricaObra';
 import { publicUrl } from '@/content/catalog';
 import { esPend } from '@/content/pendiente';
 import { useI18n } from '@/i18n/I18nProvider';
@@ -46,15 +48,19 @@ export function ArgColumn() {
 }
 
 /**
- * 3 · ¿Cómo lo hacen? Un solo bloque: el mapa con el hilo de Shenzhen a Buenos Aires, los 7 pasos en una fila y, debajo, China
- * (y Argentina, si hay texto). Un solo «Para saber más», hacia Qué hacemos.
+ * 3 · ¿Cómo lo hacen? «De la fábrica a tu obra» tiene las dos cosas (pedido del usuario, 18/12/2026): el recorrido fijado de
+ * 7 etapas (lo informativo) y, a continuación, el cuadro animado de la fábrica a la obra con lo que viaja entre las dos.
+ * Debajo, China (y la Argentina, si hay texto), un solo «Para saber más» hacia Qué hacemos y el llamado.
  */
 export function How() {
-  const { t: { home: { how: t, more } }, href } = useI18n();
+  const { t: { home: { how: t, route, more } }, href } = useI18n();
   const showArg = t.arg.some((a) => !esPend(a.title));
   return (
     <>
       <Recorrido />
+      <section className="sec sec-dark tone-dark sec-fo" data-tone="dark" aria-label={route.title}>
+        <div className="wrap"><FabricaObra /></div>
+      </section>
       <section className="sec sec-alt sec-duo" data-tone="light" aria-label={t.routeAria}>
         <div className="wrap">
           <div className={`duo${showArg ? '' : ' solo'}`}>
@@ -62,6 +68,7 @@ export function How() {
             {showArg && <ArgColumn />}
           </div>
           <p className="more"><Link className="link" href={href('what')}><Txt>{more.what}</Txt></Link></p>
+          <CtaReunion />
         </div>
       </section>
     </>

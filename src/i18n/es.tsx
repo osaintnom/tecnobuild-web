@@ -136,6 +136,9 @@ export const es = {
     route: {
       title: 'De la fábrica a tu obra.',
       lead: prop('Cada pedido hace este recorrido. Lo seguimos etapa por etapa y te mantenemos al tanto.'),
+      // Rótulos de la animación fábrica → obra (FabricaObra.tsx): solo lugares
+      from: 'Hong Kong · Shenzhen',
+      to: 'Buenos Aires',
       signK: prop('Seguimiento'),
       sign: prop('Sabés siempre dónde está tu material.'),
       notice: prop('Seguimiento'),
