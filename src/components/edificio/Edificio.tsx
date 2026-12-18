@@ -12,9 +12,16 @@ const paths = (ds: string[]) => ds.map((d, k) => <path d={d} key={k} />);
  * suelo en naranja, sombra. Portada lo anima por clases: .eg-lay (capa), .eg-ln / .eg-wn (solado y aberturas),
  * .eg-pc-* (piezas en naranja), .eg-dn (caras terminadas), .eg-glass y .eg-lit (aberturas oscuras y ventanas encendidas), .eg-shadow, .eg-ground, .eg-thread, .eg-lb (rótulo de piso).
  */
-export function Edificio() {
+/**
+ * `detalle`: el edificio terminado con más realismo (Qué hacemos): luz en las caras, vidrio con reflejo, parantes y travesaños en
+ * las aberturas y pasamanos en los balcones. Los colores salen de variables de edificio.css.
+ */
+export function Edificio({ detalle = false }: { detalle?: boolean }) {
   const { t: { home: { buildingAria }, building: tb } } = useI18n();
-  const gid = `eg-sombra-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
+  const gid = `eg-sombra-${uid}`;
+  const g = (n: string) => `eg-${n}-${uid}`;
+  const pinta = (n: string): React.CSSProperties | undefined => (detalle ? { fill: `url(#${g(n)})` } : undefined);
   const names = [tb.ground, ...Array.from({ length: LAYERS.length - 2 }, (_, k) => tb.floor(k + 1)), tb.roof];
 
   return (
@@ -25,6 +32,15 @@ export function Edificio() {
           <stop offset=".6" stopColor="#000" stopOpacity=".28" />
           <stop offset="1" stopColor="#000" stopOpacity="0" />
         </radialGradient>
+        {detalle && <>
+          <linearGradient id={g('l')} x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: 'var(--eg-l1)' }} /><stop offset="1" style={{ stopColor: 'var(--eg-l2)' }} /></linearGradient>
+          <linearGradient id={g('r')} x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: 'var(--eg-r1)' }} /><stop offset="1" style={{ stopColor: 'var(--eg-r2)' }} /></linearGradient>
+          <linearGradient id={g('v')} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" style={{ stopColor: 'var(--eg-v1)' }} /><stop offset=".45" style={{ stopColor: 'var(--eg-v2)' }} />
+            <stop offset=".55" style={{ stopColor: 'var(--eg-v3)' }} /><stop offset="1" style={{ stopColor: 'var(--eg-v1)' }} />
+          </linearGradient>
+          <linearGradient id={g('b')} x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: 'var(--eg-b1)' }} /><stop offset="1" style={{ stopColor: 'var(--eg-b2)' }} /></linearGradient>
+        </>}
       </defs>
       <g className="eg-all" transform={`translate(0 ${SHIFT})`}>
       <path className="eg-ground" d={ground} />
@@ -43,16 +59,18 @@ export function Edificio() {
             <path className="eg-dn eg-l eg-s" d={c.slab.l} />
             <path className="eg-dn eg-r eg-s" d={c.slab.r} />
             <path className="eg-dn eg-t" d={c.wall.t} />
-            <path className="eg-dn eg-l" d={c.wall.l} />
-            <path className="eg-dn eg-r" d={c.wall.r} />
+            <path className="eg-dn eg-l" d={c.wall.l} style={pinta('l')} />
+            <path className="eg-dn eg-r" d={c.wall.r} style={pinta('r')} />
             {c.core && <>
               <path className="eg-core eg-t" d={c.core.t} /><path className="eg-core eg-l" d={c.core.l} /><path className="eg-core eg-r" d={c.core.r} />
             </>}
             <g className="eg-ln">{paths(c.planks)}</g>
             {!roof && <g className="eg-wn">{paths(c.openings)}</g>}
-            {!roof && <g className="eg-glass">{paths(c.openings)}</g>}
-            {!roof && <g className="eg-lit">{paths(c.openings.filter((_, k) => (k + i) % 3 !== 0))}</g>}
-            {c.balcony.length > 0 && <g className="eg-bal">{paths([...c.balcony, ...c.glass])}</g>}
+            {!roof && <g className="eg-glass">{c.openings.map((d, k) => <path d={d} key={k} style={pinta('v')} />)}</g>}
+            {!roof && <g className="eg-lit">{paths(c.openings.filter((_, k) => (detalle ? (k + i) % 3 === 0 : (k + i) % 3 !== 0)))}</g>}
+            {c.balcony.length > 0 && <g className="eg-bal">{paths(c.balcony)}{c.glass.map((d, k) => <path d={d} key={`g${k}`} style={pinta('b')} />)}</g>}
+            {detalle && !roof && <g className="eg-det">{paths(c.mullions)}</g>}
+            {detalle && c.rails.length > 0 && <g className="eg-hand">{paths(c.rails)}</g>}
             {c.blocks.length > 0 && <g className="eg-bx">{paths(c.blocks)}</g>}
             {roof && <g className="eg-rl">{paths(c.rail)}</g>}
             {!roof && <g className="eg-pc eg-pc-w">{paths(c.openings)}</g>}

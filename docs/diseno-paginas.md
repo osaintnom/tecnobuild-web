@@ -169,3 +169,10 @@ Las 14 fotos aprobadas se usan una sola vez en todo el sitio (verificado leyendo
 - **Qué hacemos:** el mapa y la columna «Nuestro equipo está en China» (repetían Inicio y las etapas 3 a 5), el bloque «La instalación es opcional» (es la etapa 7) y la frase del excedente en la etapa 6 (queda en Argentina). Queda: las 7 etapas con su detalle y el bloque «En la Argentina».
 - **Inicio:** se sacaron las columnas China y Argentina del bloque 3 (pasaron a Qué hacemos); queda el mapa, los 7 pasos como títulos y el «Para saber más».
 - **Proyectos:** sin cambios de bloques; las fichas repiten el «qué trajimos» de Inicio y suman el texto de cada obra, que depende de datos del usuario.
+
+## Tanda del 18/12/2026, noche (pedidos del usuario vía Orquestador)
+- Inicio · bloque 2: el edificio resalta barandas, ventanas y mamparas junto a sus fotos; debajo, el carrusel «Del catálogo» del sitio publicado, solo vidrio y aluminio (TB-TK-BV02, TB-JY-LC06, TB-TK-MP02, TB-JY-LA03, TB-TK-FV02); «También traemos» queda en una línea de texto, sin fotos.
+- Inicio · bloque 3: el recorrido fijado «De la fábrica a tu obra» del sitio publicado, con las 7 etapas de Negocio (3a-bis) e íconos nuevos; debajo, el cuadro China / Argentina. Sin el mapa y sin el tramo «Llegamos a tu obra» (repetía la etapa 7).
+- Cierre (todas las páginas): la fachada en líneas con el hilo naranja hacia el botón (rama rediseno), «Hablemos de tu obra.», «Agendá una reunión» y «Ver catálogo»; debajo, el formulario sin título repetido.
+- Qué hacemos: la animación de construcción del tramo «Lo que ofrecemos» de rediseno (localhost:3120), con las etapas de Negocio; el edificio termina con detalle (luz en las caras, vidrio con reflejo, parantes y pasamanos).
+- Fotos sin usar por ahora: `ambiente-blanco`, `bacha-grifo`, `bacha-bano` (fuera del foco vidrio y aluminio) y `taller-marco`.

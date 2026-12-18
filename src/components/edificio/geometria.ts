@@ -40,6 +40,21 @@ const faces = (z0: number, z1: number, e = 0, x0 = -e, x1 = W + e, y0 = -e, y1 =
 const rectL = (x0: number, x1: number, y: number, z0: number, z1: number) => poly([iso(x0, y, z0), iso(x1, y, z0), iso(x1, y, z1), iso(x0, y, z1)]);
 const rectR = (x: number, y0: number, y1: number, z0: number, z1: number) => poly([iso(x, y0, z0), iso(x, y1, z0), iso(x, y1, z1), iso(x, y0, z1)]);
 
+/** Parante y travesaño de una abertura (detalle del edificio terminado): sobre la fachada izquierda (y = D) o la derecha (x = W). */
+const mullL = (x0: number, x1: number, z0: number, z1: number) => {
+  const xm = (x0 + x1) / 2, zt = z0 + (z1 - z0) * 0.72;
+  return line(iso(xm, D, z0), iso(xm, D, z1)) + line(iso(x0, D, zt), iso(x1, D, zt));
+};
+const mullR = (y0: number, y1: number, z0: number, z1: number) => {
+  const ym = (y0 + y1) / 2, zt = z0 + (z1 - z0) * 0.72;
+  return line(iso(W, ym, z0), iso(W, ym, z1)) + line(iso(W, y0, zt), iso(W, y1, zt));
+};
+type Abertura = [cara: 'L' | 'R', a: number, b: number, z0: number, z1: number];
+const abrir = (ab: Abertura[]) => ({
+  openings: ab.map(([c, a, b, z0, z1]) => (c === 'L' ? rectL(a, b, D, z0, z1) : rectR(W, a, b, z0, z1))),
+  mullions: ab.map(([c, a, b, z0, z1]) => (c === 'L' ? mullL(a, b, z0, z1) : mullR(a, b, z0, z1))),
+});
+
 const BAL = { x0: 1.1, x1: 2.9, d: 0.75 }; // balcón sobre la fachada izquierda
 const COCINA = [0.8, 2.4, 2.1, 2.85], BANO = [2.8, 3.7, 1.6, 2.85];
 
@@ -53,6 +68,8 @@ export function capa(i: number) {
     wall: faces(zw, z1),
     planks: [0.75, 1.5, 2.25].map((y) => line(iso(0, y, z1), iso(W, y, z1))),
     openings: [] as string[],
+    mullions: [] as string[],
+    rails: [] as string[],
     balcony: [] as string[],
     glass: [] as string[],
     blocks: [] as string[],
@@ -61,16 +78,16 @@ export function capa(i: number) {
     label: (() => { const [x, y] = iso(0, D, z0 + (kind === 'roof' ? 12 : h / 2)); return { x, y }; })(),
   };
   if (kind === 'pb') {
-    out.openings = [
-      rectL(0.25, 1.75, D, z0 + 4, z0 + 22), rectL(2.25, 3.75, D, z0 + 4, z0 + 22),
-      rectR(W, 0.4, 1.4, z0 + 3, z0 + 22), rectR(W, 1.8, 2.7, z0 + 9, z0 + 22),
-    ];
+    Object.assign(out, abrir([
+      ['L', 0.25, 1.75, z0 + 4, z0 + 22], ['L', 2.25, 3.75, z0 + 4, z0 + 22],
+      ['R', 0.4, 1.4, z0 + 3, z0 + 22], ['R', 1.8, 2.7, z0 + 9, z0 + 22],
+    ]));
   } else if (kind === 'fl') {
     const a = z0 + 5, b = z0 + 15;
-    out.openings = [
-      rectL(0.2, 0.9, D, a, b), rectL(3.1, 3.8, D, a, b), rectL(1.4, 2.6, D, z0 + 3, b),
-      rectR(W, 0.3, 1.1, a, b), rectR(W, 1.9, 2.7, a, b),
-    ];
+    Object.assign(out, abrir([
+      ['L', 0.2, 0.9, a, b], ['L', 3.1, 3.8, a, b], ['L', 1.4, 2.6, z0 + 3, b],
+      ['R', 0.3, 1.1, a, b], ['R', 1.9, 2.7, a, b],
+    ]));
     const zs = z0 + 2, zr = zs + 7;
     out.balcony = [
       poly([iso(BAL.x0, D, zs), iso(BAL.x1, D, zs), iso(BAL.x1, D + BAL.d, zs), iso(BAL.x0, D + BAL.d, zs)]),
@@ -78,6 +95,7 @@ export function capa(i: number) {
       rectR(BAL.x1, D, D + BAL.d, z0, zs),
     ];
     out.glass = [rectL(BAL.x0, BAL.x1, D + BAL.d, zs, zr), rectR(BAL.x1, D, D + BAL.d, zs, zr)];
+    out.rails = [line(iso(BAL.x0, D + BAL.d, zr), iso(BAL.x1, D + BAL.d, zr)) + line(iso(BAL.x1, D, zr), iso(BAL.x1, D + BAL.d, zr))];
     const bl = i % 2 ? COCINA : BANO;
     out.blocks = (() => {
       const [x0, x1, y0, y1] = bl, z = z1, hh = 5;
