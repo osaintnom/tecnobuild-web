@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Section, Foto } from '@/components/Section';
 import { Txt } from '@/components/Txt';
 import { Edificio } from '@/components/edificio/Edificio';
+import { ProductStrip } from '@/components/ProductStrip';
 import { publicUrl } from '@/content/catalog';
 import { MQ_ANIM } from '@/lib/motion';
 import { useI18n } from '@/i18n/I18nProvider';
@@ -17,7 +18,7 @@ const ORDEN = ['barandas', 'ventanas', 'mamparas'] as const;
 /**
  * 2 · ¿Qué traen? El edificio acompaña a barandas, ventanas y mamparas: va resaltando una por vez (cada 2,6 s, solo mientras
  * se ve y con movimiento), y el mouse elige. Sin movimiento queda con las tres a media intensidad. Sin rótulos en el dibujo.
- * Debajo, lo demás que traemos (lista abierta).
+ * Debajo, el carrusel «Del catálogo» del sitio publicado (solo vidrio y aluminio) y una línea para lo demás que traemos.
  */
 export function Products() {
   const { t: { home: { products: t, illustrative, buildingAria } } } = useI18n();
@@ -56,18 +57,8 @@ export function Products() {
           ))}
         </ul>
       </div>
-      <div className="also">
-        <p className="also-k"><Txt>{t.alsoK}</Txt></p>
-        <ul className="also-tiles">
-          {t.also.map((a) => (
-            <li key={a.name}>
-              <img src={publicUrl(a.photo)} alt={a.alt} loading="lazy" decoding="async" style={{ objectPosition: a.pos, transformOrigin: a.pos, transform: `scale(${a.zoom})` }} />
-              <span>{a.name}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="also-more"><Txt>{t.alsoMore}</Txt> <span className="also-tag">{illustrative}</span></p>
-      </div>
+      <ProductStrip />
+      <p className="also-line"><Txt>{t.alsoMore}</Txt></p>
     </Section>
   );
 }

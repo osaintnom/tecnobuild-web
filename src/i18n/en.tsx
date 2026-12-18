@@ -95,7 +95,7 @@ export const en: Dict = {
         { name: 'Kitchens', photo: '/fotos/bacha-grifo.jpg', pos: 'center 40%', zoom: 1, alt: 'Black tap and sink on a marble countertop' },
         { name: 'Bathrooms', photo: '/fotos/bacha-bano.jpg', pos: 'center 55%', zoom: 1, alt: 'Black bathroom sink with a bronze tap' },
       ],
-      alsoMore: prop("If you need another fit-out, we'll find it."),
+      alsoMore: prop('If you need another fit-out, we bring it too.'),
     },
     how: {
       title: prop('From order to site.'),
@@ -123,6 +123,22 @@ export const en: Dict = {
       photoArg: 'Container port with cranes',
       map: { aria: 'Map: from Shenzhen to Buenos Aires, the route of your order', listAria: 'Places on the route', roles: { 'Hong Kong': 'Factory sourcing', Shenzhen: 'Validation with Perfect Display', 'Buenos Aires': 'Sales and installation · Greater Buenos Aires' } },
       photoRoute: 'Container port with cranes',
+    },
+    route: {
+      title: prop('From factory to site.'),
+      lead: prop('Every order follows this route. We follow it stage by stage and keep you posted.'),
+      signK: prop('Tracking'),
+      sign: prop('You always know where your material is.'),
+      notice: prop('Tracking'),
+      stops: [
+        { place: pend('EN: lugar'), coord: '', title: prop('Meeting.'), body: prop('You tell us what your project needs.'), estado: prop('Meeting held') },
+        { place: pend('EN: lugar'), coord: '', title: prop('Quote.'), body: prop('After the meeting, we send you the quote.'), estado: prop('Quote sent') },
+        { place: 'Hong Kong', coord: 'China', title: prop('Factory and samples.'), body: prop('We find the factory, visit it and test samples before deciding.'), estado: prop('Samples approved') },
+        { place: 'Shenzhen', coord: 'China', title: prop('Validation.'), body: <Prop>Once your order is firm, we check it together with <PdLink />.</Prop>, estado: prop('Validated') },
+        { place: 'In transit', coord: 'Sea', title: prop('Shipping by sea.'), body: prop('It leaves only when it is in proper condition. We follow the shipment throughout the journey.'), estado: prop('In transit') },
+        { place: 'Buenos Aires', coord: '', title: prop('Dispatch and delivery.'), body: prop('We handle the import and dispatch, and take it to your site.'), estado: prop('Dispatched') },
+        { place: 'Your site', coord: 'Greater Buenos Aires', title: prop('Installation, if you add it.'), body: prop('We take care of the installation.'), estado: prop('Optional') },
+      ],
     },
     trust: {
       title: prop('From technology to the building site.'),

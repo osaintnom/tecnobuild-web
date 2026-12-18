@@ -8,6 +8,7 @@ import { Products } from '@/sections/home/Products';
 import { How } from '@/sections/home/How';
 import { Trust } from '@/sections/home/Trust';
 import { Contact } from '@/sections/Contact';
+import { Closing } from '@/sections/home/Closing';
 import '@/sections/home/home.css';
 
 export const homeMetadata = (locale: Locale): Metadata => {
@@ -23,7 +24,8 @@ export function HomePage({ locale }: { locale: Locale }) {
       <Products />
       <How />
       <Trust />
-      <Contact />
+      <Closing />
+      <Contact bare />
     </PageShell>
   );
 }

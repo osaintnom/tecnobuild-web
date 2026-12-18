@@ -21,20 +21,23 @@ import { familyPath } from '@/i18n/config';
  */
 // `foto`: foto propia de la franja en public/portada/<foto>.jpg (720px) y <foto>-1600.jpg, en vez de la de la familia.
 // Barandas: la foto de mayor resolución del PDF de barandas (la de la familia es chica y borrosa).
+// Solo vidrio y aluminio (foco de TECNO.BUILD, pedido del usuario 18/12/2026): barandas, aberturas de aluminio, mamparas y aleros de vidrio.
+// Nada de bachas, cocinas ni herrajes de cocina en la portada.
 const ITEMS: { codigo: string; fit?: 'contain'; pos?: string; label?: 'stripRail'; foto?: string }[] = [
-  { codigo: 'TB-HN-DE02' },
-  { codigo: 'TB-TK-MP02', pos: '62% 50%' },
   { codigo: 'TB-TK-BV02', label: 'stripRail', foto: 'barandas' },
-  { codigo: 'TB-HN-VE01' },
-  // La bacha va última: su foto es la más floja.
-  { codigo: 'TB-GR-BE01', fit: 'contain' },
+  { codigo: 'TB-JY-LC06', fit: 'contain' },
+  { codigo: 'TB-TK-MP02', pos: '62% 50%' },
+  { codigo: 'TB-JY-LA03', fit: 'contain' },
+  { codigo: 'TB-TK-FV02', fit: 'contain' },
 ];
+/** Familias con foto chica propia en public/portada/<codigo>.jpg; las demás usan la foto del catálogo en los dos tamaños. */
+const PORTADA = new Set(['TB-TK-MP02']);
 const SECONDS = 5;
-const src = (codigo: string, foto?: string) => ({
-  src: publicUrl(`/portada/${foto ?? codigo}.jpg`),
-  srcSet: `${publicUrl(`/portada/${foto ?? codigo}.jpg`)} 720w, ${publicUrl(foto ? `/portada/${foto}-1600.jpg` : `/catalogo/fotos/${codigo}/principal.jpg`)} ${foto ? 1600 : 1200}w`,
-  sizes: '(min-width: 901px) 60vw, 42vw',
-});
+const src = (codigo: string, foto?: string) => {
+  const chica = foto || PORTADA.has(codigo) ? `/portada/${foto ?? codigo}.jpg` : `/catalogo/fotos/${codigo}/principal.jpg`;
+  const grande = foto ? `/portada/${foto}-1600.jpg` : `/catalogo/fotos/${codigo}/principal.jpg`;
+  return { src: publicUrl(chica), srcSet: `${publicUrl(chica)} 720w, ${publicUrl(grande)} ${foto ? 1600 : 1200}w`, sizes: '(min-width: 901px) 60vw, 42vw' };
+};
 
 export function ProductStrip() {
   const { t: { hero: t }, href, cat: ct, locale } = useI18n();

@@ -10,7 +10,7 @@ import { useSelection } from '@/state/selection';
 import { useI18n } from '@/i18n/I18nProvider';
 
 /** Contacto de quiénes somos: una consulta corta. La cotización detallada se arma en el catálogo. Se envía con lib/forms. */
-export function Contact() {
+export function Contact({ bare = false }: { bare?: boolean }) {
   const { showToast } = useSelection();
   const { t: { contact: t, forms: f, common, home: { meeting } }, locale } = useI18n();
   const formRef = useRef<HTMLFormElement>(null);
@@ -54,7 +54,8 @@ export function Contact() {
     <section className="quote tone-dark" id="reunion" data-tone="dark">
       <div className="wrap q-grid">
         <div className="q-side">
-          <h2 className="h2 rv"><Txt>{meeting.title}</Txt></h2>
+          {/* Después del cierre (bare) el título ya está arriba: acá va solo la bajada */}
+          {!bare && <h2 className="h2 rv"><Txt>{meeting.title}</Txt></h2>}
           <p className="lead"><Txt>{meeting.lead}</Txt></p>
           <div className="q-alt">
             <span>{f.preferWrite}</span>

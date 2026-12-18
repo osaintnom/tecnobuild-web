@@ -97,7 +97,7 @@ export const es = {
         { name: 'Baños', photo: '/fotos/bacha-bano.jpg', pos: 'center 55%', zoom: 1, alt: 'Bacha de baño negra con grifería de bronce' },
       ],
       // Lista abierta (decisión del usuario, 18/12/2026): se suma la línea propuesta por Negocio.
-      alsoMore: prop('Si necesitás otra terminación, la buscamos.'),
+      alsoMore: prop('Si necesitás otra terminación, también la traemos.'),
     },
     // 3 · ¿Cómo lo hacen? Los 7 pasos y la bajada son propuesta; el recorrido de China está aprobado (18/12/2026).
     how: {
@@ -127,6 +127,23 @@ export const es = {
       photoArg: 'Puerto de contenedores con grúas',
       map: { aria: 'Mapa: de Shenzhen a Buenos Aires, el recorrido de tu pedido', listAria: 'Lugares del recorrido', roles: { 'Hong Kong': 'Búsqueda de fábricas', Shenzhen: 'Validación con Perfect Display', 'Buenos Aires': 'Venta e instalación · AMBA' } },
       photoRoute: 'Puerto de contenedores con grúas',
+    },
+    // Bloque 3 · recorrido fijado (docs/textos-portada.md, 3a-bis). Todo propuesta; el lugar de reunión y cotización, sin confirmar.
+    route: {
+      title: prop('De la fábrica a tu obra.'),
+      lead: prop('Cada pedido hace este recorrido. Lo seguimos etapa por etapa y te mantenemos al tanto.'),
+      signK: prop('Seguimiento'),
+      sign: prop('Sabés siempre dónde está tu material.'),
+      notice: prop('Seguimiento'),
+      stops: [
+        { place: pend('lugar (sin confirmar)'), coord: '', title: prop('Reunión.'), body: prop('Nos contás qué necesitás para tu obra.'), estado: prop('Reunión hecha') },
+        { place: pend('lugar (sin confirmar)'), coord: '', title: prop('Cotización.'), body: prop('Después de la reunión, te pasamos la cotización.'), estado: prop('Cotización enviada') },
+        { place: 'Hong Kong', coord: 'China', title: prop('Fábrica y muestras.'), body: prop('Buscamos la fábrica, la visitamos y probamos muestras antes de decidir.'), estado: prop('Muestras aprobadas') },
+        { place: 'Shenzhen', coord: 'China', title: prop('Validación.'), body: <Prop>Con tu pedido en firme, lo revisamos junto a <PdLink />.</Prop>, estado: prop('Validado') },
+        { place: 'En tránsito', coord: 'Mar', title: prop('Envío por mar.'), body: prop('Sale recién cuando está en condiciones. Seguimos el envío durante todo el viaje.'), estado: prop('En tránsito') },
+        { place: 'Buenos Aires', coord: '', title: prop('Despacho y entrega.'), body: prop('Nos ocupamos de la importación y el despacho, y lo llevamos hasta tu obra.'), estado: prop('Despachado') },
+        { place: 'Tu obra', coord: 'AMBA', title: prop('Instalación, si la sumás.'), body: prop('Nos hacemos cargo de la instalación.'), estado: prop('Opcional') },
+      ],
     },
     // 4 · ¿Por qué confiar?
     trust: {

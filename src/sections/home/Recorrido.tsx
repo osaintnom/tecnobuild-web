@@ -1,0 +1,92 @@
+'use client';
+import { useRef } from 'react';
+import { ScrollTrigger, useGSAP, gsap, MQ_PIN, MQ_ANIM, clamp } from '@/lib/motion';
+import { useI18n } from '@/i18n/I18nProvider';
+import { Txt } from '@/components/Txt';
+import { StageIcon } from '@/components/StageIcon';
+import { useAutoCarousel } from '@/lib/carousel';
+
+/**
+ * Bloque 3 · «De la fábrica a tu obra» (traído del sitio publicado, pedido del usuario): sección fijada en desktop donde la
+ * línea avanza etapa por etapa con ícono, lugar, título y estado. Las 7 etapas son las de Negocio (docs/textos-portada.md,
+ * 3a-bis). Mobile o «reducir movimiento»: fila que se desliza, todas encendidas. Sin el tramo «Llegamos a tu obra» (repetía la etapa 7).
+ */
+export function Recorrido() {
+  const scope = useRef<HTMLDivElement>(null);
+  const { t: { home: { route: t } } } = useI18n();
+  const STOPS = t.stops.map((s, i) => ({ ...s, n: String(i + 1).padStart(2, '0') }));
+  const row = useRef<HTMLDivElement>(null);
+  const loop = useAutoCarousel(row, 700, 5);
+
+  useGSAP(() => {
+    const root = scope.current!;
+    const origin = root.querySelector<HTMLElement>('.origin')!;
+    const track = root.querySelector<HTMLElement>('.origin-track')!;
+    const oStops = root.querySelector<HTMLElement>('.o-stops')!;
+    const fill = root.querySelector<HTMLElement>('.route-fill')!;
+    const stops = [...root.querySelectorAll<HTMLElement>('.o-stop')];
+    const mm = gsap.matchMedia();
+
+    // Desktop: el recorrido avanza en horizontal mientras la sección queda fijada.
+    mm.add(MQ_PIN, () => {
+      const update = (progress: number) => {
+        const vw = document.documentElement.clientWidth;
+        const tx = -progress * Math.max(0, track.scrollWidth - vw);
+        track.style.transform = `translate3d(${tx}px,0,0)`;
+        // La línea va al 60 % de la pantalla, pero se asegura de llegar a la última parada
+        // al 85 % del tramo: en pantallas anchas la última parada queda más a la derecha que ese 60 %.
+        const last = stops[stops.length - 1];
+        const lastDot = oStops.offsetLeft + last.offsetLeft + 40;
+        const w = Math.min(track.scrollWidth, Math.max(-tx + vw * 0.6, clamp(progress / 0.85) * (lastDot + 24)));
+        fill.style.width = `${w}px`;
+        stops.forEach((s) => s.classList.toggle('on', oStops.offsetLeft + s.offsetLeft + 40 <= w));
+      };
+      const st = ScrollTrigger.create({
+        trigger: origin,
+        start: 'top top',
+        end: 'bottom bottom',
+        invalidateOnRefresh: true,
+        onUpdate: ({ progress }) => update(progress),
+        onRefresh: ({ progress }) => update(progress),
+      });
+      return () => { st.kill(); track.style.transform = ''; fill.style.width = ''; };
+    });
+    // Mobile o sin movimiento: lista vertical con todas las paradas encendidas.
+    mm.add(`not all and ${MQ_PIN}`, () => { stops.forEach((s) => s.classList.add('on')); });
+
+  }, { scope });
+
+  return (
+    <div ref={scope}>
+      <section className="pin origin tone-dark" id="como" data-tone="dark" style={{ '--pin-h': '300vh' } as React.CSSProperties}>
+        <div className="pin-stick">
+          <div className="origin-track">
+            <div className="o-intro">
+              <h2 className="h2"><Txt>{t.title}</Txt></h2>
+              <p className="lead"><Txt>{t.lead}</Txt></p>
+              <p className="o-sign"><b><Txt>{t.signK}</Txt></b><Txt>{t.sign}</Txt></p>
+            </div>
+            <div className="o-stops" ref={row}>
+              <div className="route" aria-hidden="true"><div className="route-fill" /></div>
+              {(loop ? [...STOPS, ...STOPS] : STOPS).map((s, j) => {
+                const i = j % STOPS.length;
+                const copy = j >= STOPS.length;
+                return (
+                <article className={copy ? 'o-stop on' : 'o-stop'} key={j} data-slide={i} aria-hidden={copy || undefined}>
+                  <span className="o-dot" aria-hidden="true" />
+                  <StageIcon i={i} />
+                  <p className="coord"><b>{s.n}</b> &nbsp;<Txt>{s.place}</Txt>{s.coord && <> &nbsp;·&nbsp; {s.coord}</>}</p>
+                  <h3 className="h3"><Txt>{s.title}</Txt></h3>
+                  <p><Txt>{s.body}</Txt></p>
+                  <p className="o-state"><i aria-hidden="true" /><span><Txt>{t.notice}</Txt> · <b><Txt>{s.estado}</Txt></b></span></p>
+                </article>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  );
+}

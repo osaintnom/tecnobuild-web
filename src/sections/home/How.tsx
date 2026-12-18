@@ -1,8 +1,8 @@
 'use client';
 import Link from 'next/link';
-import { Section, Foto } from '@/components/Section';
+import { Foto } from '@/components/Section';
 import { Txt } from '@/components/Txt';
-import { Mapa } from '@/components/mapa/Mapa';
+import { Recorrido } from './Recorrido';
 import { publicUrl } from '@/content/catalog';
 import { esPend } from '@/content/pendiente';
 import { useI18n } from '@/i18n/I18nProvider';
@@ -53,21 +53,17 @@ export function How() {
   const { t: { home: { how: t, more } }, href } = useI18n();
   const showArg = t.arg.some((a) => !esPend(a.title));
   return (
-    <Section id="como" tone="alt" title={t.title} lead={t.lead}>
-      <div className="panel-mapa"><Mapa roles={t.map.roles} aria={t.map.aria} listAria={t.map.listAria} /></div>
-      <ol className="pasos" aria-label={t.routeAria}>
-        {t.steps.map((p, i) => (
-          <li key={i}>
-            <span className="pasos-n">{String(i + 1).padStart(2, '0')}</span>
-            <span className="pasos-t"><Txt>{p}</Txt></span>
-          </li>
-        ))}
-      </ol>
-      <div className={`duo${showArg ? '' : ' solo'}`}>
-        <ChinaColumn />
-        {showArg && <ArgColumn />}
-      </div>
-      <p className="more"><Link className="link" href={href('what')}><Txt>{more.what}</Txt></Link></p>
-    </Section>
+    <>
+      <Recorrido />
+      <section className="sec sec-alt sec-duo" data-tone="light" aria-label={t.routeAria}>
+        <div className="wrap">
+          <div className={`duo${showArg ? '' : ' solo'}`}>
+            <ChinaColumn />
+            {showArg && <ArgColumn />}
+          </div>
+          <p className="more"><Link className="link" href={href('what')}><Txt>{more.what}</Txt></Link></p>
+        </div>
+      </section>
+    </>
   );
 }

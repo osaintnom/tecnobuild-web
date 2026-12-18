@@ -4,6 +4,7 @@ import { es } from '@/i18n/es';
 import { en } from '@/i18n/en';
 import { PageShell } from '@/components/PageShell';
 import { Contact } from '@/sections/Contact';
+import { Closing } from '@/sections/home/Closing';
 import { AboutBody } from '@/sections/pages/About';
 import { WhatBody } from '@/sections/pages/What';
 import { ProjectsBody } from '@/sections/pages/Projects';
@@ -25,7 +26,8 @@ export function InnerPage({ locale, page }: { locale: Locale; page: Inner }) {
   return (
     <PageShell locale={locale} page={page}>
       <Body />
-      <Contact />
+      <Closing />
+      <Contact bare />
     </PageShell>
   );
 }
