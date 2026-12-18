@@ -183,3 +183,8 @@ Las 14 fotos aprobadas se usan una sola vez en todo el sitio (verificado leyendo
 - Fuente: Pexels, «Aerial view of city construction site at dusk», https://www.pexels.com/video/aerial-view-of-city-construction-site-at-dusk-29014087/ (licencia Pexels: uso comercial sin atribución). Elegido y aprobado por el usuario. El original 4K quedó fuera del repo.
 - Cómo se muestra: el póster va siempre como imagen de fondo; el video corre encima solo desde 701 px y sin «reducir movimiento» (en mobile, solo el póster, por los datos). Se pausa fuera de pantalla. El último cuadro no empalma con el primero (el dron sube), así que al final de cada vuelta el video se funde 0,6 s con el póster (que es el primer cuadro) y recién ahí vuelve a empezar.
 - La foto que tenía el hero (`obra-1.jpg`) pasó a la etapa 01 Reunión de Qué hacemos; no se repite en otro lugar.
+
+## Foto de «Por qué nació TECNO.BUILD» (Nosotros, 18/12/2026)
+
+- `public/fotos/taller-perfil.jpg` (1000×1500, 200 KB): operario taladrando un perfil de aluminio. Fuente: Pexels 9729572 (Francesca Cinel), https://www.pexels.com/photo/9729572/, de las aprobadas en `fotos-ilustrativas/` (fuera del repo). La marca de la prensa naranja está fuera de foco y no se lee. No se usa en otro lugar del sitio.
+- Fotos aprobadas que siguen libres: `escalera-sebastian-schuster-unsplash` (baranda de escalera) y las de cocinas y bachas (fuera del foco vidrio y aluminio).

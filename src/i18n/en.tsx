@@ -187,6 +187,13 @@ export const en: Dict = {
         { year: '2026', name: '', url: '', logo: '', title: prop('TECNO.BUILD begins.'), body: 'We open a new branch, for building fit-out.' },
       ],
       timelineFigures: pend('EN: cifras (sin confirmar)'),
+      whyTitle: prop('Why TECNO.BUILD was born.'),
+      why: [
+        { title: prop('The opportunity.'), body: prop('China has advanced in quality, aesthetics and simplicity in fit-out. Today it offers a better balance between quality and cost to raise the level of a real-estate project.') },
+        { title: prop('The doubt.'), body: prop("Importing from China raises doubts when you don't know where or how to look. We do.") },
+        { title: prop('How we solve it.'), body: prop('We find the factory, validate the product and follow every order to your site. We put what we know at your service.') },
+      ],
+      whyAlt: 'Worker drilling an aluminium profile in a workshop',
       groupTitle: prop('The group'),
       group: [
         { name: <EtgLink />, body: prop('A group importing from China since 2004.') },

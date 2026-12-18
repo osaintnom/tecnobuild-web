@@ -43,6 +43,24 @@ export function AboutBody() {
         <p className="tl-cifras"><Txt>{t.timelineFigures}</Txt></p>
       </Section>
 
+      {/* Por qué nació TECNO.BUILD (pedido del usuario, 18/12/2026): texto a un lado y foto al otro, a todo el ancho */}
+      <section className="why tone-dark" id="por-que" data-tone="dark">
+        <div className="why-tx">
+          <h2 className="h2"><Txt>{t.whyTitle}</Txt></h2>
+          <ol className="why-list">
+            {t.why.map((w, i) => (
+              <li key={i}>
+                <h3 className="h3"><Txt>{w.title}</Txt></h3>
+                <p><Txt>{w.body}</Txt></p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="why-ph">
+          <img src={publicUrl('/fotos/taller-perfil.jpg')} alt={t.whyAlt} loading="lazy" decoding="async" />
+        </div>
+      </section>
+
       <Section id="equipo" title={t.teamTitle} lead={t.teamLead} split>
         <ul className="team">
           {t.team.map((p) => (

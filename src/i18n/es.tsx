@@ -205,6 +205,15 @@ export const es = {
       ],
       // Lugar reservado para cifras (cuánto se vendió e importó): sin confirmar, no se publica (solo se ve con ?revision=1)
       timelineFigures: pend('cifras: cuánto se vendió e importó (sin confirmar)'),
+      // Por qué nació TECNO.BUILD (docs/textos-paginas.md, propuesta de Negocio). La oportunidad: variante B, sin cifra, hasta que
+      // el usuario elija (la A lleva un porcentaje que necesita fuente)
+      whyTitle: prop('Por qué nació TECNO.BUILD.'),
+      why: [
+        { title: prop('La oportunidad.'), body: prop('China avanzó en calidad, estética y simplicidad en las terminaciones. Hoy ofrece una mejor relación entre calidad y costo para elevar el nivel de un proyecto inmobiliario.') },
+        { title: prop('La duda.'), body: prop('Importar desde China genera dudas cuando no se sabe dónde ni cómo buscar. Nosotros sí sabemos.') },
+        { title: prop('Cómo lo resolvemos.'), body: prop('Buscamos la fábrica, validamos el producto y seguimos cada pedido hasta tu obra. Ponemos lo que sabemos a tu servicio.') },
+      ],
+      whyAlt: 'Operario taladrando un perfil de aluminio en un taller',
       groupTitle: prop('El grupo'),
       group: [
         { name: <EtgLink />, body: 'Un grupo que importa desde China desde 2004.' },
