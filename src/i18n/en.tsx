@@ -220,8 +220,8 @@ export const en: Dict = {
       stages: [
         { body: pend('EN: Reunión'), photo: '/fotos/obra-1.jpg', alt: '' },
         { body: prop('We look for factories from our Hong Kong office. We visit factories of every kind, mostly windows and railings.'), photo: '/fotos/taller-muestra.jpg', alt: 'Sample of a black aluminium frame' },
-        { body: pend('EN: Cotización'), photo: '/fotos/obra-1.jpg', alt: '' },
-        { body: pend('EN: Validación'), photo: '/fotos/taller-marco.jpg', alt: 'Hands holding a frame section' },
+        { body: prop('Once the factory is chosen and the samples tested, we send you the quote.'), photo: '/fotos/taller-marco.jpg', alt: 'Hands holding a frame section' },
+        { body: pend('EN: Validación'), photo: '', alt: '' },
         { body: prop('Orders travel by sea, straight from the factory to Argentina.'), photo: '/fotos/logistica-puerto.jpg', alt: 'Container terminal seen from above' },
         { body: prop('From the Buenos Aires office, an operations and administration team handles administration, communication and staff management.'), photo: '/fotos/obra-2.jpg', alt: 'Construction cranes at dusk' },
         { body: prop('It is done by specialists in the Buenos Aires area. The Buenos Aires office administers and communicates the work.'), photo: '/fotos/baranda-escalera.jpg', alt: 'Glass railing on a staircase' },
