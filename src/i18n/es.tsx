@@ -87,11 +87,12 @@ export const es = {
     heroAlt: 'Torres en construcción con grúas, al atardecer',
     // 2 · ¿Qué traen? (propuesta de Negocio, 18/12/2026)
     products: {
-      title: prop('Lo que traemos.'),
-      lead: prop('Hoy nos especializamos en vidrio y aluminio.'),
+      // Título y bajada A aprobados por el usuario (18/12/2026, docs/textos-portada.md «Bloque 2 · versión fundida»)
+      title: 'Lo que traemos, revisado contra tu plano.',
+      lead: 'Las traemos directo de fábrica: probamos muestras y revisamos las medidas contra tu plano antes de enviarlas.',
       items: [
         { id: 'barandas', name: 'Barandas', desc: prop('Para exterior, balcón y escalera, de hierro o aluminio.'), alt: 'Baranda de vidrio en un balcón' },
-        { id: 'ventanas', name: prop('Ventanas y cerramientos'), desc: prop('De PVC o aluminio, con o sin rotura de puente térmico, con vidrio simple o doble (DVH).'), alt: 'Fachada de edificio con ventanas' },
+        { id: 'ventanas', name: prop('Ventanas y cerramientos'), desc: prop('De PVC o aluminio, con vidrio simple o doble (DVH) y, si querés, rotura de puente térmico, que corta el paso del frío y del calor por el perfil.'), alt: 'Fachada de edificio con ventanas' },
         { id: 'mamparas', name: prop('Mamparas de baño'), desc: prop('De vidrio simple, con detalles de aluminio o PVC.'), alt: 'Mampara de vidrio en un baño' },
       ],
       alsoK: prop('También traemos'),
@@ -136,9 +137,10 @@ export const es = {
     route: {
       title: 'De la fábrica a tu obra.',
       lead: prop('Cada pedido hace este recorrido. Lo seguimos etapa por etapa y te mantenemos al tanto.'),
-      // Rótulos de la animación fábrica → obra (FabricaObra.tsx): solo lugares
-      from: 'Hong Kong · Shenzhen',
-      to: 'Buenos Aires',
+      // Rótulos y frase de la animación fábrica → obra (FabricaObra.tsx), propuesta de Negocio (docs/textos-portada.md)
+      from: prop('Fábrica · China'),
+      to: prop('Tu obra · AMBA'),
+      flow: prop('Paneles de vidrio, perfiles y barandas, directo de la fábrica a tu obra.'),
       signK: prop('Seguimiento'),
       sign: prop('Sabés siempre dónde está tu material.'),
       notice: prop('Seguimiento'),
@@ -202,6 +204,7 @@ export const es = {
         { name: 'Jerry', label: 'Jerry', initials: 'J', big: false, lado: 'china' as const, role: prop('Búsqueda de fábricas'), body: pend('1 línea (sin confirmar)') },
       ],
       officesTitle: prop('Nuestras oficinas'),
+      mapClose: prop('En China y en Buenos Aires, personas que se ocupan de tu pedido.'),
       mapAria: 'Mapa: oficinas en Hong Kong y Buenos Aires, y la validación en Shenzhen junto a Perfect Display',
       offices: [
         { city: 'Hong Kong', role: 'Búsqueda de fábricas', body: prop('Desde acá buscamos fábricas en China.') },

@@ -79,27 +79,18 @@ html[data-revision] .team-pend{display:inline-block;position:absolute;left:50%;b
 :root:not(.pin-on) .cs-bar,:root:not(.pin-on) .cs .eg-lb{display:none}
 @media (prefers-reduced-motion:reduce){.cs-st{transition:none}}
 
-/* El equipo en el mapa (About.tsx): avatares chicos en cada punta y, debajo, quién es quién por lado con la oficina de ese lado */
+/* Cierre de «El equipo» (About.tsx): el mapa con avatares chicos en cada punta, la frase y las dos oficinas, en un solo panel */
+.team-mapa{margin-top:clamp(56px,8vw,104px);padding:clamp(16px,3vw,40px);background:var(--carbon);color:var(--hueso)}
+.team-mapa-k{margin:clamp(20px,3vw,32px) 0 0;max-width:40ch;font:600 clamp(1.3rem,2.2vw,1.8rem)/1.25 var(--display);font-stretch:108%;letter-spacing:-.01em}
+.team-mapa .oficinas{margin-top:clamp(20px,3vw,32px)}
 .mp{position:relative}
 .mp-marca{position:absolute;z-index:2;pointer-events:none}
-.mp-marca-abajo-izq{transform:translate(calc(-100% - 14px),14px)}
-.mp-marca-arriba{transform:translate(-50%,calc(-100% - 18px))}
-.mp-avatares{list-style:none;margin:0;padding:0;display:flex;gap:10px}
-.mp-avatares li{display:grid;justify-items:center;gap:6px}
-.mp-av{display:grid;place-items:center;width:clamp(36px,4vw,52px);aspect-ratio:1/1;border-radius:50%;background:var(--carbon-2);color:var(--hueso);box-shadow:0 0 0 1.5px var(--hueso),0 0 0 3.5px var(--naranja);font:600 clamp(.8rem,1.2vw,1.05rem)/1 var(--display);font-stretch:115%}
-.mp-av-n{font-size:.8rem;font-weight:600;color:var(--hueso);text-shadow:0 0 6px var(--carbon),0 0 2px var(--carbon)}
-.team-lados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--col-gap)}
-.team-lado{display:grid;gap:14px;align-content:start;padding-top:20px;border-top:2px solid var(--carbon)}
-.team-lado>.h3{margin:0}
-.team-ofi{margin:0;max-width:44ch;line-height:1.5;color:var(--gris-osc)}
-.team-lados .team{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));justify-content:start;gap:20px 28px;margin-top:6px}
-.team-lados .team li{width:auto;justify-items:start;text-align:left;padding-top:12px;border-top:1px solid var(--hueso-line)}
-.team-av{display:none;margin-bottom:6px}
-.mp[data-compacto] .mp-marca{display:none}
-.team-mapa:has(.mp[data-compacto])~.team-lados .team-av{display:grid}
-.team-nm{margin:0;font:600 1.1rem/1.25 var(--display);font-stretch:108%}
-@media (max-width:760px){
-  .team-lados{grid-template-columns:minmax(0,1fr);gap:40px}
-  .mp-avatares{gap:6px}
-  .mp-av-n{font-size:.72rem}
-}
+/* China: arriba y a la izquierda del punto, sobre China, sin tapar el rótulo de Hong Kong (arriba a la derecha), el de Shenzhen (abajo) ni la curva (sale hacia la derecha) */
+.mp-marca-arriba-izq{transform:translate(calc(-100% - 6px),calc(-100% - 6px))}
+/* Buenos Aires: arriba y a la izquierda, con el borde derecho junto al punto; el rótulo va abajo */
+.mp-marca-arriba-der{transform:translate(calc(-100% + 10px),calc(-100% - 30px))}
+.mp-avatares{list-style:none;margin:0;padding:0;display:flex;gap:8px}
+.mp-avatares li{display:grid;justify-items:center;gap:4px}
+.mp-av{display:grid;place-items:center;width:clamp(28px,3.4vw,44px);aspect-ratio:1/1;border-radius:50%;background:var(--carbon-2);color:var(--hueso);box-shadow:0 0 0 1.5px var(--hueso),0 0 0 3px var(--naranja);font:600 clamp(.7rem,1vw,.95rem)/1 var(--display);font-stretch:115%}
+.mp-av-n{font-size:.75rem;font-weight:600;color:var(--hueso);text-shadow:0 0 6px var(--carbon),0 0 2px var(--carbon)}
+@media (max-width:760px){.mp-avatares{gap:4px}.mp-av-n{font-size:.66rem}}

@@ -32,10 +32,13 @@
 .fo-line::after{right:0}
 .fo-chip{position:absolute;left:calc(var(--p) * 100%);top:50%;display:grid;place-items:center;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--carbon-2);border:1px solid var(--gris-linea);color:var(--hueso)}
 .fo-ico{display:block;width:24px;height:24px}
+/* Frase de lo que viaja: debajo de todo, centrada, en la columna completa */
+.fo-flow{grid-column:1/-1;grid-row:2;margin:clamp(8px,1.6vw,20px) auto 0;max-width:46ch;text-align:center;text-wrap:balance;font-size:var(--t-lead);line-height:1.45;color:var(--gris-claro)}
 
 @media (max-width:899px){
   .fo{grid-template-columns:minmax(0,1fr);justify-items:center;gap:0;padding:24px 16px}
   .fo-svg{max-width:240px}
+  .fo-flow{grid-row:auto;order:1;margin-top:20px}
   .fo-thread{width:48px;height:clamp(200px,48vw,260px);margin-block:12px}
   .fo-line{left:50%;right:auto;top:0;bottom:0;width:2px;height:auto;margin:0 0 0 -1px}
   .fo-line::before,.fo-line::after{left:50%;top:auto;width:16px;height:2px;margin:0 0 0 -8px}

@@ -20,7 +20,7 @@ export const GA_ID: string | null = 'G-BGG28GBZWZ';
  * `leg`: puntas del hilo naranja (de Shenzhen a Buenos Aires). `label`/`compact`: de qué lado va el rótulo en pantalla ancha y en mobile.
  */
 export const PLACES = [
-  { city: 'Hong Kong', office: true, lat: 22.32, lon: 114.17, leg: null, label: 'up-left', compact: 'up-right' },
+  { city: 'Hong Kong', office: true, lat: 22.32, lon: 114.17, leg: null, label: 'up-right', compact: 'up-right' },
   { city: 'Shenzhen', office: false, lat: 22.54, lon: 114.06, leg: 'from', label: 'down-right', compact: 'down2-right' },
   { city: 'Buenos Aires', office: true, lat: -34.6, lon: -58.38, leg: 'to', label: 'down-left', compact: 'down-left' },
 ] as const;

@@ -194,6 +194,7 @@ export function FabricaObra() {
           <span className="fo-chip" key={i} style={{ '--p': (i + 0.5) / PIEZAS.length } as CSSProperties}><PiezaIco id={id} /></span>
         ))}
       </div>
+      <p className="fo-flow"><Txt>{t.flow}</Txt></p>
       <figure className="fo-end fo-b">
         <Obra />
         <figcaption className="fo-place"><Txt>{t.to}</Txt></figcaption>

@@ -85,11 +85,11 @@ export const en: Dict = {
     illustrative: 'Illustrative image',
     heroAlt: 'Towers under construction with cranes at dusk',
     products: {
-      title: prop('What we bring.'),
-      lead: prop('Today we specialize in glass and aluminum.'),
+      title: 'What we bring, checked against your plan.',
+      lead: 'We bring them straight from the factory: we test samples and check the measurements against your plan before shipping.',
       items: [
         { id: 'barandas', name: 'Railings', desc: prop('For exteriors, balconies and stairs, in iron or aluminum.'), alt: 'Glass railing on a balcony' },
-        { id: 'ventanas', name: prop('Windows and enclosures'), desc: prop('In PVC or aluminum, with or without thermal break, in single or double glazing.'), alt: 'Building facade with windows' },
+        { id: 'ventanas', name: prop('Windows and enclosures'), desc: prop('In PVC or aluminum, with single or double glazing (DGU) and, if you want, a thermal break, which stops cold and heat passing through the frame.'), alt: 'Building facade with windows' },
         { id: 'mamparas', name: prop('Shower screens'), desc: prop('In single glass, with aluminum or PVC details.'), alt: 'Glass shower enclosure in a bathroom' },
       ],
       alsoK: prop('We also bring'),
@@ -130,8 +130,9 @@ export const en: Dict = {
     route: {
       title: prop('From factory to site.'),
       lead: prop('Every order follows this route. We follow it stage by stage and keep you posted.'),
-      from: 'Hong Kong · Shenzhen',
-      to: 'Buenos Aires',
+      from: prop('Factory · China'),
+      to: prop('Your site · Buenos Aires area'),
+      flow: prop('Glass panels, profiles and railings, straight from the factory to your site.'),
       signK: prop('Tracking'),
       sign: prop('You always know where your material is.'),
       notice: prop('Tracking'),
@@ -191,6 +192,7 @@ export const en: Dict = {
         { name: 'Jerry', label: 'Jerry', initials: 'J', big: false, lado: 'china' as const, role: prop('Factory search'), body: pend('EN: 1 línea (sin confirmar)') },
       ],
       officesTitle: prop('Our offices'),
+      mapClose: prop('In China and in Buenos Aires, people who take care of your order.'),
       mapAria: 'Map: offices in Hong Kong and Buenos Aires, and the validation in Shenzhen together with Perfect Display',
       offices: [
         { city: 'Hong Kong', role: 'Factory search', body: prop('From here we look for factories in China.') },
