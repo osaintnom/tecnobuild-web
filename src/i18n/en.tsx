@@ -175,7 +175,7 @@ export const en: Dict = {
       timeline: [
         { year: '2004', name: '', url: '', logo: '', title: prop('We start importing.'), body: <><EtgLink /> starts importing from China.</> },
         { year: '', name: 'Eurocase', url: '', logo: '', title: '', body: 'Technology import: a leader in notebooks and tablets.' },
-        { year: '', name: 'T-GO', url: 'https://t-go.com.ar', logo: '/grupo/t-go.png', title: '', body: prop('Import of a variety of products.') },
+        { year: '', name: 'T-GO', url: 'https://t-go.com.ar', logo: '/grupo/t-go.png', title: '', body: prop('Import of a variety of products, also part of the group.') },
         { year: '', name: 'Tabi', url: '', logo: '', title: '', body: prop('We developed Tabi, Eurocase’s line of tablets for kids, families and schools.') },
         { year: '2026', name: '', url: '', logo: '', title: prop('TECNO.BUILD begins.'), body: 'We open a new branch, for building fit-out.' },
       ],
