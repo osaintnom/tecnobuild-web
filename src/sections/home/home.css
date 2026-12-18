@@ -67,8 +67,6 @@
 .logo-cli-que{font-weight:600}
 .logo-cli-anio{font:500 var(--mono-xs)/1 var(--mono);color:var(--gris-osc)}
 
-/* 5 · Reunión: el formulario reutiliza .quote / .q-grid */
-.offices{grid-template-columns:repeat(2,minmax(0,1fr))}
 
 /* Pasos de la ruta: 7 paradas */
 /* Gráfico calidad / costo */
@@ -106,10 +104,6 @@
 @media (max-width:480px){.logos{grid-template-columns:minmax(0,1fr)}}
 .sec-hero.short{min-height:min(64svh,620px)}
 
-/* Pie: páginas del sitio */
-.foot-nav{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:clamp(28px,4vw,44px);padding-bottom:24px;border-bottom:1px solid var(--carbon-line);font:500 var(--mono-s)/1.4 var(--mono);}
-.foot-nav a{text-decoration:none;color:var(--gris-claro);padding-block:8px}
-.foot-nav a:hover{color:var(--naranja-txt)}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
 /* «También traemos»: cuatro fotos con su rótulo; lista abierta (la línea de abajo lo dice). */
@@ -166,10 +160,10 @@ html[data-revision] .tone-dark .pend.prop{background:var(--naranja-t14)}
 @media (max-width:560px){.cta-glow .btn-primary{flex:0 1 auto}}
 
 /* Estados de teclado y toque (los de globals.css siguen valiendo; acá los de los elementos propios de la portada) */
-.logo-cli:focus-visible,.link:focus-visible,.foot-nav a:focus-visible,.proy-logo:focus-visible,.team li:focus-visible{outline:2px solid var(--naranja);outline-offset:3px}
+.logo-cli:focus-visible,.link:focus-visible,.proy-logo:focus-visible,.team li:focus-visible{outline:2px solid var(--naranja);outline-offset:3px}
 .logo-cli{transition:border-color .2s,transform .2s var(--ease)}
 .logo-cli:hover{transform:translateY(-2px)}
-.logo-cli:active,.foot-nav a:active,.link:active{transform:translateY(1px)}
+.logo-cli:active,.link:active{transform:translateY(1px)}
 .also-tiles li{transition:transform .35s var(--ease)}
 .also-tiles li:hover{transform:translateY(-3px)}
 @media (prefers-reduced-motion:reduce){.logo-cli,.also-tiles li{transition:none}.logo-cli:hover,.also-tiles li:hover{transform:none}}
@@ -219,18 +213,4 @@ html[data-revision] .tone-dark .pend.prop{background:var(--naranja-t14)}
   .quote .field textarea{min-height:64px}
 }
 @media (max-width:700px){.quote{padding-block:32px 48px}}
-/* Pie más bajo, así al llegar al final el contacto se sigue viendo casi entero; las oficinas van una sola vez */
-.foot{padding-block:44px 28px}
-.foot-nav{margin-bottom:20px;padding-bottom:16px}
-.office{padding-top:12px}
-.office h3{font-size:1.2rem}
-.foot-bottom{margin-top:28px}
-/* Desktop: el menú del pie y las oficinas en una misma fila */
-@media (min-width:901px){
-  .foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px;align-items:start}
-  .foot-nav{margin:0;padding:0;border:0}
-  .offices{grid-template-columns:repeat(2,auto);gap:48px}
-  .office{border-top:0;padding-top:0}
-  .foot-bottom{grid-column:1/-1;padding-top:20px;border-top:1px solid var(--carbon-line)}
-}
 

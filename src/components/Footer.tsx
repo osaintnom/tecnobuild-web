@@ -2,6 +2,7 @@
 import { useI18n } from '@/i18n/I18nProvider';
 import Link from 'next/link';
 import { EtgLink } from './EtgLink';
+import './footer.css';
 
 export function Footer() {
   const { t: { footer, chrome }, href } = useI18n();

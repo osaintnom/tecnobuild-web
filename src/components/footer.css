@@ -1,0 +1,21 @@
+/* Pie de todas las páginas. Va con el componente (y no en home.css) para que Cotizar y Catálogo, que no cargan home.css, lo tengan igual. */
+.offices{grid-template-columns:repeat(2,minmax(0,1fr))}
+.foot-nav{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:clamp(28px,4vw,44px);padding-bottom:24px;border-bottom:1px solid var(--carbon-line);font:500 var(--mono-s)/1.4 var(--mono);}
+.foot-nav a{text-decoration:none;color:var(--gris-claro);padding-block:8px}
+.foot-nav a:hover{color:var(--naranja-txt)}
+.foot-nav a:focus-visible{outline:2px solid var(--naranja);outline-offset:3px}
+.foot-nav a:active{transform:translateY(1px)}
+/* Pie más bajo, así al llegar al final el contacto se sigue viendo casi entero; las oficinas van una sola vez */
+.foot{padding-block:44px 28px}
+.foot-nav{margin-bottom:20px;padding-bottom:16px}
+.office{padding-top:12px}
+.office h3{font-size:1.2rem}
+.foot-bottom{margin-top:28px}
+/* Desktop: el menú del pie y las oficinas en una misma fila */
+@media (min-width:901px){
+  .foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px;align-items:start}
+  .foot-nav{margin:0;padding:0;border:0}
+  .offices{grid-template-columns:repeat(2,auto);gap:48px}
+  .office{border-top:0;padding-top:0}
+  .foot-bottom{grid-column:1/-1;padding-top:20px;border-top:1px solid var(--carbon-line)}
+}
