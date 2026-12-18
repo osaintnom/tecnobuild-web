@@ -16,7 +16,7 @@ export function SiteMotion() {
     mm.add(MQ_ANIM, () => {
       const cabecera = gsap.utils.toArray<HTMLElement>('.sh-title, .page-title, .sh-line, .sh-lead, .page-lead, .sh-cta');
       if (cabecera.length) gsap.from(cabecera, { autoAlpha: 0, y: 26, duration: 0.9, ease: 'power3.out', stagger: 0.1, delay: 0.1 });
-      if (document.querySelector('.sh-bg')) gsap.fromTo('.sh-bg', { scale: 1.08 }, { scale: 1, duration: 2.4, ease: 'power2.out' });
+      if (document.querySelector('.sh-media')) gsap.fromTo('.sh-media', { scale: 1.08 }, { scale: 1, duration: 2.4, ease: 'power2.out' });
 
       const items = gsap.utils.toArray<HTMLElement>(TANDAS);
       gsap.set(items, { autoAlpha: 0, y: 28 });
@@ -31,7 +31,7 @@ export function SiteMotion() {
         });
       }, { rootMargin: '0px 0px -8% 0px' });
       items.forEach((el) => io.observe(el));
-      return () => { io.disconnect(); cancelAnimationFrame(raf); gsap.set([...items, ...cabecera, '.sh-bg'], { clearProps: 'all' }); };
+      return () => { io.disconnect(); cancelAnimationFrame(raf); gsap.set([...items, ...cabecera, '.sh-media'], { clearProps: 'all' }); };
     });
     return () => mm.revert();
   });
