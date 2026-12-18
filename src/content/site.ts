@@ -33,4 +33,5 @@ export const CONTACT = {
 
 
 /** Link de WhatsApp (wa.me) a partir del número de CONTACT. */
-export const whatsappUrl = (n: string) => `https://wa.me/${n.replace(/\D/g, '')}`;
+export const whatsappUrl = (n: string, text?: string) =>
+  `https://wa.me/${n.replace(/\D/g, '')}${text ? `?text=${encodeURIComponent(text)}` : ''}`;

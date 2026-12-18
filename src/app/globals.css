@@ -827,3 +827,15 @@ a.etg:hover{color:var(--naranja-osc)}
 /* Formularios: campo trampa para bots (invisible para personas y lectores de pantalla) y error de envío */
 .hp{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
 .send-err{margin:0;font-size:.88rem;color:#F08A78}
+
+/* Botón flotante de WhatsApp (WhatsAppFloat.tsx, traído de la rama rediseno) */
+.wa-float{position:fixed;z-index:40;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-width:48px;min-height:48px;padding:0 1.05rem 0 .85rem;background:var(--carbon);color:var(--hueso);border:1px solid var(--gris-linea);border-radius:2px;box-shadow:0 6px 18px var(--velo-25);font:600 .9rem/1 var(--body);text-decoration:none;transition:border-color .2s,color .2s,opacity .25s,visibility .25s,transform .25s var(--ease)}
+.wa-float svg{width:24px;height:24px;flex:none}
+.wa-float:hover{border-color:var(--naranja);color:var(--naranja-txt)}
+.wa-float:active{transform:translateY(1px)}
+.wa-float:focus-visible{outline:2px solid var(--naranja);outline-offset:3px}
+.wa-float.is-off,body:has(dialog[open]) .wa-float{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px)}
+@media (max-width:640px){.wa-float{width:52px;height:52px;padding:0}.wa-float .wa-txt{display:none}}
+@media (prefers-reduced-motion:reduce){.wa-float{transition:none}.wa-float.is-off,body:has(dialog[open]) .wa-float{transform:none}}
+@media (forced-colors:active){.wa-float{border:2px solid ButtonText}}
+@media print{.wa-float{display:none}}

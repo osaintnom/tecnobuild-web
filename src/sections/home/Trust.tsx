@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { Section } from '@/components/Section';
 import { Txt } from '@/components/Txt';
+import { CtaReunion } from '@/components/CtaReunion';
 import { CalidadCosto } from '@/components/grafico/CalidadCosto';
 import { publicUrl } from '@/content/catalog';
 import { useI18n } from '@/i18n/I18nProvider';
@@ -36,6 +37,7 @@ export function Trust() {
         <p className="cc-legend"><Txt>{t.chart.legend}</Txt></p>
         <CalidadCosto />
       </div>
+      <CtaReunion />
     </Section>
   );
 }

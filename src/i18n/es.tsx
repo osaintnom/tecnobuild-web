@@ -49,6 +49,10 @@ export const es = {
     menuAria: 'Menú',
     langGroup: 'Idioma',
     langAria: 'Read in English',
+    // Botón flotante de WhatsApp (mismos textos que la rama rediseno)
+    whatsapp: 'WhatsApp',
+    whatsappAria: 'Escribinos por WhatsApp (se abre en otra pestaña)',
+    whatsappMsg: 'Hola, quiero consultar por terminaciones de obra.',
   },
 
   hero: {

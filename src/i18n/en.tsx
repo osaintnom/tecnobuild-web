@@ -51,6 +51,9 @@ export const en: Dict = {
     menuAria: 'Menu',
     langGroup: 'Language',
     langAria: 'Ver en español',
+    whatsapp: 'WhatsApp',
+    whatsappAria: 'Message us on WhatsApp (opens in a new tab)',
+    whatsappMsg: 'Hi, I’d like to ask about building fit-out.',
   },
 
   hero: {
