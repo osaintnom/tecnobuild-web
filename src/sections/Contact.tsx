@@ -1,9 +1,9 @@
 'use client';
 import { useRef, useState } from 'react';
-import Link from 'next/link';
 import { CONTACT, whatsappUrl } from '@/content/site';
 import { fieldValue, formsEnabled, sendForm } from '@/lib/forms';
 import { track } from '@/lib/analytics';
+import { Txt } from '@/components/Txt';
 
 const FORM = 'contacto';
 import { useSelection } from '@/state/selection';
@@ -12,7 +12,7 @@ import { useI18n } from '@/i18n/I18nProvider';
 /** Contacto de quiénes somos: una consulta corta. La cotización detallada se arma en el catálogo. Se envía con lib/forms. */
 export function Contact() {
   const { showToast } = useSelection();
-  const { t: { contact: t, forms: f, common }, href, locale } = useI18n();
+  const { t: { contact: t, forms: f, common, home: { meeting } }, locale } = useI18n();
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
   const [sent, setSent] = useState(false);
@@ -51,13 +51,11 @@ export function Contact() {
   }
 
   return (
-    <section className="quote tone-dark" id="contacto" data-tone="dark" data-ch="contacto">
+    <section className="quote tone-dark" id="reunion" data-tone="dark">
       <div className="wrap q-grid">
         <div className="q-side">
-          <p className="eyebrow">{t.eyebrow}</p>
-          <h2 className="h2 rv">{t.title}</h2>
-          <p className="lead">{t.lead}</p>
-          <div><Link className="link" href={href('catalog')}>{t.toCatalog}</Link></div>
+          <h2 className="h2 rv"><Txt>{meeting.title}</Txt></h2>
+          <p className="lead"><Txt>{meeting.lead}</Txt></p>
           <div className="q-alt">
             <span>{f.preferWrite}</span>
             <div className="row"><span className="val">{CONTACT.email}</span><button className="copy" type="button" onClick={copyMail}>{f.copyMail}</button></div>
@@ -101,7 +99,7 @@ export function Contact() {
             </div>
             <div className="f-send">
               <span className="send-wrap">
-                <button className="btn btn-primary" type="submit" disabled={sending} aria-busy={sending}>{sending ? f.sending : f.send}</button>
+                <button className="btn btn-primary" type="submit" disabled={sending} aria-busy={sending}>{sending ? f.sending : <Txt>{meeting.send}</Txt>}</button>
                 <span className="end-line" aria-hidden="true" />
               </span>
               {!formsEnabled && <p className="proto-note">{f.protoNote}</p>}

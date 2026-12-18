@@ -2,7 +2,8 @@
 // Written as English copy, not translated line by line: natural phrasing, confident and factual,
 // no superlatives. Same claims and limits as the Spanish site (see CLAUDE.md).
 // Vocabulary: "fit-out" for "terminaciones"; "site" or "project" for "obra"; "Greater Buenos Aires" for AMBA.
-import { EtgLink } from '@/components/EtgLink';
+import { EtgLink, PdLink } from '@/components/EtgLink';
+import { pend } from '@/content/pendiente';
 import type { Dict } from './es';
 
 const pl = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -44,120 +45,87 @@ export const en: Dict = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     menuAria: 'Menu',
-    chaptersAria: 'Sections',
     langGroup: 'Language',
     langAria: 'Ver en español',
-    chapters: {
-      quienes: 'About', origen: 'Supply chain', responsable: 'Single source',
-      edificio: 'The building', empresas: 'Clients', dudas: 'FAQ', contacto: 'Contact',
-    },
   },
 
   hero: {
-    title: ['Built with', 'the world.'],
-    lead: 'Straight from the factory, with a single point of responsibility from purchase to your site.',
+    title: ['Direct import', 'from China for your project.'],
+    lead: pend('EN: «Especializados en vidrio y aluminio. Traemos lo que necesites.»'),
     kicker: 'Imported fit-out for new developments:',
-    cats: ['Flooring & wall cladding', 'Doors', 'Kitchens', 'Bathrooms'],
+    cats: ['Railings', 'Windows', 'Shower enclosures'],
     more: '+ More',
     stripK: 'From the catalog',
     stripAll: 'See the full catalog',
     stripRail: { cat: 'Railings', name: 'Glass railings' },
   },
 
-  offices: [
-    { city: 'Hong Kong', role: 'Factory sourcing' },
-    { city: 'Shenzhen', role: 'Manufacturing hub' },
-    { city: 'Miami', role: 'Administration' },
-    { city: 'Buenos Aires', role: 'Sales & installation · Greater Buenos Aires' },
-  ],
-
-  about: {
-    eyebrow: 'About',
-    title: 'Your building’s fit-out, sourced at the factory.',
-    lead: (
-      <>
-        TECNO.BUILD is part of <EtgLink />, which has been importing computer products since 2001.
-        We work with developers and builders.
-      </>
-    ),
-    pillars: [
-      { k: 'Sourcing', title: 'We select the factories', body: 'We find them from Hong Kong, visit them in Shenzhen and test samples before committing to volume.' },
-      { k: 'Import', title: 'We ship it direct', body: 'We buy at the source and ship straight from the factory to Argentina. The paperwork is on us.' },
-      { k: 'Site', title: 'We deliver to your site', body: 'We deliver to your site. Need it installed? We can do that too, working with specialists across Greater Buenos Aires.' },
+  // Oficinas: solo Hong Kong y Buenos Aires (Shenzhen es zona de fábricas; Miami no va). Ver docs/textos-portada.md.
+  footer: {
+    offices: [
+      { city: 'Hong Kong', role: 'Factory sourcing' },
+      { city: 'Buenos Aires', role: 'Sales and installation · Greater Buenos Aires' },
     ],
-    placesAria: 'Our offices',
   },
 
-  origin: {
-    eyebrow: 'Supply chain',
-    title: 'From the factory floor to your site.',
-    lead: 'Every order takes this route. We track each stage and keep you posted along the way.',
-    signK: 'Tracking',
-    sign: 'One point of contact for the whole journey, so you always know where your material is.',
-    notice: 'Status update',
-    stops: [
-      { place: 'Hong Kong', title: 'Factory sourcing', body: 'We find and vet the right factory for each product, and test samples before buying in volume.', estado: 'Samples approved' },
-      { place: 'Shenzhen, China', title: 'Production', body: 'Many of our factories are in Shenzhen. We visit them and coordinate production of your order with each one.', estado: 'In production' },
-      { place: 'Port of origin', coord: 'China', title: 'Shipping', body: 'We coordinate loading and shipping. Your material travels straight from the factory to Argentina.', estado: 'Shipped' },
-      { place: 'At sea', coord: 'Ocean', title: 'Tracking', body: 'We follow the shipment all the way. A single point of contact tells you exactly where your material is.', estado: 'In transit' },
-      { place: 'Buenos Aires', title: 'Import & customs', body: 'We handle the import and customs clearance. No paperwork on your side.', estado: 'Cleared' },
-    ],
-    arriveTop: 'Hong Kong → Shenzhen → Buenos Aires · factory direct',
-    arrivePlace: 'Your site  ·  Greater Buenos Aires',
-    arriveTitle: 'Delivered to your site.',
-    arriveSub: 'We deliver on the agreed schedule. Installation is optional: add it and we take care of it.',
-  },
-
-  responsible: {
-    eyebrow: 'Single source',
-    title: 'Every product. One point of responsibility.',
-    manyTitle: 'With several suppliers',
-    many: ['A quote for every trade', 'A schedule for every trade', 'A crew for every trade', 'No one accountable for the whole'],
-    oneTitle: 'With TECNO.BUILD',
-    one: ['One quote', 'One delivery plan', 'Optional installation', 'One partner, start to finish'],
-    price: 'And because we buy at the source, the balance of price and quality works in your favor.',
-    lines: ['Flooring', 'Doors', 'Kitchens', 'Bathrooms', '+ More'],
-    supplier: (n: number) => `Supplier ${n}`,
-    figAria: 'One line per category, each leading to a different supplier, converging into a single orange line: TECNO.BUILD.',
-  },
-
-  showcase: {
-    eyebrow: 'Catalog',
-    title: 'Your building, floor by floor.',
-    lead: 'In the catalog you pick each product on a section of the building, configure it and add it to your quote.',
-    cta: 'Build your quote',
-  },
-
-  clients: {
-    eyebrow: 'Who we work with',
-    title: 'Already building with us.',
-    tagsAria: 'What we supplied',
-  },
-
-  faq: {
-    eyebrow: 'FAQ',
-    items: [
-      {
-        q: 'I haven’t heard of you.',
-        a: (
-          <>
-            That’s fair: TECNO.BUILD is a new name, launched in mid-2026. But <b>we’ve been importing with <EtgLink /> since
-            2001, bringing in computer products</b>. Now we’re putting that experience to work in construction, with a clear aim:
-            take the work out of finding suppliers and importing, and bring down the cost of building.
-            We select the factories, test the samples and deliver <b>excellent-quality fit-out at the best price</b>,
-            straight from the source to your site.
-          </>
-        ),
-      },
-      {
-        q: 'What if there are delays?',
-        a: <>We track every order from factory to site: production, shipping, transit and customs. <b>You have a single point of contact</b> who keeps you updated at every stage.</>,
-      },
-      {
-        q: 'What if something goes wrong?',
-        a: <><b>You call us.</b> We answer for what we supply and, if we install it too, for the installation. No product supplier and installer blaming each other.</>,
-      },
-    ],
+  home: {
+    illustrative: 'Illustrative image',
+    heroAlt: 'Towers under construction with cranes at dusk',
+    products: {
+      title: pend('EN: título del bloque «¿Qué traen?»'),
+      variantsAria: 'Variants',
+      items: [
+        { id: 'barandas', name: 'Railings', variants: ['Iron', 'Aluminium'], alt: 'Glass railing on a balcony' },
+        { id: 'ventanas', name: 'Windows', variants: ['PVC', 'Aluminium', 'With or without thermal break', 'Single or double glazing'], alt: 'Building facade with windows' },
+        { id: 'mamparas', name: 'Shower enclosures', variants: ['Single glass', 'Aluminium or PVC details'], alt: 'Glass shower enclosure in a bathroom' },
+      ],
+      alsoK: pend('EN: rótulo «también traemos»'),
+      also: ['Doors', 'Flooring', 'Kitchens', 'Bathrooms'],
+    },
+    how: {
+      title: pend('EN: «Nuestro equipo está en China.»'),
+      lead: pend('EN: bajada del bloque «¿Cómo lo hacen?»'),
+      routeAria: 'Order route: from the factory in China to your site',
+      route: [
+        { place: 'Factory', coord: 'China' },
+        { place: 'Shenzhen', coord: 'China' },
+        { place: 'In transit', coord: 'Ocean' },
+        { place: 'Your site', coord: 'Greater Buenos Aires' },
+      ],
+      chinaK: 'China',
+      china: [
+        { title: pend('EN: Contacto directo'), body: pend('EN: 1 línea') },
+        { title: pend('EN: Visita y muestras'), body: pend('EN: 1 línea') },
+        { title: pend('EN: Validación en Shenzhen'), body: <>{pend('EN: 1 línea')} <PdLink /></> },
+        { title: pend('EN: Control contra el plano'), body: pend('EN: 1 línea') },
+        { title: pend('EN: Envío'), body: pend('EN: 1 línea') },
+      ],
+      argK: 'Argentina',
+      arg: [
+        { title: pend('EN: Argentina · ítem 1'), body: pend('EN: 1 línea') },
+        { title: pend('EN: Argentina · ítem 2'), body: pend('EN: 1 línea') },
+        { title: pend('EN: Argentina · ítem 3'), body: pend('EN: 1 línea') },
+      ],
+      photoChina: 'Cutting a window profile in a workshop',
+      photoArg: 'Construction cranes at dusk',
+      photoRoute: 'Container port with cranes',
+    },
+    trust: {
+      title: pend('EN: «De la tecnología a la obra.» (propuesto: From technology to the building site.)'),
+      lead: pend('EN: respaldo (propuesto, a aprobar)'),
+      group: <>{pend('EN: «Parte de … Un grupo que importa desde China desde 2004.»')} <EtgLink /></>,
+      clientsK: pend('EN: rótulo de clientes'),
+      clients: [
+        { name: 'Sentire', url: 'https://sentire.com.ar/', logo: '/clientes/sentire.svg', w: 284, h: 103, what: pend('EN: barandas y puertas'), year: '2026–2027' },
+        { name: 'Jofranja', url: 'http://jofranja.com.ar/', logo: '/clientes/jofranja.png', w: 446, h: 128, what: pend('EN: barandas y ventanas'), year: '2026–2027' },
+      ],
+      chart: pend('EN: gráfico calidad/costo (P2)'),
+    },
+    meeting: {
+      title: pend('EN: «Agendá una reunión.»'),
+      lead: pend('EN: bajada del cierre'),
+      send: pend('EN: Agendá una reunión'),
+    },
   },
 
   forms: {
@@ -187,10 +155,6 @@ export const en: Dict = {
   },
 
   contact: {
-    eyebrow: 'Contact',
-    title: 'Tell us about your project.',
-    lead: 'Leave your details and we’ll get in touch to answer your questions and put together your quote.',
-    toCatalog: 'Build your quote in the catalog →',
     project: 'Your project',
     projectPh: 'Location, stage, unit types, the products you’re after…',
   },

@@ -34,7 +34,7 @@ export async function ogImage(locale: Locale) {
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           {t.hero.title.map((l) => (
-            <div key={l} style={{ fontFamily: 'Archivo', fontSize: 112, lineHeight: 1, letterSpacing: '-0.035em', color: C.bone }}>{l}</div>
+            <div key={l} style={{ fontFamily: 'Archivo', fontSize: 84, lineHeight: 1.04, letterSpacing: '-0.035em', color: C.bone }}>{l}</div>
           ))}
           <div style={{ width: 200, height: 6, background: C.orange, marginTop: 40 }} />
           <div style={{ display: 'flex', marginTop: 28, fontSize: 24, color: C.bone, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{t.hero.kicker}</div>
@@ -44,7 +44,7 @@ export async function ogImage(locale: Locale) {
         </div>
 
         <div style={{ display: 'flex', fontSize: 20, color: C.grey, letterSpacing: '0.04em' }}>
-          {t.offices.map((o) => o.city).join('  ·  ')}
+          {t.footer.offices.map((o) => o.city).join('  ·  ')}
         </div>
       </div>
     ),

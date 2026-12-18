@@ -2,31 +2,26 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSelection } from '@/state/selection';
+import { Txt } from '@/components/Txt';
 import { useI18n } from '@/i18n/I18nProvider';
 import { LOCALES, ROUTES, type Locale, type PageId } from '@/i18n/config';
 
 type Tone = 'dark' | 'light';
-export type ChapterId = 'quienes' | 'origen' | 'responsable' | 'edificio' | 'empresas' | 'dudas' | 'contacto';
-export type Chapters = readonly ChapterId[];
 
 interface Props {
   page: PageId;
-  /** Índice lateral de capítulos (desktop). Solo la página de quiénes somos lo usa. */
-  chapters?: Chapters;
   /** Ruta de esta misma página en cada idioma, si no es una de ROUTES (por ejemplo, una familia del catálogo). */
   langHrefs?: Record<Locale, string>;
 }
 
 /** Encabezado + índice de capítulos. El tono de ambos sigue a la sección que tienen debajo. */
-export function PageChrome({ page, chapters = [], langHrefs }: Props) {
+export function PageChrome({ page, langHrefs }: Props) {
   const { selection, setSummaryOpen, pulseKey } = useSelection();
   const [menuOpen, setMenuOpen] = useState(false);
   const [hdrTone, setHdrTone] = useState<Tone>('dark');
-  const [chTone, setChTone] = useState<Tone>('dark');
-  const [chapter, setChapter] = useState<string | null>(null);
   const countRef = useRef<HTMLSpanElement>(null);
   const n = selection.size;
-  const { locale, t: { chrome: t, common }, href } = useI18n();
+  const { locale, t: { chrome: t, common, home }, href } = useI18n();
   // Toggle ES | EN: el idioma activo queda marcado; el otro lleva a la misma página en ese idioma.
   const langToggle = (cls: string) => (
     <div className={`lang-toggle ${cls}`} role="group" aria-label={t.langGroup}>
@@ -42,10 +37,8 @@ export function PageChrome({ page, chapters = [], langHrefs }: Props) {
     const at = (y: number) => secs.find((s) => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
     const frame = () => {
       ticking = false;
-      const top = at(32), mid = at(innerHeight * 0.5);
+      const top = at(32);
       setHdrTone((top?.dataset.tone as Tone) ?? 'dark');
-      setChTone((mid?.dataset.tone as Tone) ?? 'light');
-      setChapter(mid?.dataset.ch ?? null);
     };
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
     addEventListener('scroll', onScroll, { passive: true });
@@ -95,7 +88,10 @@ export function PageChrome({ page, chapters = [], langHrefs }: Props) {
               <span className="sel-count" id="selCount" ref={countRef}>{n}</span>
             </button>
             {page === 'home' && <Link className="btn btn-ghost btn-sm hdr-cat" href={href('catalog')}>{t.seeCatalog}</Link>}
-            <Link className="btn btn-primary btn-sm" href={href('quote')} aria-current={page === 'quote' ? 'page' : undefined}>{t.quote}</Link>
+            {/* Llamado principal único: en la portada lleva al cierre «Agendá una reunión» */}
+            {page === 'home'
+              ? <a className="btn btn-primary btn-sm" href="#reunion"><Txt>{home.meeting.send}</Txt></a>
+              : <Link className="btn btn-primary btn-sm" href={href('quote')} aria-current={page === 'quote' ? 'page' : undefined}>{t.quote}</Link>}
             <button className="hdr-menu" type="button" aria-expanded={menuOpen} aria-controls="hdr-drawer"
               aria-label={menuOpen ? t.closeMenu : t.openMenu} onClick={() => setMenuOpen((o) => !o)}>
               <span aria-hidden="true" />
@@ -105,9 +101,6 @@ export function PageChrome({ page, chapters = [], langHrefs }: Props) {
         {menuOpen && (
           <nav className="hdr-drawer" id="hdr-drawer" aria-label={t.menuAria} onClick={(e) => { if ((e.target as HTMLElement).closest('a')) setMenuOpen(false); }}>
             <Link href={href('home')} aria-current={page === 'home' ? 'page' : undefined}>{t.about}</Link>
-            {page === 'home' && chapters.length > 0 && (
-              <ul>{chapters.filter((id) => id !== 'quienes').map((id) => <li key={id}><a href={`#${id}`}>{t.chapters[id]}</a></li>)}</ul>
-            )}
             <Link href={href('catalog')} aria-current={page === 'catalog' ? 'page' : undefined}>{t.catalog}</Link>
             <Link href={href('quote')} aria-current={page === 'quote' ? 'page' : undefined}>{t.quote}</Link>
             {langToggle('drawer-lang')}
@@ -115,19 +108,6 @@ export function PageChrome({ page, chapters = [], langHrefs }: Props) {
         )}
       </header>
 
-      {chapters.length > 0 && (
-        <nav className={`chapters${chapter ? ' show' : ''}`} aria-label={t.chaptersAria} data-tone={chTone}>
-          <ol>
-            {chapters.map((id) => (
-              <li key={id}>
-                <a href={`#${id}`} className={chapter === id ? 'on' : undefined} aria-current={chapter === id ? 'step' : undefined}>
-                  <span>{t.chapters[id]}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-      )}
     </>
   );
 }

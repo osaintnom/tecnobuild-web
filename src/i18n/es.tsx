@@ -1,6 +1,7 @@
 // Textos del sitio en español (rioplatense, con vos). Fuente de verdad del copy: ver CLAUDE.md.
 // en.tsx tiene que tener exactamente las mismas claves (lo controla el tipo Dict).
-import { EtgLink } from '@/components/EtgLink';
+import { EtgLink, PdLink } from '@/components/EtgLink';
+import { pend } from '@/content/pendiente';
 import type { PasoId, RecId } from '@/content/pasos';
 
 const pl = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -42,20 +43,15 @@ export const es = {
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
     menuAria: 'Menú',
-    chaptersAria: 'Capítulos',
     langGroup: 'Idioma',
     langAria: 'Read in English',
-    chapters: {
-      quienes: 'Quiénes somos', origen: 'Recorrido', responsable: 'Responsable',
-      edificio: 'Edificio', empresas: 'Empresas', dudas: 'Dudas', contacto: 'Contacto',
-    },
   },
 
   hero: {
-    title: ['Construimos', 'con el mundo.'],
-    lead: 'Las traemos directo de fábrica, con un solo responsable desde la compra hasta tu obra.',
+    title: ['Importación directa', 'de China para tu obra.'],
+    lead: 'Especializados en vidrio y aluminio. Traemos lo que necesites.',
     kicker: 'Importación de terminaciones de obra:',
-    cats: ['Pisos y revestimientos', 'Puertas', 'Cocinas', 'Baños'],
+    cats: ['Barandas', 'Ventanas', 'Mamparas'],
     more: '+ Más',
     stripK: 'Del catálogo',
     stripAll: 'Ver el catálogo completo',
@@ -63,100 +59,77 @@ export const es = {
     stripRail: { cat: 'Barandas', name: 'Barandas de vidrio' },
   },
 
-  offices: [
-    { city: 'Hong Kong', role: 'Búsqueda de fábricas' },
-    { city: 'Shenzhen', role: 'Zona de fábricas' },
-    { city: 'Miami', role: 'Administración' },
-    { city: 'Buenos Aires', role: 'Venta e instalación · AMBA' },
-  ],
-
-  about: {
-    eyebrow: 'Quiénes somos',
-    title: 'Importamos las terminaciones de tu obra.',
-    lead: (
-      <>
-        TECNO.BUILD es parte de <EtgLink />, un grupo que importa productos de computación desde 2001.
-        Trabajamos con desarrolladoras y constructoras.
-      </>
-    ),
-    pillars: [
-      { k: 'Origen', title: 'Elegimos las fábricas', body: 'Las buscamos desde Hong Kong, las visitamos en Shenzhen y probamos muestras antes de comprar en volumen.' },
-      { k: 'Importación', title: 'Traemos el material', body: 'Compramos en origen y viaja directo de la fábrica a la Argentina. Los trámites corren por nuestra cuenta.' },
-      { k: 'Obra', title: 'Lo llevamos a tu obra', body: 'Entregamos en tu obra. Si querés, también lo instalamos: trabajamos con especialistas en el AMBA.' },
+  // Portada v2: cinco bloques, una pregunta cada uno. Lo marcado pend(...) espera texto aprobado (docs/textos-portada.md).
+  // Oficinas: solo Hong Kong y Buenos Aires (Shenzhen es zona de fábricas; Miami no va). Ver docs/textos-portada.md.
+  footer: {
+    offices: [
+      { city: 'Hong Kong', role: 'Búsqueda de fábricas' },
+      { city: 'Buenos Aires', role: 'Venta e instalación · AMBA' },
     ],
-    placesAria: 'Dónde estamos',
   },
 
-  origin: {
-    eyebrow: 'Origen',
-    title: 'De la fábrica a tu obra.',
-    lead: 'Cada pedido hace este recorrido. Lo seguimos etapa por etapa y te avisamos en cada una.',
-    signK: 'Seguimiento',
-    sign: 'Un solo contacto para todo el recorrido: sabés siempre dónde está tu material.',
-    notice: 'Aviso al cliente',
-    stops: [
-      { place: 'Hong Kong', title: 'Búsqueda de fábricas', body: 'Buscamos y evaluamos fábricas para cada terminación. Probamos muestras antes de comprar en volumen.', estado: 'Muestras aprobadas' },
-      { place: 'Shenzhen, China', title: 'Producción', body: 'Muchas de las fábricas con las que trabajamos están en Shenzhen. Las visitamos y coordinamos con cada una la producción de tu pedido.', estado: 'En producción' },
-      { place: 'Puerto de origen', coord: 'China', title: 'Embarque', body: 'Coordinamos la carga y el embarque. El material viaja directo de la fábrica a la Argentina.', estado: 'Embarcado' },
-      { place: 'En tránsito', coord: 'Océano', title: 'Seguimiento', body: 'Seguimos el envío durante todo el viaje. Tenés un solo contacto que te dice en qué etapa está tu material.', estado: 'En tránsito' },
-      { place: 'Buenos Aires', title: 'Importación y despacho', body: 'Nos ocupamos de la importación y de los trámites de aduana. Vos no hacés trámites.', estado: 'Despachado' },
-    ],
-    arriveTop: 'Hong Kong → Shenzhen → Buenos Aires · directo de fábrica',
-    arrivePlace: 'Tu obra\u00a0 · \u00a0AMBA',
-    arriveTitle: 'Llegamos a tu obra.',
-    arriveSub: 'Entregamos según el plan acordado. La instalación es opcional: si la sumás, nos hacemos cargo.',
-  },
-
-  responsible: {
-    eyebrow: 'Un solo responsable',
-    title: 'Todas las terminaciones. Un solo responsable.',
-    manyTitle: 'Con varios proveedores',
-    many: ['Una cotización por rubro', 'Un plazo por rubro', 'Un equipo por rubro', 'Nadie responde por el conjunto'],
-    oneTitle: 'Con TECNO.BUILD',
-    one: ['1 cotización', '1 plan de entrega', 'Instalación opcional', 'Un responsable de punta a punta'],
-    price: 'Y como compramos en origen, la relación entre precio y calidad juega a favor de tu obra.',
-    lines: ['Pisos', 'Puertas', 'Cocinas', 'Baños', '+ Más'],
-    supplier: (n: number) => `Proveedor ${n}`,
-    figAria: 'Una línea por categoría, cada una hacia un proveedor distinto, que se unen en una sola línea naranja: TECNO.BUILD.',
-  },
-
-  showcase: {
-    eyebrow: 'Catálogo',
-    title: 'Tu edificio, piso por piso.',
-    lead: 'En el catálogo elegís cada terminación sobre el corte del edificio, la configurás y la sumás a tu cotización.',
-    cta: 'Armá tu cotización',
-  },
-
-  clients: {
-    eyebrow: 'Empresas que confiaron en nosotros',
-    title: 'Ya construyen con nosotros.',
-    tagsAria: 'Qué les trajimos',
-  },
-
-  faq: {
-    eyebrow: 'Tus dudas',
-    items: [
-      {
-        q: 'No los conozco.',
-        a: (
-          <>
-            Es razonable: somos nuevos como marca, TECNO.BUILD arrancó a mediados de 2026. Pero <b>desde 2001 importamos
-            con <EtgLink />, trayendo productos de computación</b>. Ahora usamos esa experiencia en la obra, con un objetivo:
-            simplificar la búsqueda de proveedores y la importación para bajar el costo de construir.
-            Elegimos las fábricas, probamos las muestras y te traemos <b>terminaciones de excelente calidad al mejor precio</b>,
-            directo de origen a tu obra.
-          </>
-        ),
-      },
-      {
-        q: '¿Y si se atrasa?',
-        a: <>Seguimos cada pedido de la fábrica a la obra: producción, embarque, tránsito y despacho. <b>Tenés un solo contacto</b> que te avisa en qué etapa está tu material.</>,
-      },
-      {
-        q: '¿Y si algo falla?',
-        a: <><b>Nos llamás a nosotros.</b> Respondemos por lo que te traemos y, si también lo instalamos, por la instalación. No hay un proveedor del producto y otro de la instalación pasándose la responsabilidad.</>,
-      },
-    ],
+  home: {
+    illustrative: 'Imagen ilustrativa',
+    heroAlt: 'Torres en construcción con grúas, al atardecer',
+    // 2 · ¿Qué traen?
+    products: {
+      title: pend('título del bloque «¿Qué traen?»'),
+      variantsAria: 'Variantes',
+      items: [
+        { id: 'barandas', name: 'Barandas', variants: ['Hierro', 'Aluminio'], alt: 'Baranda de vidrio en un balcón' },
+        { id: 'ventanas', name: 'Ventanas', variants: ['PVC', 'Aluminio', 'Con o sin rotura de puente térmico', 'Vidrio simple o DVH'], alt: 'Fachada de edificio con ventanas' },
+        { id: 'mamparas', name: 'Mamparas', variants: ['Vidrio simple', 'Detalles de aluminio o PVC'], alt: 'Mampara de vidrio en un baño' },
+      ],
+      alsoK: pend('rótulo «también traemos»'),
+      also: ['Puertas', 'Pisos', 'Cocinas', 'Baños'],
+    },
+    // 3 · ¿Cómo lo hacen?
+    how: {
+      title: 'Nuestro equipo está en China.',
+      lead: pend('bajada del bloque «¿Cómo lo hacen?» (1–2 frases)'),
+      routeAria: 'Recorrido del pedido: de la fábrica en China a tu obra',
+      route: [
+        { place: 'Fábrica', coord: 'China' },
+        { place: 'Shenzhen', coord: 'China' },
+        { place: 'En tránsito', coord: 'Océano' },
+        { place: 'Tu obra', coord: 'AMBA' },
+      ],
+      chinaK: 'China',
+      china: [
+        { title: 'Contacto directo.', body: 'Nuestro equipo habla con la fábrica y está ahí, al servicio de tu pedido.' },
+        { title: 'Visita y muestras.', body: 'Viajamos, analizamos y traemos muestras antes de decidir.' },
+        { title: 'Validación en Shenzhen.', body: <>Con tu pedido en firme, lo revisamos en Shenzhen, junto a <PdLink />.</> },
+        { title: 'Control contra el plano.', body: 'Verificamos materiales y embalaje, y volvemos a medir.' },
+        { title: 'Envío.', body: 'Recién cuando está en condiciones, sale hacia tu obra.' },
+      ],
+      argK: 'Argentina',
+      arg: [
+        { title: pend('Argentina · ítem 1'), body: pend('1 línea') },
+        { title: pend('Argentina · ítem 2'), body: pend('1 línea') },
+        { title: pend('Argentina · ítem 3'), body: pend('1 línea') },
+      ],
+      photoChina: 'Corte de un perfil de ventana en un taller',
+      photoArg: 'Grúas de una obra al atardecer',
+      photoRoute: 'Puerto de contenedores con grúas',
+    },
+    // 4 · ¿Por qué confiar?
+    trust: {
+      title: 'De la tecnología a la obra.',
+      lead: 'Después de más de 20 años importando tecnología, en 2026 abrimos una nueva rama: TECNO.BUILD, con terminaciones de obra.',
+      group: <>Parte de <EtgLink />. Un grupo que importa desde China desde 2004.</>,
+      clientsK: pend('rótulo de clientes'),
+      clients: [
+        { name: 'Sentire', url: 'https://sentire.com.ar/', logo: '/clientes/sentire.svg', w: 284, h: 103, what: 'Barandas y puertas', year: '2026–2027' },
+        { name: 'Jofranja', url: 'http://jofranja.com.ar/', logo: '/clientes/jofranja.png', w: 446, h: 128, what: 'Barandas y ventanas', year: '2026–2027' },
+      ],
+      chart: pend('gráfico «la mejor calidad al menor costo posible» (P2)'),
+    },
+    // 5 · Agendá una reunión
+    meeting: {
+      title: 'Agendá una reunión.',
+      lead: pend('bajada del cierre (1 frase)'),
+      send: 'Agendá una reunión',
+    },
   },
 
   forms: {
@@ -186,10 +159,6 @@ export const es = {
   },
 
   contact: {
-    eyebrow: 'Contacto',
-    title: 'Contanos tu obra.',
-    lead: 'Dejanos tus datos y te contactamos para responder tus dudas y armar tu cotización.',
-    toCatalog: 'Armá tu cotización en el catálogo →',
     project: 'Tu obra',
     projectPh: 'Ubicación, etapa, tipologías, qué terminaciones buscás…',
   },

@@ -13,24 +13,19 @@ import { SelectionSummary } from '@/components/SelectionSummary';
 import { Toast } from '@/components/Toast';
 import { Footer } from '@/components/Footer';
 import { StructuredData } from '@/components/StructuredData';
-import { Hero } from '@/sections/Hero';
-import { About } from '@/sections/About';
-import { Origin } from '@/sections/Origin';
-import { Responsible } from '@/sections/Responsible';
-import { BuildingShowcase } from '@/sections/BuildingShowcase';
-import { Clients } from '@/sections/Clients';
-import { Faq } from '@/sections/Faq';
+import { Hero } from '@/sections/home/Hero';
+import { Products } from '@/sections/home/Products';
+import { How } from '@/sections/home/How';
+import { Trust } from '@/sections/home/Trust';
 import { Contact } from '@/sections/Contact';
-
-// Índice lateral de capítulos: ids de sección (los textos están en el diccionario, chrome.chapters).
-const CHAPTERS = ['quienes', 'origen', 'responsable', 'edificio', 'empresas', 'dudas', 'contacto'] as const;
+import '@/sections/home/home.css';
 
 export const homeMetadata = (locale: Locale): Metadata => {
   const t = (locale === 'en' ? en : es).meta;
   return { title: t.homeTitle, description: t.homeDesc, alternates: alternates(locale, 'home') };
 };
 
-// Quiénes somos: quiénes son, cómo importan y quiénes confiaron. El catálogo vive en /catalogo/ y la cotización en /cotizar/.
+// Portada en cinco bloques, una pregunta cada uno: ¿qué hacen? ¿qué traen? ¿cómo lo hacen? ¿por qué confiar? Agendá una reunión. El catálogo vive en /catalogo/ y la cotización en /cotizar/.
 export function HomePage({ locale }: { locale: Locale }) {
   return (
     <I18nProvider locale={locale}>
@@ -39,15 +34,12 @@ export function HomePage({ locale }: { locale: Locale }) {
         <RecorridoProvider>
           <SmoothScroll />
           <Reveals />
-          <PageChrome page="home" chapters={CHAPTERS} />
+          <PageChrome page="home" />
           <main>
             <Hero />
-            <About />
-            <Origin />
-            <Responsible />
-            <BuildingShowcase />
-            <Clients />
-            <Faq />
+            <Products />
+            <How />
+            <Trust />
             <Contact />
           </main>
           <Footer />

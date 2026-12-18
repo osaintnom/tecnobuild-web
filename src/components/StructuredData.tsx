@@ -46,7 +46,7 @@ export function siteNodes(locale: Locale): object[] {
       description: t.meta.homeDesc,
       slogan: t.hero.title.join(' '),
       knowsAbout: [...t.hero.cats, ...RUBROS.map(ct.rubro)],
-      location: ['Buenos Aires', 'Hong Kong', 'Miami'].map((name) => ({ '@type': 'Place', name })),
+      location: ['Buenos Aires', 'Hong Kong'].map((name) => ({ '@type': 'Place', name })),
       contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: CONTACT.email, availableLanguage: ['es', 'en'] },
       areaServed: { '@type': 'AdministrativeArea', name: locale === 'en' ? 'Greater Buenos Aires (AMBA), Argentina' : 'Área Metropolitana de Buenos Aires (AMBA), Argentina' },
       address: { '@type': 'PostalAddress', addressLocality: 'Buenos Aires', addressCountry: 'AR' },
@@ -79,17 +79,6 @@ function graph(locale: Locale, page: PageId) {
       name: t.meta.quoteTitle,
       inLanguage: locale === 'en' ? 'en' : 'es-AR',
       isPartOf: { '@id': SITE_ID },
-    });
-  } else {
-    nodes.push({
-      '@type': 'FAQPage',
-      url: SITE_URL + ROUTES[locale].home,
-      inLanguage: locale === 'en' ? 'en' : 'es-AR',
-      mainEntity: t.faq.items.map((i) => ({
-        '@type': 'Question',
-        name: clean(textOf(i.q)),
-        acceptedAnswer: { '@type': 'Answer', text: clean(textOf(i.a)) },
-      })),
     });
   }
   return { '@context': 'https://schema.org', '@graph': nodes };
