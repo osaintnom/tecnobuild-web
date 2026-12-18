@@ -108,7 +108,8 @@ export const en: Dict = {
         prop('Meeting'), prop('Factory and samples'), prop('Quote'), prop('Validation in Shenzhen'),
         prop('Shipping by sea'), prop('Delivery and operations'), prop('Installation, if you add it'),
       ],
-      chinaK: prop('Our team is in China.'),
+      duoTitle: prop('Engineering in China and in Argentina.'),
+      chinaK: prop('In China'),
       china: [
         { title: prop('Direct contact.'), body: prop('Our team talks to the factory and is there at the service of your order.') },
         { title: prop('Visit and samples.'), body: prop('We travel, analyze and bring samples before deciding.') },

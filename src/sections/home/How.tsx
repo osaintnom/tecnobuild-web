@@ -37,7 +37,7 @@ export function ArgColumn() {
       <ul className="steps">
         {t.arg.map((s, i) => (
           <li key={i}>
-            <span className="st-n st-dot" aria-hidden="true" />
+            <span className="st-n" aria-hidden="true">{i + 1}</span>
             <div><b><Txt>{s.title}</Txt></b> <span><Txt>{s.body}</Txt></span></div>
           </li>
         ))}
@@ -59,6 +59,7 @@ export function How() {
       <Recorrido />
       <section className="sec sec-alt sec-duo" data-tone="light" aria-label={t.routeAria}>
         <div className="wrap">
+          <h2 className="h2 duo-title"><Txt>{t.duoTitle}</Txt></h2>
           <div className={`duo${showArg ? '' : ' solo'}`}>
             <ChinaColumn />
             {showArg && <ArgColumn />}

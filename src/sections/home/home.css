@@ -55,7 +55,7 @@
 .steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:baseline;line-height:1.5}
 .steps b{font-weight:600}
 .st-n{display:inline-grid;place-items:center;width:28px;height:28px;border:1.5px solid var(--naranja);border-radius:50%;font:500 var(--mono-xs)/1 var(--mono);color:var(--naranja-osc);align-self:start}
-.st-dot{border-style:dashed}
+.duo-title{margin:0 0 clamp(28px,4vw,48px);overflow-wrap:break-word;text-wrap:balance}
 @media (max-width:900px){.duo{grid-template-columns:minmax(0,1fr);gap:48px}}
 
 /* 4 · Por qué confiar */
