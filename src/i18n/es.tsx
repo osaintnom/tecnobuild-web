@@ -189,7 +189,7 @@ export const es = {
       timeline: [
         { year: '2004', name: '', url: '', logo: '', title: prop('Empezamos a importar.'), body: <><EtgLink /> empieza a importar desde China.</> },
         { year: '', name: 'Eurocase', url: '', logo: '', title: '', body: 'Importación de tecnología: empresa líder en notebooks y tablets.' },
-        { year: '', name: 'T-GO', url: 'https://t-go.com.ar', logo: '', title: '', body: prop('Importación de productos varios.') },
+        { year: '', name: 'T-GO', url: 'https://t-go.com.ar', logo: '/grupo/t-go.png', title: '', body: prop('Importación de productos varios.') },
         // Tabi: descripción según un texto que pegó el usuario; falta que confirme que es correcta (por eso, propuesta)
         { year: '', name: 'Tabi', url: '', logo: '', title: '', body: prop('Desarrollamos Tabi, la línea de tablets de Eurocase para chicos, familias y escuelas.') },
         { year: '2026', name: '', url: '', logo: '', title: prop('Nace TECNO.BUILD.'), body: 'Abrimos una nueva rama, con terminaciones de obra.' },

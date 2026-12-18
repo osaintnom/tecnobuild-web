@@ -13,7 +13,10 @@
 .tl-dot{position:absolute;left:0;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--naranja)}
 .tl-year{align-self:end;font:600 clamp(2.4rem,4.6vw,4.4rem)/1 var(--display);font-stretch:115%;letter-spacing:-.04em;color:var(--naranja-osc)}
 .tl-logo{align-self:end;display:flex;align-items:flex-end;height:var(--tl-h);font:600 clamp(1.4rem,2.2vw,2rem)/1 var(--display);font-stretch:112%;letter-spacing:-.02em;color:var(--carbon);overflow-wrap:break-word;min-width:0}
-.tl-logo img{display:block;max-width:100%;max-height:100%;object-fit:contain;object-position:left bottom}
+/* Logos de las empresas del recorrido: en carbón (el archivo ya viene así), alto parejo con los nombres en texto */
+.tl-logo img{display:block;width:auto;height:clamp(30px,3.2vw,42px);max-width:100%;object-fit:contain;object-position:left bottom}
+.tl-logo a:has(img){border-bottom:0;padding-bottom:0}
+.tl-logo a:has(img):hover img{opacity:.75}
 .tl-tx{display:grid;gap:6px;align-content:start}
 .tl-t{margin:0;font:600 1.05rem/1.3 var(--display);font-stretch:108%;color:var(--carbon)}
 .tl-b{margin:0;max-width:28ch;color:var(--gris-osc);line-height:1.5}
