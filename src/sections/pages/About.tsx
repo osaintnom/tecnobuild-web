@@ -75,12 +75,12 @@ export function AboutBody() {
             </li>
           ))}
         </ul>
-        {/* Cierre de «El equipo» (pedido del usuario, 18/12/2026): el mapa con avatares chicos en cada punta (China: David y
-            Jerry; Buenos Aires: Axel, Olivier y Facundo, confirmado por el usuario), la frase de Negocio y, como continuación
-            del mapa, las dos oficinas (ya no es un bloque aparte). */}
+        {/* Cierre de «El equipo» (pedido del usuario, 18/12/2026): el mapa con avatares chicos en cada punta (David y Jerry en
+            Shenzhen, no en Hong Kong, que es solo la oficina de búsqueda de fábricas y no lleva personas; Axel, Olivier y Facundo
+            en Buenos Aires), la frase de Negocio y, como continuación del mapa, las dos oficinas (ya no es un bloque aparte). */}
         <div className="team-mapa tone-dark">
           <Mapa roles={how.map.roles} aria={t.mapAria} listAria={how.map.listAria} marcas={[
-            { city: 'Hong Kong', lado: 'arriba-izq', node: <Avatares gente={t.team.filter((p) => p.lado === 'china')} /> },
+            { city: 'Shenzhen', lado: 'abajo-izq', node: <Avatares gente={t.team.filter((p) => p.lado === 'china')} /> },
             { city: 'Buenos Aires', lado: 'arriba-der', node: <Avatares gente={t.team.filter((p) => p.lado === 'ba')} /> },
           ]} />
           <p className="team-mapa-k"><Txt>{t.mapClose}</Txt></p>

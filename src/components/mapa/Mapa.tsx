@@ -13,7 +13,7 @@ import './mapa.css';
 const X0 = 155; // corte en el Atlántico, a 25° O
 const MUNDO = 360;
 const ANCHO = { x: X0, y: 12, w: 360, h: 136 }; // de 78° N a 58° S
-const COMPACTO = { x: 228, y: 4, w: 282, h: 176 }; // mobile: de China a las Américas, con aire arriba (avatares) y abajo (rótulo)
+const COMPACTO = { x: 218, y: 4, w: 292, h: 176 }; // mobile: de China a las Américas, con aire arriba (avatares) y abajo (rótulo)
 type Vista = typeof ANCHO;
 const MAX_COMPACTO = 720; // px de ancho del mapa por debajo de los cuales se usa la vista compacta
 
@@ -38,7 +38,7 @@ const LADOS = {
 } as const;
 
 /** Marca en HTML sobre una ciudad del mapa (por ejemplo, los avatares del equipo en Nosotros). `lado`: hacia dónde se abre desde el punto. */
-export type MarcaMapa = { city: string; lado: 'arriba-izq' | 'arriba-der'; node: ReactNode };
+export type MarcaMapa = { city: string; lado: 'arriba-izq' | 'arriba-der' | 'abajo-izq'; node: ReactNode };
 
 export function Mapa({ roles, aria, listAria, marcas = [] }: { roles: Record<string, string>; aria: string; listAria: string; marcas?: MarcaMapa[] }) {
   const ref = useRef<HTMLDivElement>(null);

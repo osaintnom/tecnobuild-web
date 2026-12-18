@@ -1,6 +1,6 @@
 /* Mapa (Mapa.tsx): planisferio en líneas de 1 px sobre carbón; el hilo naranja es la barra del logo. Los trazos no cambian de grosor con el tamaño. */
 .mp{width:100%;aspect-ratio:360 / 136}
-.mp[data-compacto]{aspect-ratio:282 / 176}
+.mp[data-compacto]{aspect-ratio:292 / 176}
 .mp-svg{display:block;width:100%;height:100%;overflow:hidden;--k:3.3}
 .mp[data-compacto] .mp-svg{--k:1.3}
 .mp-svg path,.mp-svg circle{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
@@ -19,7 +19,6 @@
 .mp-n,.mp-r{font-family:var(--mono);paint-order:stroke;stroke:var(--carbon);stroke-width:4px;stroke-linejoin:round}
 .mp-n{font-size:var(--mono-s);font-weight:500;fill:var(--hueso)}
 .mp-r{font-size:var(--mono-xs);font-weight:400;fill:var(--gris-claro)}
-/* Mobile (vista compacta): solo los nombres de las dos oficinas. Los roles y «Shenzhen» salen del mapa (se pisaban con el hilo y se cortaban:
-   «Validación con Perfect Displa»); lo dicen las tarjetas de abajo. El punto de Shenzhen queda, es donde nace el hilo. */
+/* Mobile (vista compacta): sin los roles (se pisaban con el hilo y se cortaban: «Validación con Perfect Displa»); lo dicen las tarjetas
+   de abajo. El nombre «Shenzhen» y su guía sí van: es donde están David y Jerry (Nosotros) y donde nace el hilo. */
 .mp[data-compacto] .mp-r{display:none}
-.mp[data-compacto] [data-ciudad="Shenzhen"] :is(.mp-n,.mp-guia){display:none}
