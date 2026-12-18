@@ -1,5 +1,5 @@
 'use client';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { type CSSProperties, type ReactNode, useLayoutEffect, useRef, useState } from 'react';
 import { PLACES } from '@/content/site';
 import { gsap, MQ_ANIM, ScrollTrigger, useGSAP } from '@/lib/motion';
 import { TIERRA } from './tierra';
@@ -37,7 +37,10 @@ const LADOS = {
   right: { gx: 20, gy: 0, a: 'start', n: -1 },
 } as const;
 
-export function Mapa({ roles, aria, listAria }: { roles: Record<string, string>; aria: string; listAria: string }) {
+/** Marca en HTML sobre una ciudad del mapa (por ejemplo, los avatares del equipo en Nosotros). `lado`: hacia dónde se abre desde el punto. */
+export type MarcaMapa = { city: string; lado: 'abajo-izq' | 'arriba'; node: ReactNode };
+
+export function Mapa({ roles, aria, listAria, marcas = [] }: { roles: Record<string, string>; aria: string; listAria: string; marcas?: MarcaMapa[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const [compacto, setCompacto] = useState(false);
@@ -102,6 +105,12 @@ export function Mapa({ roles, aria, listAria }: { roles: Record<string, string>;
           );
         })}
       </svg>
+      {marcas.map((m) => {
+        const p = PLACES.find((q) => q.city === m.city)!;
+        const [x, y] = pos(p.lat, p.lon);
+        const at = { left: `${((x - v.x) / v.w) * 100}%`, top: `${((y - v.y) / v.h) * 100}%` } as CSSProperties;
+        return <div className={`mp-marca mp-marca-${m.lado}`} style={at} key={m.city}>{m.node}</div>;
+      })}
       <ul className="vh" aria-label={listAria}>
         {PLACES.map((p) => <li key={p.city}>{p.city}. {roles[p.city]}</li>)}
       </ul>
