@@ -95,7 +95,7 @@
 .trust-col .more{margin-top:8px}
 
 /* 4 · Por qué confiar */
-.trust{margin-top:clamp(64px,9vw,128px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--col-gap);align-items:start}
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--col-gap);align-items:start}
 .trust-col{display:grid;gap:22px;align-content:start;padding-top:20px;border-top:2px solid var(--carbon)}
 .trust-group{margin:0;font:600 var(--t-h3)/1.15 var(--display);font-stretch:108%;letter-spacing:-.015em;text-wrap:balance}
 .trust-k{margin:0;font:500 var(--mono-s)/1.2 var(--mono);color:var(--gris-osc)}
