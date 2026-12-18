@@ -104,7 +104,7 @@ export const en: Dict = {
       lead: prop('We follow your order in China and in Argentina.'),
       routeAria: 'The steps of an order, from the first meeting to installation',
       steps: [
-        prop('Meeting'), prop('Quote'), prop('Factory and samples'), prop('Validation in Shenzhen'),
+        prop('Meeting'), prop('Factory and samples'), prop('Quote'), prop('Validation in Shenzhen'),
         prop('Shipping by sea'), prop('Delivery on site'), prop('Installation, if you add it'),
       ],
       chinaK: prop('Our team is in China.'),
@@ -137,8 +137,8 @@ export const en: Dict = {
       notice: prop('Tracking'),
       stops: [
         { place: pend('EN: lugar'), coord: '', title: prop('Meeting.'), body: prop('You tell us what your project needs.'), estado: prop('Meeting held') },
-        { place: pend('EN: lugar'), coord: '', title: prop('Quote.'), body: prop('After the meeting, we send you the quote.'), estado: prop('Quote sent') },
         { place: 'Hong Kong', coord: 'China', title: prop('Factory and samples.'), body: prop('We find the factory, visit it and test samples before deciding.'), estado: prop('Samples approved') },
+        { place: pend('EN: lugar'), coord: '', title: prop('Quote.'), body: prop('Once the factory is chosen and the samples tested, we send you the quote.'), estado: prop('Quote sent') },
         { place: 'Shenzhen', coord: 'China', title: prop('Validation.'), body: <Prop>Once your order is firm, we check it together with <PdLink />.</Prop>, estado: prop('Validated') },
         { place: 'In transit', coord: 'Sea', title: prop('Shipping by sea.'), body: prop('It leaves only when it is in proper condition. We follow the shipment throughout the journey.'), estado: prop('In transit') },
         { place: 'Buenos Aires', coord: '', title: prop('Dispatch and delivery.'), body: prop('We handle the import and dispatch, and take it to your site.'), estado: prop('Dispatched') },
@@ -219,8 +219,8 @@ export const en: Dict = {
       columnsTitle: prop('In China and in Argentina'),
       stages: [
         { body: pend('EN: Reunión'), photo: '/fotos/obra-1.jpg', alt: '' },
-        { body: pend('EN: Cotización'), photo: '/fotos/obra-1.jpg', alt: '' },
         { body: prop('We look for factories from our Hong Kong office. We visit factories of every kind, mostly windows and railings.'), photo: '/fotos/taller-muestra.jpg', alt: 'Sample of a black aluminium frame' },
+        { body: pend('EN: Cotización'), photo: '/fotos/obra-1.jpg', alt: '' },
         { body: pend('EN: Validación'), photo: '/fotos/taller-marco.jpg', alt: 'Hands holding a frame section' },
         { body: prop('Orders travel by sea, straight from the factory to Argentina.'), photo: '/fotos/logistica-puerto.jpg', alt: 'Container terminal seen from above' },
         { body: prop('From the Buenos Aires office, an operations and administration team handles administration, communication and staff management.'), photo: '/fotos/obra-2.jpg', alt: 'Construction cranes at dusk' },

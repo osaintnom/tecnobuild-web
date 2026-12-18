@@ -109,7 +109,7 @@ export const es = {
       lead: prop('Seguimos tu pedido en China y en la Argentina.'),
       routeAria: 'Los pasos del pedido, de la reunión a la instalación',
       steps: [
-        prop('Reunión'), prop('Cotización'), prop('Fábrica y muestras'), prop('Validación en Shenzhen'),
+        prop('Reunión'), prop('Fábrica y muestras'), prop('Cotización'), prop('Validación en Shenzhen'),
         prop('Envío por mar'), prop('Entrega en obra'), prop('Instalación, si la sumás'),
       ],
       chinaK: 'Nuestro equipo está en China.',
@@ -145,8 +145,8 @@ export const es = {
       notice: prop('Seguimiento'),
       stops: [
         { place: pend('lugar (sin confirmar)'), coord: '', title: prop('Reunión.'), body: prop('Nos contás qué necesitás para tu obra.'), estado: prop('Reunión hecha') },
-        { place: pend('lugar (sin confirmar)'), coord: '', title: prop('Cotización.'), body: prop('Después de la reunión, te pasamos la cotización.'), estado: prop('Cotización enviada') },
         { place: 'Hong Kong', coord: 'China', title: prop('Fábrica y muestras.'), body: prop('Buscamos la fábrica, la visitamos y probamos muestras antes de decidir.'), estado: prop('Muestras aprobadas') },
+        { place: pend('lugar (sin confirmar)'), coord: '', title: prop('Cotización.'), body: prop('Con la fábrica elegida y las muestras probadas, te pasamos la cotización.'), estado: prop('Cotización enviada') },
         { place: 'Shenzhen', coord: 'China', title: prop('Validación.'), body: <Prop>Con tu pedido en firme, lo revisamos junto a <PdLink />.</Prop>, estado: prop('Validado') },
         { place: 'En tránsito', coord: 'Mar', title: prop('Envío por mar.'), body: prop('Sale recién cuando está en condiciones. Seguimos el envío durante todo el viaje.'), estado: prop('En tránsito') },
         { place: 'Buenos Aires', coord: '', title: prop('Despacho y entrega.'), body: prop('Nos ocupamos de la importación y el despacho, y lo llevamos hasta tu obra.'), estado: prop('Despachado') },
@@ -240,8 +240,8 @@ export const es = {
       // Solo se muestran las etapas con texto nuevo (las que Inicio no dice); las pendientes no aparecen hasta que haya hechos.
       stages: [
         { body: pend('Reunión: quién la atiende y qué se trata'), photo: '/fotos/obra-1.jpg', alt: 'Torres en construcción con grúas, al atardecer' },
-        { body: pend('Cotización: qué incluye y quién la prepara'), photo: '/fotos/obra-1.jpg', alt: '' },
         { body: prop('Buscamos las fábricas desde nuestra oficina de Hong Kong. Visitamos fábricas de todo tipo, sobre todo de ventanas y barandas.'), photo: '/fotos/taller-muestra.jpg', alt: 'Muestra de un marco de aluminio negro' },
+        { body: pend('Cotización: qué incluye y quién la prepara'), photo: '/fotos/obra-1.jpg', alt: '' },
         { body: pend('Validación: qué pone cada uno'), photo: '/fotos/taller-marco.jpg', alt: 'Manos con la sección de un marco' },
         { body: prop('Los pedidos viajan por vía marítima, directo de la fábrica a la Argentina.'), photo: '/fotos/logistica-puerto.jpg', alt: 'Terminal de contenedores vista desde arriba' },
         { body: prop('Desde la oficina de Buenos Aires, un equipo operativo y administrativo se ocupa de la administración, la comunicación y el manejo del personal.'), photo: '/fotos/obra-2.jpg', alt: 'Grúas de una obra al atardecer' },

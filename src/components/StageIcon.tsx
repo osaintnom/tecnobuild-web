@@ -1,7 +1,7 @@
 /**
  * Íconos de línea para cada etapa del recorrido «De la fábrica a tu obra» (bloque 3 de Inicio).
  * Mismo trazo que el corte del edificio; la parte en naranja (.ac) se enciende cuando la etapa está activa.
- * Orden (las 7 etapas de docs/textos-portada.md, 3a-bis): 0 reunión · 1 cotización · 2 fábrica y muestras · 3 validación ·
+ * Orden (las 7 etapas de docs/textos-portada.md, 3a-bis): 0 reunión · 1 fábrica y muestras · 2 cotización · 3 validación ·
  * 4 envío por mar · 5 despacho y entrega · 6 instalación.
  */
 const PATHS: React.ReactNode[] = [
@@ -10,19 +10,19 @@ const PATHS: React.ReactNode[] = [
     <path d="M6 10h30v20H18l-8 7v-7H6z" />
     <path className="ac" d="M42 22h12v18h-4v7l-8-7H28v-6" />
   </>,
-  // Cotización: hoja con renglones y total
-  <>
-    <path d="M14 6h24l10 10v38H14z" />
-    <path d="M38 6v10h10" />
-    <path d="M20 24h22M20 31h22M20 38h14" />
-    <path className="ac" d="M20 46h22" />
-  </>,
   // Fábrica y muestras: muestra bajo la lupa
   <>
     <rect x="6" y="30" width="22" height="16" />
     <path d="M6 38h22" />
     <circle className="ac" cx="34" cy="20" r="11" />
     <path className="ac" d="M42 28l12 12" />
+  </>,
+  // Cotización: hoja con renglones y total
+  <>
+    <path d="M14 6h24l10 10v38H14z" />
+    <path d="M38 6v10h10" />
+    <path d="M20 24h22M20 31h22M20 38h14" />
+    <path className="ac" d="M20 46h22" />
   </>,
   // Validación: marco medido contra el plano
   <>
