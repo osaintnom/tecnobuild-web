@@ -153,14 +153,16 @@ html[data-revision] .tone-dark .pend.prop{background:var(--naranja-t14)}
 /* Cierre de cada bloque: el llamado principal (CtaReunion.tsx) y, al lado, un link secundario */
 .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:clamp(28px,4vw,48px)}
 @media (max-width:560px){.cta-row .btn-primary{flex:1 1 auto}}
-/* Llamado destacado (CtaReunion destacado): centrado, un poco más grande y con un borde de brillo naranja que respira despacio.
+/* Botones de cierre de bloque (CtaReunion y el cierre de cada página): borde de brillo naranja que respira despacio (pedido del usuario).
    El brillo es una capa aparte (::before) y solo se anima su opacidad; con «reducir movimiento» queda quieto a media intensidad. */
-.cta-glow{justify-content:center;margin-top:clamp(40px,6vw,72px)}
-.cta-glow .btn-primary{position:relative;isolation:isolate;min-height:56px;padding:0 2rem;font-size:1rem;box-shadow:0 0 0 1px var(--naranja-t45)}
-.cta-glow .btn-primary::before{content:"";position:absolute;inset:-7px;z-index:-1;border:1px solid var(--naranja-t45);border-radius:6px;box-shadow:0 0 28px var(--naranja-t45),inset 0 0 12px var(--naranja-t14);opacity:.45;pointer-events:none;animation:ctaGlow 2.8s ease-in-out infinite}
-.cta-glow .btn-primary:hover::before,.cta-glow .btn-primary:focus-visible::before{opacity:1;animation-play-state:paused}
+.btn-glow{position:relative;isolation:isolate;box-shadow:0 0 0 1px var(--naranja-t45)}
+.btn-glow::before{content:"";position:absolute;inset:-7px;z-index:-1;border:1px solid var(--naranja-t45);border-radius:6px;box-shadow:0 0 28px var(--naranja-t45),inset 0 0 12px var(--naranja-t14);opacity:.45;pointer-events:none;animation:ctaGlow 2.8s ease-in-out infinite}
+.btn-glow:hover::before,.btn-glow:focus-visible::before{opacity:1;animation-play-state:paused}
 @keyframes ctaGlow{50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.cta-glow .btn-primary::before{animation:none;opacity:.7}}
+@media (prefers-reduced-motion:reduce){.btn-glow::before{animation:none;opacity:.7}}
+/* Destacado: además, centrado y un poco más grande */
+.cta-glow{justify-content:center;margin-top:clamp(40px,6vw,72px)}
+.cta-glow .btn-primary{min-height:56px;padding:0 2rem;font-size:1rem}
 @media (max-width:560px){.cta-glow .btn-primary{flex:0 1 auto}}
 
 /* Estados de teclado y toque (los de globals.css siguen valiendo; acá los de los elementos propios de la portada) */
