@@ -12,7 +12,7 @@ Sitio estático (Next.js + TypeScript, GSAP, Lenis) en español e inglés: quié
 - **Oficinas:** Hong Kong (búsqueda de fábricas) y Buenos Aires (venta e instalación). Miami no es parte de TECNO.BUILD: no se menciona. El producto viaja directo de la fábrica a la Argentina.
 - **Validación en Shenzhen** (confirmada 18/12/2026): equipo en China que contacta a la fábrica directo; con el pedido en firme, el producto se revisa en Shenzhen junto a Perfect Display (materiales, envío y medidas contra el plano) antes de enviarlo. No es oficina ni depósito propio de TECNO.BUILD.
 - **Alcance:** AMBA.
-- **Respaldo:** Eurotechnologie Group importa desde China desde 2004 (tecnología y productos varios; Eurocase y T-GO son del grupo). TECNO.BUILD arrancó a mediados de 2026.
+- **Respaldo:** Eurotechnologie Group exporta desde China a Latinoamérica desde 2004 (tecnología y productos varios; Eurocase y T-GO son del grupo). Hecho corregido por el usuario el 18/12: «exporta», no «importa». TECNO.BUILD arrancó a mediados de 2026.
 - **Cliente principal:** desarrolladoras y constructoras.
 
 ## Qué se puede afirmar
