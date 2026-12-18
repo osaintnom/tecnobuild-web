@@ -1,57 +1,26 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { Section } from '@/components/Section';
 import { Txt } from '@/components/Txt';
-import { Edificio } from '@/components/edificio/Edificio';
 import { ProductStrip } from '@/components/ProductStrip';
-import { MQ_ANIM } from '@/lib/motion';
+import { CtaReunion } from '@/components/CtaReunion';
 import { useI18n } from '@/i18n/I18nProvider';
 
-const ORDEN = ['barandas', 'ventanas', 'mamparas'] as const;
-
 /**
- * 2 · ¿Qué traen? El edificio acompaña a barandas, ventanas y mamparas: va resaltando una por vez (cada 2,6 s, solo mientras
- * se ve y con movimiento), y el mouse elige. Sin movimiento queda con las tres a media intensidad. Sin rótulos en el dibujo.
- * Debajo, el carrusel «Del catálogo» del sitio publicado (solo vidrio y aluminio) y una línea para lo demás que traemos.
+ * 2 · ¿Qué traen? Un solo bloque (pedido del usuario, 18/12/2026): título, bajada y el carrusel de fotos de barandas, ventanas y
+ * mamparas, cada una con su línea corta. Cierra con lo demás que traemos y el llamado. El edificio animado ya no va acá
+ * (los componentes quedan en src/components/edificio/).
  */
 export function Products() {
-  const { t: { home: { products: t, buildingAria } } } = useI18n();
-  const [active, setActive] = useState<string>('todos');
-  const ref = useRef<HTMLDivElement>(null);
-  const hover = useRef(false);
-
-  useEffect(() => {
-    if (!matchMedia(MQ_ANIM).matches) return;
-    let i = 0, timer = 0, visible = false;
-    const tick = () => { if (visible && !hover.current) setActive(ORDEN[i++ % ORDEN.length]); };
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      if (visible && !timer) { tick(); timer = window.setInterval(tick, 2600); }
-      if (!visible && timer) { clearInterval(timer); timer = 0; }
-    }, { threshold: 0.25 });
-    io.observe(ref.current!);
-    return () => { io.disconnect(); clearInterval(timer); };
-  }, []);
-
+  const { t: { home: { products: t }, hero }, href } = useI18n();
+  const descs = Object.fromEntries(t.items.map((p) => [p.id, p.desc]));
   return (
     <Section id="traemos" title={t.title} lead={t.lead}>
-      <div className="pe" data-active={active} ref={ref}>
-        <div className="pe-bld" role="img" aria-label={buildingAria}><Edificio /></div>
-        <ul className="pe-list">
-          {t.items.map((p, i) => (
-            <li className="pe-item" data-id={p.id} key={p.id}
-              onMouseEnter={() => { hover.current = true; setActive(p.id); }} onMouseLeave={() => { hover.current = false; }}>
-              <div className="pe-head">
-                <span className="prod-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="h3"><Txt>{p.name}</Txt></h3>
-                <p className="prod-desc"><Txt>{p.desc}</Txt></p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <ProductStrip />
+      <ProductStrip bare descs={descs} />
       <p className="also-line"><Txt>{t.alsoMore}</Txt></p>
+      <CtaReunion>
+        <Link className="btn btn-text" href={href('catalog')}>{hero.stripAll}</Link>
+      </CtaReunion>
     </Section>
   );
 }

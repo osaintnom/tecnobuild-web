@@ -140,34 +140,12 @@ html[data-revision] .tone-dark .pend.prop{background:var(--naranja-t14)}
 .arg-items p{margin:0;line-height:1.5;color:var(--gris-osc)}
 @media (max-width:900px){.arg-items{grid-template-columns:minmax(0,1fr);gap:28px}}
 
-/* ---- 2 · Lo que traemos: edificio que resalta cada producto, junto a su foto ---- */
-.pe{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start}
-.pe-bld{position:sticky;top:calc(var(--hdr) + 24px);height:min(72vh,640px);padding:clamp(12px,2vw,24px);background:var(--carbon)}
-.pe-list{list-style:none;margin:0;padding:0;display:grid;gap:clamp(20px,2.6vw,32px)}
-.pe-item{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,2.4vw,32px);align-items:start;padding-top:18px;border-top:2px solid var(--carbon);transition:border-color .3s}
-.pe-item .foto{aspect-ratio:1/1!important}
-.pe-head{display:grid;gap:8px}
-.pe-item .h3{font-size:clamp(1.7rem,3vw,2.6rem)}
-.prod-desc{margin:12px 0 0;max-width:38ch;line-height:1.5;color:var(--gris-osc)}
-.pe[data-active="barandas"] .pe-item[data-id="barandas"],.pe[data-active="ventanas"] .pe-item[data-id="ventanas"],.pe[data-active="mamparas"] .pe-item[data-id="mamparas"]{border-color:var(--naranja)}
-.pe-item .prod-n{transition:color .3s}
-/* Edificio: sin JS o sin movimiento se ven las tres cosas resaltadas (todos); con JS va rotando, y el mouse elige */
-.pe .eg-lb,.pe .eg-thread{display:none}
-.pe .eg-ground{fill:var(--gris-t08);stroke:var(--gris-t30)}
-.pe .eg-pc-w,.pe .eg-pc-bl,.pe .eg-pc-r{opacity:1}
-.pe .eg-pc-w path{opacity:0;transition:opacity .45s}
-.pe .eg-pc-bl,.pe .eg-pc-r{opacity:0;transition:opacity .45s}
-.pe[data-active="todos"] .eg-pc-w path{opacity:.6}
-.pe[data-active="todos"] .eg-pc-bl,.pe[data-active="todos"] .eg-pc-r{opacity:.6}
-.pe[data-active="ventanas"] .eg-pc-w path:nth-child(n+3){opacity:1}
-.pe[data-active="mamparas"] .eg-pc-w path:nth-child(-n+2){opacity:1}
-.pe[data-active="barandas"] .eg-pc-bl,.pe[data-active="barandas"] .eg-pc-r{opacity:1}
-@media (max-width:900px){
-  .pe{grid-template-columns:minmax(0,1fr)}
-  .pe-bld{position:relative;top:auto;height:min(80vw,380px)}
-  .pe-item{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
-}
-@media (max-width:480px){.pe-item{grid-template-columns:minmax(0,1fr)}.pe-item .foto{aspect-ratio:4/3!important}}
+/* ---- 2 · Lo que traemos: un solo bloque con el carrusel; cada foto lleva la línea corta de su familia ---- */
+.strip-desc{display:block;max-width:40ch;font-size:.95rem;line-height:1.45;color:var(--gris-claro)}
+
+/* Cierre de cada bloque: el llamado principal (CtaReunion.tsx) y, al lado, un link secundario */
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:clamp(28px,4vw,48px)}
+@media (max-width:560px){.cta-row .btn-primary{flex:1 1 auto}}
 
 /* Estados de teclado y toque (los de globals.css siguen valiendo; acá los de los elementos propios de la portada) */
 .logo-cli:focus-visible,.link:focus-visible,.foot-nav a:focus-visible,.proy-logo:focus-visible,.team li:focus-visible{outline:2px solid var(--naranja);outline-offset:3px}
@@ -200,11 +178,9 @@ html[data-revision] .tone-dark .pend.prop{background:var(--naranja-t14)}
 @media (max-width:560px){.close-cta .btn{flex:1 1 auto}}
 
 /* Carrusel «Del catálogo» (ProductStrip, del sitio publicado) dentro de «Lo que traemos», sobre hueso */
-#traemos .strip{margin-top:clamp(48px,7vw,96px);background:var(--carbon);color:var(--hueso);padding:clamp(20px,3vw,40px)}
+#traemos .strip{margin-top:clamp(32px,5vw,64px);background:var(--carbon);color:var(--hueso);padding:clamp(20px,3vw,40px)}
 .also-line{margin:clamp(20px,3vw,32px) 0 0;font-size:var(--t-lead);color:var(--gris-osc)}
 
-/* «Lo que traemos»: sin fotos en las filas (las fotos de cada producto están en el carrusel de abajo) */
-.pe-item{grid-template-columns:minmax(0,1fr)}
 /* Carrusel: un solo tratamiento para todas las fotos (a sangre, mismo tono) */
 #traemos .strip-ph img{filter:saturate(.92) contrast(1.03)}
 #traemos .strip-ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 55%,var(--velo-55));pointer-events:none}
