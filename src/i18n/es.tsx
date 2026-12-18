@@ -366,7 +366,8 @@ export const es = {
   catalog: {
     eyebrow: 'Catálogo',
     title: 'Armá tu cotización.',
-    lead: 'Elegí cada terminación, configurala hasta el modelo exacto y sumala a tu cotización. Tocá el edificio o usá los filtros.',
+    // Sin la última oración («Tocá el edificio o usá los filtros.»): el edificio salió del catálogo (decisión del usuario, 18/12/2026)
+    lead: 'Elegí cada terminación, configurala hasta el modelo exacto y sumala a tu cotización.',
     testData: (date: string) => `Datos de prueba: el catálogo todavía no está confirmado. Actualizado el ${date}.`,
     stageHint: 'Corte · tocá un ambiente o un elemento',
     byTrade: 'Filtrar por rubro',
@@ -381,6 +382,12 @@ export const es = {
     clear: 'Limpiar filtros',
     inQuote: (k: number) => `✓ ${k} en tu cotización · Agregar otro`,
     configure: 'Configurar y agregar',
+    // Grupo y botón de un clic (propuesta de Negocio, docs/textos-paginas.md «Catálogo»)
+    otherTrades: prop('Otras terminaciones'),
+    add: prop('Sumar a tu selección'),
+    addShort: prop('Sumar'),
+    added: prop('Sumado'),
+    addAria: (n: string) => `Sumar ${n} a tu selección`,
     more: (n: number) => `Ver más (${n})`,
     notInFilters: (q: string, n: number) => `“${q}” no está en los filtros elegidos, pero hay ${pl(n, 'familia', 'familias')} en todo el catálogo.`,
     searchAll: 'Buscar en todo el catálogo',

@@ -1,39 +1,43 @@
 'use client';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { familyPath } from '@/i18n/config';
-import { AMBIENTES, CATALOGO, COLOR_HEX, FAMILIAS, RUBROS, type AmbId, type Familia } from '@/content/catalog';
+import { CATALOGO, COLOR_HEX, FAMILIAS, RUBROS, type Familia } from '@/content/catalog';
 import { useI18n } from '@/i18n/I18nProvider';
-import { floorsLabel } from '@/lib/building';
 import { useSelection } from '@/state/selection';
 import { useAbrirRecorrido } from '@/state/RecorridoProvider';
-import { BuildingSVG } from '@/components/BuildingSVG';
 import { ModelPreview } from '@/components/ModelPreview';
+import { Txt } from '@/components/Txt';
 import { Featured } from '@/components/Featured';
-import { ArmarAmbientes } from '@/components/recorrido/ArmarAmbientes';
+import './catalog.css';
 
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const PAGE = 24;
 const ALL_COLORS = Object.keys(COLOR_HEX).filter((c) => FAMILIAS.some((f) => f.colores.includes(c)));
 const ALL_WIDTHS = [...new Set(FAMILIAS.flatMap((f) => f.muebles))].sort((a, b) => a - b);
+/** Foco de TECNO.BUILD: vidrio y aluminio. Los demás rubros van juntos en «Otras terminaciones» (OTRAS). */
+const FOCO = ['Aberturas', 'Barandas', 'Mamparas y herrajes de baño'];
+const OTRAS = '__otras';
+const RUBROS_FOCO = RUBROS.filter((r) => FOCO.includes(r));
+const enRubro = (f: Familia, rubro?: string) => !rubro || (rubro === OTRAS ? !FOCO.includes(f.rubro) : f.rubro === rubro);
 
 /**
- * Catálogo real: una tarjeta por familia. El edificio y la grilla están conectados: tocar un elemento
- * del corte filtra esa categoría, la llave de un ambiente filtra el ambiente, y pasar por una tarjeta
- * marca su categoría en el corte. Cada familia se configura hasta un código TB exacto.
+ * Catálogo: una tarjeta por familia, primero vidrio y aluminio (barandas, aberturas, mamparas); lo demás, en «Otras terminaciones».
+ * Cada tarjeta suma la familia a la selección con un clic (el modelo exacto se define después, en la nota o en la reunión);
+ * tocar la tarjeta abre el recorrido para configurarla hasta un código TB exacto. Sin el edificio ni el «armalo paso a paso»
+ * (decisión del usuario, 18/12/2026: los componentes quedan en el repo).
  */
 export function CatalogView() {
-  const { selection, filtro, setFiltro } = useSelection();
+  const { selection, filtro, setFiltro, upsert, remove } = useSelection();
   const { abrirFamilia } = useAbrirRecorrido();
   const [query, setQuery] = useState('');
   const [color, setColor] = useState('');
   const [ancho, setAncho] = useState('');
   const [limit, setLimit] = useState(PAGE);
-  const bldRef = useRef<SVGSVGElement>(null);
-  const { t: { catalog: t, common, building: tb }, cat: ct, locale } = useI18n();
+  const { t: { catalog: t, common }, cat: ct, locale } = useI18n();
 
   // Ordenadas por el nombre que se ve (en inglés, por el nombre traducido)
-  const categorias = useMemo(() => [...new Set(FAMILIAS.filter((f) => (!filtro.rubro || f.rubro === filtro.rubro) && (!filtro.ambiente || f.ambiente === filtro.ambiente)).map((f) => f.categoria))].sort((a, b) => ct.categoria(a).localeCompare(ct.categoria(b))), [filtro.rubro, filtro.ambiente, ct]);
+  const categorias = useMemo(() => [...new Set(FAMILIAS.filter((f) => enRubro(f, filtro.rubro) && (!filtro.ambiente || f.ambiente === filtro.ambiente)).map((f) => f.categoria))].sort((a, b) => ct.categoria(a).localeCompare(ct.categoria(b))), [filtro.rubro, filtro.ambiente, ct]);
 
   // Coincide por texto (en español y en el idioma activo) o por código; un código de modelo (TB-HN-AL03-60) encuentra su familia (TB-HN-AL03).
   const matches = (f: (typeof FAMILIAS)[number], q: string) => {
@@ -46,7 +50,7 @@ export function CatalogView() {
     const q = norm(query.trim());
     return FAMILIAS.filter((f) =>
       (!filtro.ambiente || f.ambiente === filtro.ambiente) &&
-      (!filtro.rubro || f.rubro === filtro.rubro) &&
+      enRubro(f, filtro.rubro) &&
       (!filtro.categoria || f.categoria === filtro.categoria) &&
       (!color || f.colores.includes(color)) &&
       (!ancho || f.muebles.includes(Number(ancho))) &&
@@ -71,39 +75,15 @@ export function CatalogView() {
   }, []);
 
 
-  // Ambiente encendido en el corte: el filtrado, o el único ambiente de la categoría o rubro elegido
-  const activeAmb: AmbId | undefined = useMemo(() => {
-    if (filtro.ambiente) return filtro.ambiente;
-    if (!filtro.rubro && !filtro.categoria) return undefined;
-    const ambs = new Set(results.map((f) => f.ambiente));
-    if (ambs.has(undefined)) return undefined;
-    return ambs.size === 1 ? [...ambs][0] : undefined;
-  }, [filtro, results]);
-
-  // Categorías con modelos elegidos quedan encendidas en el corte
-  useEffect(() => {
-    const cats = new Set([...selection.values()].map((s) => FAMILIAS.find((f) => f.codigo === s.familia)?.categoria));
-    bldRef.current?.querySelectorAll<SVGGElement>('.hs').forEach((g) => g.classList.toggle('sel', cats.has(g.dataset.catg)));
-  }, [selection]);
-
-  function highlight(f: Familia | null) {
-    bldRef.current?.querySelectorAll<SVGGElement>('.hs').forEach((g) => g.classList.toggle('hl', !!f && g.dataset.catg === f.categoria));
-  }
-
-  function onStageClick(e: React.MouseEvent) {
-    const t = e.target as Element;
-    const brk = t.closest<SVGElement>('.brk');
-    if (brk?.dataset.cat) { setFiltro({ ambiente: brk.dataset.cat as AmbId }); return; }
-    const catg = t.closest<SVGElement>('[data-catg]')?.dataset.catg;
-    if (catg) {
-      const f = FAMILIAS.find((x) => x.categoria === catg);
-      setFiltro({ rubro: f?.rubro, categoria: catg });
-      document.getElementById('cat-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
   const countBy = (pred: (f: Familia) => boolean) => FAMILIAS.filter(pred).length;
   const inSel = (fam: string) => [...selection.values()].filter((s) => s.familia === fam).length;
+  // Sumar con un clic: la familia entra a la selección con su código de familia; el modelo exacto se define después.
+  const sumada = (f: Familia) => selection.has(f.codigo);
+  function sumar(f: Familia) {
+    if (sumada(f)) { remove(f.codigo); return; }
+    upsert({ codigo: f.codigo, familia: f.codigo, nombre: ct.fam(f).nombre, detalle: '', ambiente: f.ambiente, nota: '' });
+  }
+  const verAncho = filtro.rubro === OTRAS && ALL_WIDTHS.length > 0;
   const anyFilter = filtro.ambiente || filtro.rubro || filtro.categoria || color || ancho || query;
 
   return (
@@ -111,42 +91,28 @@ export function CatalogView() {
       <div className="wrap cat-head">
         <Featured />
         <p className="lead">{t.lead}</p>
-        <ArmarAmbientes />
-        {CATALOGO.prueba && <p className="b-note">{t.testData(CATALOGO.generado.split('-').reverse().join('/'))}</p>}
+        {CATALOGO.prueba && <p className="b-note cat-prueba">{t.testData(CATALOGO.generado.split('-').reverse().join('/'))}</p>}
       </div>
 
       <div className="wrap cat-grid">
-        <div className="cat-stage">
-          <div className="cat-stage-in" onClick={onStageClick}>
-            <BuildingSVG ref={bldRef} cat={activeAmb} className="up" />
-          </div>
-          {/* Los mismos ambientes que las llaves del corte, como botones: se usan con teclado y en mobile (donde las llaves no se ven) */}
-          <div className="cat-rooms" role="group" aria-label={t.byRoom}>
-            {AMBIENTES.map((a) => (
-              <button key={a.id} type="button" className="cat-room" aria-pressed={filtro.ambiente === a.id}
-                onClick={() => setFiltro(filtro.ambiente === a.id ? {} : { ambiente: a.id })}>
-                {ct.amb(a.id).corto}
-              </button>
-            ))}
-          </div>
-          <p className="b-ind" aria-live="polite">
-            {activeAmb ? <><b>{ct.amb(activeAmb).nombre}</b> · {floorsLabel(activeAmb, tb, common.and)}</> : t.stageHint}
-          </p>
-        </div>
-
         <div className="cat-main" id="cat-results">
           <div className="cat-tools">
             <div className="cat-chips" role="group" aria-label={t.byTrade}>
               <button type="button" className="cat-chip" aria-pressed={!filtro.rubro} onClick={() => setFiltro({ ambiente: filtro.ambiente })}>
                 {t.all}<small>{countBy((f) => !filtro.ambiente || f.ambiente === filtro.ambiente)}</small>
               </button>
-              {RUBROS.map((r) => (
+              {RUBROS_FOCO.map((r) => (
                 <button key={r} type="button" className="cat-chip" aria-pressed={filtro.rubro === r} onClick={() => setFiltro({ ambiente: filtro.ambiente, rubro: r })}>
                   {ct.rubro(r)}<small>{countBy((f) => f.rubro === r && (!filtro.ambiente || f.ambiente === filtro.ambiente))}</small>
                 </button>
               ))}
+              {RUBROS.length > RUBROS_FOCO.length && (
+                <button type="button" className="cat-chip" aria-pressed={filtro.rubro === OTRAS} onClick={() => setFiltro({ ambiente: filtro.ambiente, rubro: OTRAS })}>
+                  <Txt>{t.otherTrades}</Txt><small>{countBy((f) => !FOCO.includes(f.rubro) && (!filtro.ambiente || f.ambiente === filtro.ambiente))}</small>
+                </button>
+              )}
             </div>
-            <div className="cat-row">
+            <div className={`cat-row${verAncho ? '' : ' sin-ancho'}`}>
               <label className="cat-sel">
                 <span>{t.category}</span>
                 <select value={filtro.categoria ?? ''} onChange={(e) => setFiltro({ ...filtro, categoria: e.target.value || undefined })}>
@@ -154,13 +120,13 @@ export function CatalogView() {
                   {categorias.map((c) => <option key={c} value={c}>{ct.categoria(c)}</option>)}
                 </select>
               </label>
-              <label className="cat-sel">
+              {verAncho && <label className="cat-sel">
                 <span>{t.width}</span>
                 <select value={ancho} onChange={(e) => setAncho(e.target.value)}>
                   <option value="">{t.all}</option>
                   {ALL_WIDTHS.map((w) => <option key={w} value={w}>{w} mm</option>)}
                 </select>
-              </label>
+              </label>}
               <label className="cat-search">
                 <span>{t.search}</span>
                 <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.searchPh} />
@@ -193,7 +159,7 @@ export function CatalogView() {
                       {/* Enlace a la página de la familia (buscadores, abrir en otra pestaña); el clic común abre el recorrido en esa familia. */}
                       <Link className={`pcard${k ? ' in' : ''}`} href={familyPath(locale, f.codigo)} prefetch={false}
                         onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; e.preventDefault(); abrirFamilia(f.codigo, null, 'tarjeta'); }}
-                        onMouseEnter={() => highlight(f)} onMouseLeave={() => highlight(null)} onFocus={() => highlight(f)} onBlur={() => highlight(null)}>
+>
                         <ModelPreview className="pcard-pv" familia={f} color={color || undefined} />
                         <span className="pcard-k">{ct.categoria(f.categoria)}</span>
                         <span className="pcard-nm">{tr.nombre}</span>
@@ -204,6 +170,10 @@ export function CatalogView() {
                         )}
                         <span className="pcard-st">{k ? t.inQuote(k) : t.configure}</span>
                       </Link>
+                      <button type="button" className={`pcard-add${sumada(f) ? ' on' : ''}`} aria-pressed={sumada(f)}
+                        aria-label={t.addAria(tr.nombre)} onClick={() => sumar(f)}>
+                        {sumada(f) ? <Txt>{t.added}</Txt> : <><span className="add-full"><Txt>{t.add}</Txt></span><span className="add-short"><Txt>{t.addShort}</Txt></span></>}
+                      </button>
                     </li>
                   );
                 })}
