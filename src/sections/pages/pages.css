@@ -53,7 +53,7 @@
 .team-ini{font:600 clamp(2.2rem,4.4vw,3.6rem)/1 var(--display);font-stretch:115%;letter-spacing:-.03em;opacity:.9}
 .team-pend{display:none}
 html[data-revision] .team-pend{display:inline-block;position:absolute;left:50%;bottom:14%;transform:translateX(-50%);padding:3px 8px;background:var(--naranja-t22);color:var(--naranja-txt);font:500 .72rem/1 var(--body);white-space:nowrap}
-@media (max-width:560px){.team li{width:calc(50% - 12px)}}
+@media (max-width:560px){.team li{width:calc(50% - 12px)}.team-ph{width:min(100%,124px)}.team-ini{font-size:2rem}}
 /* Oficinas (bajo el mapa, sobre carbón) */
 .oficinas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--col-gap)}
 .oficinas li{display:grid;gap:8px;padding-top:20px;border-top:1px solid var(--carbon-line)}
