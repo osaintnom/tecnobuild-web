@@ -1,7 +1,7 @@
 // Textos del sitio en español (rioplatense, con vos). Fuente de verdad del copy: ver CLAUDE.md.
 // en.tsx tiene que tener exactamente las mismas claves (lo controla el tipo Dict).
 import { EtgLink, PdLink } from '@/components/EtgLink';
-import { pend } from '@/content/pendiente';
+import { pend, prop } from '@/content/pendiente';
 import type { PasoId, RecId } from '@/content/pasos';
 
 const pl = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -71,30 +71,28 @@ export const es = {
   home: {
     illustrative: 'Imagen ilustrativa',
     heroAlt: 'Torres en construcción con grúas, al atardecer',
-    // 2 · ¿Qué traen?
+    // 2 · ¿Qué traen? (propuesta de Negocio, 18/12/2026)
     products: {
-      title: pend('título del bloque «¿Qué traen?»'),
-      variantsAria: 'Variantes',
+      title: prop('Lo que traemos.'),
+      lead: prop('Hoy nos especializamos en vidrio y aluminio.'),
       items: [
-        { id: 'barandas', name: 'Barandas', variants: ['Hierro', 'Aluminio'], alt: 'Baranda de vidrio en un balcón' },
-        { id: 'ventanas', name: 'Ventanas', variants: ['PVC', 'Aluminio', 'Con o sin rotura de puente térmico', 'Vidrio simple o DVH'], alt: 'Fachada de edificio con ventanas' },
-        { id: 'mamparas', name: 'Mamparas', variants: ['Vidrio simple', 'Detalles de aluminio o PVC'], alt: 'Mampara de vidrio en un baño' },
+        { id: 'barandas', name: 'Barandas', desc: prop('Para exterior, balcón y escalera, de hierro o aluminio.'), alt: 'Baranda de vidrio en un balcón' },
+        { id: 'ventanas', name: prop('Ventanas y cerramientos'), desc: prop('De PVC o aluminio, con o sin rotura de puente térmico, con vidrio simple o doble (DVH).'), alt: 'Fachada de edificio con ventanas' },
+        { id: 'mamparas', name: prop('Mamparas de baño'), desc: prop('De vidrio simple, con detalles de aluminio o PVC.'), alt: 'Mampara de vidrio en un baño' },
       ],
-      alsoK: pend('rótulo «también traemos»'),
+      alsoK: prop('También traemos'),
       also: ['Puertas', 'Pisos', 'Cocinas', 'Baños'],
     },
-    // 3 · ¿Cómo lo hacen?
+    // 3 · ¿Cómo lo hacen? Los 7 pasos y la bajada son propuesta; el recorrido de China está aprobado (18/12/2026).
     how: {
-      title: 'Nuestro equipo está en China.',
-      lead: pend('bajada del bloque «¿Cómo lo hacen?» (1–2 frases)'),
-      routeAria: 'Recorrido del pedido: de la fábrica en China a tu obra',
-      route: [
-        { place: 'Fábrica', coord: 'China' },
-        { place: 'Shenzhen', coord: 'China' },
-        { place: 'En tránsito', coord: 'Océano' },
-        { place: 'Tu obra', coord: 'AMBA' },
+      title: prop('Del pedido a tu obra.'),
+      lead: prop('Seguimos tu pedido en China y en la Argentina.'),
+      routeAria: 'Los pasos del pedido, de la reunión a la instalación',
+      steps: [
+        prop('Reunión'), prop('Propuesta'), prop('Muestras'), prop('Validación en Shenzhen'),
+        prop('Envío'), prop('Entrega en obra'), prop('Instalación, si la sumás'),
       ],
-      chinaK: 'China',
+      chinaK: 'Nuestro equipo está en China.',
       china: [
         { title: 'Contacto directo.', body: 'Nuestro equipo habla con la fábrica y está ahí, al servicio de tu pedido.' },
         { title: 'Visita y muestras.', body: 'Viajamos, analizamos y traemos muestras antes de decidir.' },
@@ -102,11 +100,12 @@ export const es = {
         { title: 'Control contra el plano.', body: 'Verificamos materiales y embalaje, y volvemos a medir.' },
         { title: 'Envío.', body: 'Recién cuando está en condiciones, sale hacia tu obra.' },
       ],
-      argK: 'Argentina',
+      argK: prop('En la Argentina'),
+      // Sin confirmar (ingeniería de instalación, seguimiento de obra): no se publica ningún texto.
       arg: [
-        { title: pend('Argentina · ítem 1'), body: pend('1 línea') },
-        { title: pend('Argentina · ítem 2'), body: pend('1 línea') },
-        { title: pend('Argentina · ítem 3'), body: pend('1 línea') },
+        { title: pend('Argentina · ítem 1 (sin confirmar)'), body: pend('1 línea') },
+        { title: pend('Argentina · ítem 2 (sin confirmar)'), body: pend('1 línea') },
+        { title: pend('Argentina · ítem 3 (sin confirmar)'), body: pend('1 línea') },
       ],
       photoChina: 'Corte de un perfil de ventana en un taller',
       photoArg: 'Grúas de una obra al atardecer',
@@ -117,17 +116,17 @@ export const es = {
       title: 'De la tecnología a la obra.',
       lead: 'Después de más de 20 años importando tecnología, en 2026 abrimos una nueva rama: TECNO.BUILD, con terminaciones de obra.',
       group: <>Parte de <EtgLink />. Un grupo que importa desde China desde 2004.</>,
-      clientsK: pend('rótulo de clientes'),
+      clientsK: prop('Ya trabajamos con'),
       clients: [
         { name: 'Sentire', url: 'https://sentire.com.ar/', logo: '/clientes/sentire.svg', w: 284, h: 103, what: 'Barandas y puertas', year: '2026–2027' },
         { name: 'Jofranja', url: 'http://jofranja.com.ar/', logo: '/clientes/jofranja.png', w: 446, h: 128, what: 'Barandas y ventanas', year: '2026–2027' },
       ],
-      chart: pend('gráfico «la mejor calidad al menor costo posible» (P2)'),
+      chart: { legend: prop('Buscamos la mejor calidad al menor costo posible.'), x: prop('Costo'), y: prop('Calidad'), aria: 'Esquema sin cifras: buscamos el punto de más calidad con menos costo.' },
     },
     // 5 · Agendá una reunión
     meeting: {
-      title: 'Agendá una reunión.',
-      lead: pend('bajada del cierre (1 frase)'),
+      title: prop('Contanos tu obra.'),
+      lead: prop('Agendá una reunión y vemos qué necesitás.'),
       send: 'Agendá una reunión',
     },
   },

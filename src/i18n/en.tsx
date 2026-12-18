@@ -3,7 +3,7 @@
 // no superlatives. Same claims and limits as the Spanish site (see CLAUDE.md).
 // Vocabulary: "fit-out" for "terminaciones"; "site" or "project" for "obra"; "Greater Buenos Aires" for AMBA.
 import { EtgLink, PdLink } from '@/components/EtgLink';
-import { pend } from '@/content/pendiente';
+import { pend, prop } from '@/content/pendiente';
 import type { Dict } from './es';
 
 const pl = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -51,7 +51,7 @@ export const en: Dict = {
 
   hero: {
     title: ['Direct import', 'from China for your project.'],
-    lead: pend('EN: «Especializados en vidrio y aluminio. Traemos lo que necesites.»'),
+    lead: prop('Specialized in glass and aluminum. We bring what you need.'),
     kicker: 'Imported fit-out for new developments:',
     cats: ['Railings', 'Windows', 'Shower enclosures'],
     more: '+ More',
@@ -72,27 +72,25 @@ export const en: Dict = {
     illustrative: 'Illustrative image',
     heroAlt: 'Towers under construction with cranes at dusk',
     products: {
-      title: pend('EN: título del bloque «¿Qué traen?»'),
-      variantsAria: 'Variants',
+      title: prop('What we bring.'),
+      lead: prop('Today we specialize in glass and aluminum.'),
       items: [
-        { id: 'barandas', name: 'Railings', variants: ['Iron', 'Aluminium'], alt: 'Glass railing on a balcony' },
-        { id: 'ventanas', name: 'Windows', variants: ['PVC', 'Aluminium', 'With or without thermal break', 'Single or double glazing'], alt: 'Building facade with windows' },
-        { id: 'mamparas', name: 'Shower enclosures', variants: ['Single glass', 'Aluminium or PVC details'], alt: 'Glass shower enclosure in a bathroom' },
+        { id: 'barandas', name: 'Railings', desc: prop('For exteriors, balconies and stairs, in iron or aluminum.'), alt: 'Glass railing on a balcony' },
+        { id: 'ventanas', name: prop('Windows and enclosures'), desc: prop('In PVC or aluminum, with or without thermal break, in single or double glazing.'), alt: 'Building facade with windows' },
+        { id: 'mamparas', name: prop('Shower screens'), desc: prop('In single glass, with aluminum or PVC details.'), alt: 'Glass shower enclosure in a bathroom' },
       ],
-      alsoK: pend('EN: rótulo «también traemos»'),
+      alsoK: prop('We also bring'),
       also: ['Doors', 'Flooring', 'Kitchens', 'Bathrooms'],
     },
     how: {
-      title: pend('EN: «Nuestro equipo está en China.»'),
-      lead: pend('EN: bajada del bloque «¿Cómo lo hacen?»'),
-      routeAria: 'Order route: from the factory in China to your site',
-      route: [
-        { place: 'Factory', coord: 'China' },
-        { place: 'Shenzhen', coord: 'China' },
-        { place: 'In transit', coord: 'Ocean' },
-        { place: 'Your site', coord: 'Greater Buenos Aires' },
+      title: prop('From order to site.'),
+      lead: prop('We follow your order in China and in Argentina.'),
+      routeAria: 'The steps of an order, from the first meeting to installation',
+      steps: [
+        prop('Meeting'), prop('Proposal'), prop('Samples'), prop('Validation in Shenzhen'),
+        prop('Shipping'), prop('Delivery on site'), prop('Installation, if you add it'),
       ],
-      chinaK: 'China',
+      chinaK: pend('EN: «Nuestro equipo está en China.»'),
       china: [
         { title: pend('EN: Contacto directo'), body: pend('EN: 1 línea') },
         { title: pend('EN: Visita y muestras'), body: pend('EN: 1 línea') },
@@ -100,31 +98,31 @@ export const en: Dict = {
         { title: pend('EN: Control contra el plano'), body: pend('EN: 1 línea') },
         { title: pend('EN: Envío'), body: pend('EN: 1 línea') },
       ],
-      argK: 'Argentina',
+      argK: prop('In Argentina'),
       arg: [
-        { title: pend('EN: Argentina · ítem 1'), body: pend('EN: 1 línea') },
-        { title: pend('EN: Argentina · ítem 2'), body: pend('EN: 1 línea') },
-        { title: pend('EN: Argentina · ítem 3'), body: pend('EN: 1 línea') },
+        { title: pend('EN: Argentina · ítem 1 (sin confirmar)'), body: pend('EN: 1 línea') },
+        { title: pend('EN: Argentina · ítem 2 (sin confirmar)'), body: pend('EN: 1 línea') },
+        { title: pend('EN: Argentina · ítem 3 (sin confirmar)'), body: pend('EN: 1 línea') },
       ],
       photoChina: 'Cutting a window profile in a workshop',
       photoArg: 'Construction cranes at dusk',
       photoRoute: 'Container port with cranes',
     },
     trust: {
-      title: pend('EN: «De la tecnología a la obra.» (propuesto: From technology to the building site.)'),
-      lead: pend('EN: respaldo (propuesto, a aprobar)'),
-      group: <>{pend('EN: «Parte de … Un grupo que importa desde China desde 2004.»')} <EtgLink /></>,
-      clientsK: pend('EN: rótulo de clientes'),
+      title: prop('From technology to the building site.'),
+      lead: prop('After more than 20 years importing technology, in 2026 we opened a new branch: TECNO.BUILD, for building fit-out.'),
+      group: <>{prop('Part of')} <EtgLink />{prop('. A group importing from China since 2004.')}</>,
+      clientsK: prop('Already working with'),
       clients: [
-        { name: 'Sentire', url: 'https://sentire.com.ar/', logo: '/clientes/sentire.svg', w: 284, h: 103, what: pend('EN: barandas y puertas'), year: '2026–2027' },
-        { name: 'Jofranja', url: 'http://jofranja.com.ar/', logo: '/clientes/jofranja.png', w: 446, h: 128, what: pend('EN: barandas y ventanas'), year: '2026–2027' },
+        { name: 'Sentire', url: 'https://sentire.com.ar/', logo: '/clientes/sentire.svg', w: 284, h: 103, what: prop('Railings and doors'), year: '2026–2027' },
+        { name: 'Jofranja', url: 'http://jofranja.com.ar/', logo: '/clientes/jofranja.png', w: 446, h: 128, what: prop('Railings and windows'), year: '2026–2027' },
       ],
-      chart: pend('EN: gráfico calidad/costo (P2)'),
+      chart: { legend: prop('We look for the best quality at the lowest possible cost.'), x: prop('Cost'), y: prop('Quality'), aria: 'Schematic without figures: we look for the point of highest quality at the lowest cost.' },
     },
     meeting: {
-      title: pend('EN: «Agendá una reunión.»'),
-      lead: pend('EN: bajada del cierre'),
-      send: pend('EN: Agendá una reunión'),
+      title: prop('Tell us about your project.'),
+      lead: prop("Book a meeting and we'll work out what you need."),
+      send: prop('Book a meeting'),
     },
   },
 

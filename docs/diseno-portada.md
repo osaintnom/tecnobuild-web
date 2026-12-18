@@ -57,3 +57,13 @@ Riesgos de la opción 3:
 - **Peso y accesibilidad:** el video es lo más pesado de la página; solo un clip, cargado al entrar en pantalla.
 
 Recomendación: empezar por la opción 1 o 2 y decidir la 3 solo si el usuario quiere gastar. No se bajó nada de Pexels 5691544.
+
+## Actualización (18/12/2026, tarde)
+
+- Los textos de los bloques 2 a 5 de Negocio (ES y EN) están cargados como **propuesta**: se ven con fondo gris y borde punteado (`prop()` en `src/content/pendiente.ts`). Cuando el usuario apruebe un bloque y Negocio avise, se saca `prop(...)` y queda el texto plano.
+- Bloque 3: el diagrama muestra los 7 pasos (propuesta) sobre la foto del puerto; la columna China usa el recorrido aprobado («Nuestro equipo está en China.», 5 ítems); la columna Argentina queda con marcadores `[PENDIENTE … (sin confirmar)]`: no se publica ningún texto hasta que el usuario confirme los hechos de ingeniería en Argentina. El inglés del recorrido de China sigue pendiente (no hay versión).
+- Bloque 4: gráfico calidad/costo hecho (SVG, sin cifras ni comparaciones: solo una zona «más calidad, menos costo» y un punto).
+- Bloque 5: se muestra la opción A del título («Contanos tu obra.»); la B («Hablemos de tu obra.») queda a elección del usuario.
+- Bloque 2: las variantes en etiquetas salieron; cada producto lleva la descripción propuesta.
+- Faltan (no se agregaron): enlace «Para saber más» (Nosotros no existe todavía) y los ítems Eurocase / Perfect Display del bloque 4.
+- Inglés del hero: el título EN no se puede marcar como propuesta (se parte en líneas para OG y datos estructurados); es propuesta de Negocio.

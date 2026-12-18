@@ -10,19 +10,17 @@ import { useI18n } from '@/i18n/I18nProvider';
  */
 export function How() {
   const { t: { home: { how: t, illustrative } } } = useI18n();
-  // Cada parada del recorrido marca qué pasos de China le corresponden (1–2 fábrica, 3–4 Shenzhen, 5 envío).
-  const STEPS = ['1–2', '3–4', '5', ''];
   return (
     <Section id="como" tone="alt" title={t.title} lead={t.lead}>
       <figure className="ruta" role="img" aria-label={t.routeAria}>
         <img src={publicUrl('/fotos/logistica.jpg')} alt="" loading="lazy" decoding="async" />
         <div className="ruta-sombra" aria-hidden="true" />
         <ol className="ruta-paradas">
-          {t.route.map((s, i) => (
-            <li key={s.place}>
+          {t.steps.map((p, i) => (
+            <li key={i}>
               <span className="rs-dot" aria-hidden="true" />
-              <span className="rs-place">{s.place}</span>
-              <span className="rs-coord">{s.coord}{STEPS[i] ? ` · ${STEPS[i]}` : ''}</span>
+              <span className="rs-n">{String(i + 1).padStart(2, '0')}</span>
+              <span className="rs-place"><Txt>{p}</Txt></span>
             </li>
           ))}
         </ol>
@@ -32,7 +30,7 @@ export function How() {
       <div className="duo">
         <article className="duo-col">
           <Foto src={publicUrl('/fotos/taller-corte.jpg')} alt={t.photoChina} label={illustrative} ratio="16 / 9" />
-          <h3 className="duo-k">{t.chinaK}</h3>
+          <h3 className="duo-k"><Txt>{t.chinaK}</Txt></h3>
           <ol className="steps">
             {t.china.map((s, i) => (
               <li key={i}>
@@ -44,7 +42,7 @@ export function How() {
         </article>
         <article className="duo-col">
           <Foto src={publicUrl('/fotos/obra-2.jpg')} alt={t.photoArg} label={illustrative} ratio="16 / 9" pos="center 45%" />
-          <h3 className="duo-k">{t.argK}</h3>
+          <h3 className="duo-k"><Txt>{t.argK}</Txt></h3>
           <ul className="steps">
             {t.arg.map((s, i) => (
               <li key={i}>

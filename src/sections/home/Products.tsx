@@ -14,17 +14,15 @@ const FOTO: Record<string, { src: string; pos: string }> = {
 export function Products() {
   const { t: { home: { products: t, illustrative } } } = useI18n();
   return (
-    <Section id="traemos" title={t.title}>
+    <Section id="traemos" title={t.title} lead={t.lead}>
       <ul className="prod-list">
         {t.items.map((p, i) => (
           <li className="prod" key={p.id}>
             <Foto src={publicUrl(FOTO[p.id].src)} alt={p.alt} pos={FOTO[p.id].pos} label={illustrative} ratio="4 / 3" />
             <div className="prod-body">
               <span className="prod-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="h3">{p.name}</h3>
-              <ul className="variantes" aria-label={t.variantsAria}>
-                {p.variants.map((v) => <li key={v}>{v}</li>)}
-              </ul>
+              <h3 className="h3"><Txt>{p.name}</Txt></h3>
+              <p className="prod-desc"><Txt>{p.desc}</Txt></p>
             </div>
           </li>
         ))}
