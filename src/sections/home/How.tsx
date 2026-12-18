@@ -4,7 +4,6 @@ import { Foto } from '@/components/Section';
 import { Txt } from '@/components/Txt';
 import { Recorrido } from './Recorrido';
 import { CtaReunion } from '@/components/CtaReunion';
-import { FabricaObra } from '@/components/flujo/FabricaObra';
 import { publicUrl } from '@/content/catalog';
 import { esPend } from '@/content/pendiente';
 import { useI18n } from '@/i18n/I18nProvider';
@@ -48,19 +47,16 @@ export function ArgColumn() {
 }
 
 /**
- * 3 · ¿Cómo lo hacen? «De la fábrica a tu obra» tiene las dos cosas (pedido del usuario, 18/12/2026): el recorrido fijado de
- * 7 etapas (lo informativo) y, a continuación, el cuadro animado de la fábrica a la obra con lo que viaja entre las dos.
+ * 3 · ¿Cómo lo hacen? «De la fábrica a tu obra»: el recorrido fijado de 7 etapas. El cuadro animado de la fábrica a la obra
+ * (src/components/flujo/FabricaObra.tsx) salió de Inicio por pedido del usuario (18/12/2026) y queda en el repo sin usar.
  * Debajo, China (y la Argentina, si hay texto), un solo «Para saber más» hacia Qué hacemos y el llamado.
  */
 export function How() {
-  const { t: { home: { how: t, route, more } }, href } = useI18n();
+  const { t: { home: { how: t, more } }, href } = useI18n();
   const showArg = t.arg.some((a) => !esPend(a.title));
   return (
     <>
       <Recorrido />
-      <section className="sec sec-dark tone-dark sec-fo" data-tone="dark" aria-label={route.title}>
-        <div className="wrap"><FabricaObra /></div>
-      </section>
       <section className="sec sec-alt sec-duo" data-tone="light" aria-label={t.routeAria}>
         <div className="wrap">
           <div className={`duo${showArg ? '' : ' solo'}`}>
