@@ -10,3 +10,11 @@ data/*.xlsx
 
 # Notas internas y archivos personales: el repo es público
 CLAUDE.local.md
+
+# Documentos internos de trabajo (catálogos, proveedores): el repo es público
+interno/
+
+# Skills de agentes instaladas localmente
+.agents/
+.claude/skills/
+skills-lock.json
