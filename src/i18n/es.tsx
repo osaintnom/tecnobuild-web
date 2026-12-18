@@ -172,8 +172,8 @@ export const es = {
       teamLead: prop('Las personas detrás de cada pedido.'),
       team: [
         { name: 'Axel Saint-Nom', label: 'Axel Saint-Nom', initials: 'AS', big: true, role: prop('Director y fundador'), body: prop('Dirige TECNO.BUILD.') },
-        { name: <>Olivier <Txt>{pend('apellido')}</Txt></>, label: 'Olivier', initials: 'O', big: true, role: pend('cargo (sin confirmar)'), body: pend('qué hace (sin confirmar)') },
-        { name: 'Facundo Llamedo', label: 'Facundo Llamedo', initials: 'FL', big: true, role: pend('cargo (sin confirmar)'), body: pend('qué hace (sin confirmar)') },
+        { name: <>Olivier <Txt>{pend('apellido')}</Txt></>, label: 'Olivier', initials: 'O', big: true, role: prop('Fundador'), body: pend('qué hace (sin confirmar)') },
+        { name: 'Facundo Llamedo', label: 'Facundo Llamedo', initials: 'FL', big: true, role: prop('Fundador'), body: pend('qué hace (sin confirmar)') },
         { name: 'David', label: 'David', initials: 'D', big: false, role: prop('Perfect Display'), body: prop('Nos acompaña en Shenzhen.') },
         { name: 'Jerry', label: 'Jerry', initials: 'J', big: false, role: prop('Búsqueda de fábricas'), body: pend('1 línea (sin confirmar)') },
       ],
