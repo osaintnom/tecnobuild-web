@@ -229,13 +229,13 @@ export const es = {
         { name: 'Olivier Saint-Nom', label: 'Olivier Saint-Nom', initials: 'OS', big: true, lado: 'ba' as const, role: prop('Fundador'), body: pend('qué hace (sin confirmar)') },
         { name: 'Facundo Llamedo', label: 'Facundo Llamedo', initials: 'FL', big: true, lado: 'ba' as const, role: prop('Fundador'), body: pend('qué hace (sin confirmar)') },
         { name: 'David', label: 'David', initials: 'D', big: false, lado: 'china' as const, role: prop('Perfect Display'), body: prop('Nos acompaña en Shenzhen.') },
-        { name: 'Jerry', label: 'Jerry', initials: 'J', big: false, lado: 'china' as const, role: prop('Búsqueda de fábricas'), body: pend('1 línea (sin confirmar)') },
+        { name: 'Jerry', label: 'Jerry', initials: 'J', big: false, lado: 'china' as const, role: prop('Equipo en Shenzhen'), body: prop('Trabaja junto a David, en Shenzhen.') },
       ],
       officesTitle: prop('Nuestras oficinas'),
       mapClose: prop('En China y en Buenos Aires, personas que se ocupan de tu pedido.'),
       mapAria: 'Mapa: oficinas en Hong Kong y Buenos Aires, y la validación en Shenzhen junto a Perfect Display',
       offices: [
-        { city: 'Hong Kong', role: 'Búsqueda de fábricas', body: prop('Desde acá buscamos fábricas en China.') },
+        { city: 'Hong Kong', role: 'Oficina de búsqueda de fábricas', body: prop('Desde acá buscamos fábricas en China.') },
         { city: 'Buenos Aires', role: 'Venta e instalación', body: prop('Desde acá administramos y comunicamos la instalación, y coordinamos al personal.') },
       ],
     },
@@ -252,7 +252,7 @@ export const es = {
         // 01, 03 y 04: textos de Negocio (docs/textos-paginas.md, Qué hacemos), propuesta. Reunión lleva la foto que dejó libre el hero
         // (ahora es un video); Validación sigue sin foto: no hay ninguna aprobada libre (ninguna se repite en el sitio)
         { body: prop('Es el punto de partida: nos contás cómo es tu obra y qué necesitás, y con eso nuestro equipo empieza a buscar la fábrica.'), photo: '/fotos/obra-1.jpg', alt: 'Torres en construcción con grúas, al atardecer' },
-        { body: prop('Buscamos las fábricas desde nuestra oficina de Hong Kong. Visitamos fábricas de todo tipo, sobre todo de ventanas y barandas.'), photo: '/fotos/taller-muestra.jpg', alt: 'Muestra de un marco de aluminio negro' },
+        { body: prop('Tenemos una oficina en Hong Kong para la búsqueda de fábricas. Visitamos fábricas de todo tipo, sobre todo de ventanas y barandas.'), photo: '/fotos/taller-muestra.jpg', alt: 'Muestra de un marco de aluminio negro' },
         // Cotización: misma línea que en Inicio (propuesta de Negocio). La foto del marco pasó acá desde Validación (no se repite ninguna)
         { body: prop('Con la fábrica y las muestras definidas, preparamos la cotización de tu pedido. Es una etapa propia, antes de confirmar la compra.'), photo: '/fotos/taller-marco.jpg', alt: 'Manos con la sección de un marco' },
         // Validación: sin texto ni foto todavía (cuando tenga texto, hace falta una foto que no esté en otro lugar del sitio)
