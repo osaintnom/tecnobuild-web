@@ -3,6 +3,7 @@
 // no superlatives. Same claims and limits as the Spanish site (see CLAUDE.md).
 // Vocabulary: "fit-out" for "terminaciones"; "site" or "project" for "obra"; "Greater Buenos Aires" for AMBA.
 import { EtgLink, PdLink } from '@/components/EtgLink';
+import { Marca } from '@/components/Marca';
 import { Prop, Txt } from '@/components/Txt';
 import { pend, prop } from '@/content/pendiente';
 import type { Dict } from './es';
@@ -147,7 +148,7 @@ export const en: Dict = {
     },
     trust: {
       title: prop('From technology to the building site.'),
-      lead: prop('After more than 20 years importing technology, in 2026 we opened a new branch: TECNO.BUILD, for building fit-out.'),
+      lead: <Prop>After more than 20 years importing technology, in 2026 we opened a new branch: <Marca />, for building fit-out.</Prop>,
       group: <>{prop('Part of')} <EtgLink />{prop('. A group importing from China since 2004.')}</>,
       clientsK: prop('Already working with'),
       clients: [
@@ -196,7 +197,7 @@ export const en: Dict = {
       teamTitle: prop('The team'),
       teamLead: prop('The people behind every order.'),
       team: [
-        { name: 'Axel Saint-Nom', label: 'Axel Saint-Nom', initials: 'AS', big: true, lado: 'ba' as const, role: prop('Director and founder'), body: prop('Leads TECNO.BUILD.') },
+        { name: 'Axel Saint-Nom', label: 'Axel Saint-Nom', initials: 'AS', big: true, lado: 'ba' as const, role: prop('Director and founder'), body: <Prop>Leads <Marca />.</Prop> },
         { name: 'Olivier' /* apellido pendiente: docs/textos-paginas.md */, label: 'Olivier', initials: 'O', big: true, lado: 'ba' as const, role: prop('Founder'), body: pend('EN: qué hace (sin confirmar)') },
         { name: 'Facundo Llamedo', label: 'Facundo Llamedo', initials: 'FL', big: true, lado: 'ba' as const, role: prop('Founder'), body: pend('EN: qué hace (sin confirmar)') },
         { name: 'David', label: 'David', initials: 'D', big: false, lado: 'china' as const, role: prop('Perfect Display'), body: prop('Works with us in Shenzhen.') },

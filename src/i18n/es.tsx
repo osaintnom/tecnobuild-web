@@ -1,6 +1,7 @@
 // Textos del sitio en español (rioplatense, con vos). Fuente de verdad del copy: ver CLAUDE.md.
 // en.tsx tiene que tener exactamente las mismas claves (lo controla el tipo Dict).
 import { EtgLink, PdLink } from '@/components/EtgLink';
+import { Marca } from '@/components/Marca';
 import { Prop, Txt } from '@/components/Txt';
 import { pend, prop } from '@/content/pendiente';
 import type { PasoId, RecId } from '@/content/pasos';
@@ -156,7 +157,7 @@ export const es = {
     // 4 · ¿Por qué confiar?
     trust: {
       title: 'De la tecnología a la obra.',
-      lead: 'Después de más de 20 años importando tecnología, en 2026 abrimos una nueva rama: TECNO.BUILD, con terminaciones de obra.',
+      lead: <>Después de más de 20 años importando tecnología, en 2026 abrimos una nueva rama: <Marca />, con terminaciones de obra.</>,
       group: <>Parte de <EtgLink />. Un grupo que importa desde China desde 2004.</>,
       clientsK: prop('Ya trabajamos con'),
       clients: [
@@ -215,7 +216,7 @@ export const es = {
       teamTitle: prop('El equipo'),
       teamLead: prop('Las personas detrás de cada pedido.'),
       team: [
-        { name: 'Axel Saint-Nom', label: 'Axel Saint-Nom', initials: 'AS', big: true, lado: 'ba' as const, role: prop('Director y fundador'), body: prop('Dirige TECNO.BUILD.') },
+        { name: 'Axel Saint-Nom', label: 'Axel Saint-Nom', initials: 'AS', big: true, lado: 'ba' as const, role: prop('Director y fundador'), body: <Prop>Dirige <Marca />.</Prop> },
         { name: 'Olivier' /* apellido pendiente: docs/textos-paginas.md */, label: 'Olivier', initials: 'O', big: true, lado: 'ba' as const, role: prop('Fundador'), body: pend('qué hace (sin confirmar)') },
         { name: 'Facundo Llamedo', label: 'Facundo Llamedo', initials: 'FL', big: true, lado: 'ba' as const, role: prop('Fundador'), body: pend('qué hace (sin confirmar)') },
         { name: 'David', label: 'David', initials: 'D', big: false, lado: 'china' as const, role: prop('Perfect Display'), body: prop('Nos acompaña en Shenzhen.') },

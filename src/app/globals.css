@@ -106,6 +106,9 @@ button{font:inherit;color:inherit}
 .hdr-in{height:var(--hdr);display:flex;align-items:center;gap:28px}
 .logo{position:relative;display:inline-flex;font:700 1.02rem/1 var(--display);font-stretch:115%;letter-spacing:.03em;text-decoration:none}
 .logo .dot{color:var(--naranja)}
+/* «TECNO.BUILD» en texto corrido (Marca.tsx): el estilo del logo, al tamaño del párrafo y sin cortarse */
+.marca{font-family:var(--display);font-weight:700;font-stretch:115%;letter-spacing:.03em;white-space:nowrap}
+.marca-dot{color:var(--naranja)}
 .logo::after{content:"";position:absolute;left:0;bottom:-7px;width:30px;height:2px;background:var(--naranja);box-shadow:0 0 10px rgba(209,107,33,.6)}
 .logo-tb{display:none;height:20px;width:auto}
 /* Mobile: el logo abreviado T.B; la línea naranja queda debajo de la T (02/12/2026) */
