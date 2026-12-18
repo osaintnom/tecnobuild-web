@@ -6,7 +6,7 @@
 .tl-year{font:600 clamp(2.6rem,6vw,5rem)/1 var(--display);font-stretch:115%;letter-spacing:-.04em;color:var(--naranja-osc)}
 .tl p{margin:0;color:var(--gris-osc);line-height:1.5}
 /* El grupo */
-.grupo{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,5vw,80px)}
+.grupo{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px)}
 .grupo li{display:grid;gap:12px;align-content:start;padding-top:20px;border-top:2px solid var(--carbon)}
 .grupo p{margin:0;line-height:1.5;color:var(--gris-osc)}
 /* Equipo: 3 grandes arriba y 2 chicos centrados abajo, sobre una grilla de 12 */

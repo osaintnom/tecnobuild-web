@@ -135,3 +135,37 @@ Todo en ES y EN.
 ## Foto de logística de Unsplash (decisión del usuario, 18/12/2026)
 
 `public/fotos/logistica-puerto.jpg`: terminal de contenedores vista desde arriba, de Ali Mkumbwa (Unsplash License, https://unsplash.com/). Recortada a la parte izquierda de la foto, donde no se lee ningún nombre de naviera. Va en la etapa «Envío directo» de Qué hacemos, siempre con «Imagen ilustrativa» y sin texto que sugiera relación con ninguna naviera. El logo de Jofranja queda en el PNG de `public/clientes/jofranja.png` (su web no tiene SVG).
+
+---
+
+# Correcciones del usuario (18/12/2026, tarde): lo que vale hoy
+
+Esta sección reemplaza a las tablas de bloques de arriba donde haya diferencia.
+
+## Cabeceras y edificio
+- La foto de fondo con título grande es solo de Inicio (foto `obra-1`). Nosotros, Qué hacemos y Proyectos llevan una cabecera sobria: título, filo naranja y, si hay, una bajada corta (`PageHero`).
+- El edificio animado ya no está en el hero ni en ninguna página. Los componentes quedan en `src/components/edificio/` (`HeroEdificio`, `Edificio`, `geometria`) sin usarse, a la espera de que el usuario diga dónde va.
+
+## Modo de revisión
+- Por defecto el sitio se ve limpio: los textos «propuesta» se ven como texto normal y lo «pendiente» no se ve (tampoco el bloque que quedaría vacío).
+- `?revision=1` en cualquier URL muestra las marcas (propuesta: subrayado punteado; pendiente: etiqueta); queda guardado en el navegador. `?revision=0` lo apaga. Código: `RevisionMode.tsx` y el final de `home.css`.
+- «Foto pendiente» se ve siempre donde no hay foto (retratos del equipo y obras de Proyectos).
+
+## Qué texto es qué (ES; el inglés es propuesta salvo los nombres propios)
+- **Aprobado (texto plano):** hero de Inicio (título, frase, botón) y título del cierre «Hablemos de tu obra.»; respaldo de Inicio («De la tecnología a la obra.» y su bajada); línea del grupo con `EtgLink`; clientes Sentire y Jofranja (qué trajimos y 2026–2027); roles de oficinas y rótulos del mapa; Eurocase y Perfect Display (Nosotros); frases de etapas «Fábrica y muestras», «Validación en Shenzhen», «Entrega en obra» (primera frase) e «Instalación» (primera frase).
+- **Propuesta de Negocio (se ve normal, marcada solo en revisión):** títulos de bloque de Inicio («Lo que traemos.», «Del pedido a tu obra.», etc.), descripciones de producto, bajadas, los 7 títulos de etapa, «Para saber más» ×3, «También traemos» y su línea, el esquema calidad/costo, textos de Nosotros (título, equipo, cargos «Director y fundador» y «Fundador», oficinas), etapas Reunión, Cotización, Envío por mar y la frase de especialistas en el AMBA, los tres ítems de Argentina, y las fichas de Sentire y Jofranja.
+- **Pendiente (no se ve):** apellido de Olivier, qué hacen Olivier, Facundo y Jerry, cargo de Jerry y línea de Jerry; el inglés del recorrido de China (hoy propuesta) y varios títulos en inglés.
+
+## Imágenes: una por lugar, sin repetir
+Las 14 fotos aprobadas se usan una sola vez en todo el sitio (verificado leyendo el HTML de las 8 páginas):
+- Inicio (7): hero `obra-1`; Lo que traemos `baranda-balcon`, `ventana-fachada`, `mampara`; También traemos `ambiente-blanco` (puertas y pisos en una sola foto), `bacha-grifo`, `bacha-bano`.
+- Qué hacemos (7): `obra-2`, `taller-corte`, `taller-muestra`, `taller-marco`, `logistica-puerto`, `logistica`, `baranda-escalera` (una por etapa).
+- Nosotros y Proyectos: sin fotos de stock; faltan los 5 retratos del equipo y las fotos de obra de Sentire y Jofranja (pendientes del usuario).
+- Los logos de Sentire y Jofranja aparecen en Inicio y en Proyectos (son identidad de cliente, no fotos; se pueden sacar de Inicio si el usuario lo prefiere).
+- No usadas: las cocinas «Premier» y de frascos (marcas visibles).
+
+## Bloques sacados por duplicar a Inicio
+- **Nosotros:** la línea de tiempo (2004 / 2026 / primeros proyectos repetía el respaldo de Inicio y Proyectos), la bajada de la cabecera, el ítem «Eurotechnologie Group» del grupo (ya está en Inicio) y el mapa de oficinas (el mapa vive en Inicio).
+- **Qué hacemos:** el mapa y la columna «Nuestro equipo está en China» (repetían Inicio y las etapas 3 a 5), el bloque «La instalación es opcional» (es la etapa 7) y la frase del excedente en la etapa 6 (queda en Argentina). Queda: las 7 etapas con su detalle y el bloque «En la Argentina».
+- **Inicio:** se sacaron las columnas China y Argentina del bloque 3 (pasaron a Qué hacemos); queda el mapa, los 7 pasos como títulos y el «Para saber más».
+- **Proyectos:** sin cambios de bloques; las fichas repiten el «qué trajimos» de Inicio y suman el texto de cada obra, que depende de datos del usuario.

@@ -80,7 +80,7 @@ export const es = {
     },
     buildingAria: 'Edificio de planta baja, seis pisos con balcón y azotea. Se resaltan las ventanas, los balcones de vidrio y las barandas.',
     illustrative: 'Imagen ilustrativa',
-    heroAlt: 'Grúas de una obra al atardecer',
+    heroAlt: 'Torres en construcción con grúas, al atardecer',
     // 2 · ¿Qué traen? (propuesta de Negocio, 18/12/2026)
     products: {
       title: prop('Lo que traemos.'),
@@ -92,8 +92,7 @@ export const es = {
       ],
       alsoK: prop('También traemos'),
       also: [
-        { name: 'Puertas', photo: '/fotos/ambiente-blanco.jpg', pos: '84% 52%', zoom: 2.4, alt: 'Puerta blanca de un ambiente luminoso' },
-        { name: 'Pisos', photo: '/fotos/ambiente-blanco.jpg', pos: '22% 100%', zoom: 2.6, alt: 'Piso de madera clara en un ambiente luminoso' },
+        { name: 'Puertas y pisos', photo: '/fotos/ambiente-blanco.jpg', pos: '55% 70%', zoom: 1.5, alt: 'Puerta blanca y piso de madera clara en un ambiente luminoso' },
         { name: 'Cocinas', photo: '/fotos/bacha-grifo.jpg', pos: 'center 40%', zoom: 1, alt: 'Grifería y bacha negras sobre una mesada de mármol' },
         { name: 'Baños', photo: '/fotos/bacha-bano.jpg', pos: 'center 55%', zoom: 1, alt: 'Bacha de baño negra con grifería de bronce' },
       ],
@@ -194,13 +193,13 @@ export const es = {
       columnsTitle: prop('En China y en la Argentina'),
       // Títulos de las etapas: home.how.steps. Cada etapa: frase aprobada [A] plana + detalle [P] marcado.
       stages: [
-        { body: prop('Nos contás qué necesitás para tu obra.'), photo: '/fotos/obra-1.jpg', alt: 'Torres en construcción con grúas, al atardecer' },
-        { body: prop('Después de la reunión, te pasamos la cotización.'), photo: '/fotos/ventana-fachada.jpg', alt: 'Fachada de un edificio con ventanas' },
+        { body: prop('Nos contás qué necesitás para tu obra.'), photo: '/fotos/obra-2.jpg', alt: 'Grúas de una obra al atardecer' },
+        { body: prop('Después de la reunión, te pasamos la cotización.'), photo: '/fotos/taller-corte.jpg', alt: 'Corte de un perfil de ventana en un taller' },
         { body: <>Nuestro equipo habla con la fábrica y está ahí, al servicio de tu pedido. Viajamos, analizamos y traemos muestras antes de decidir.</>, photo: '/fotos/taller-muestra.jpg', alt: 'Muestra de un marco de aluminio negro' },
         { body: <>Con tu pedido en firme, lo revisamos en Shenzhen, junto a <PdLink />. Verificamos materiales y embalaje, y volvemos a medir contra el plano.</>, photo: '/fotos/taller-marco.jpg', alt: 'Manos con la sección de un marco' },
         { body: <>Recién cuando está en condiciones, sale hacia tu obra. <Prop>Viaja por mar, directo de la fábrica a la Argentina. Seguimos el envío durante todo el viaje y te avisamos en qué etapa está tu material.</Prop></>, photo: '/fotos/logistica-puerto.jpg', alt: 'Terminal de contenedores vista desde arriba' },
-        { body: <>Contamos con los recursos para llevar el producto hasta tu obra, y nos adaptamos a lo que necesites. <Prop>Traemos un pequeño excedente para resolver problemas chicos durante la obra.</Prop></>, photo: '/fotos/obra-2.jpg', alt: 'Grúas de una obra al atardecer' },
-        { body: 'Si la sumás, nos hacemos cargo de la instalación.', photo: '/fotos/baranda-escalera.jpg', alt: 'Baranda de vidrio en una escalera' },
+        { body: 'Contamos con los recursos para llevar el producto hasta tu obra, y nos adaptamos a lo que necesites.', photo: '/fotos/logistica.jpg', alt: 'Puerto de contenedores con grúas' },
+        { body: <>Si la sumás, nos hacemos cargo de la instalación. <Prop>La hacen especialistas en el AMBA.</Prop></>, photo: '/fotos/baranda-escalera.jpg', alt: 'Baranda de vidrio en una escalera' },
       ],
       installTitle: prop('La instalación es opcional.'),
       installBody: <>Si la sumás, nos hacemos cargo de la instalación. <Prop>La hacen especialistas en el AMBA.</Prop> <Txt>{pend('última frase: qué pasa si no la sumás (sin confirmar)')}</Txt></>,

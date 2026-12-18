@@ -7,10 +7,10 @@ import { useI18n } from '@/i18n/I18nProvider';
 
 /** Proyectos: ¿qué hicieron? Una ficha por cliente (logo, qué trajimos, año, texto) y 4 fotos de su obra, pendientes hasta que las pasen. */
 export function ProjectsBody() {
-  const { t: { pages: { projects: t, pendingPhoto }, home: { illustrative } } } = useI18n();
+  const { t: { pages: { projects: t, pendingPhoto } } } = useI18n();
   return (
     <>
-      <PageHero title={t.heroTitle} lead={t.heroLead} src={publicUrl('/fotos/ventana-fachada.jpg')} alt={t.heroAlt} label={illustrative} />
+      <PageHero title={t.heroTitle} lead={t.heroLead} />
       <section className="sec sec-light" id="proyectos" data-tone="light">
         <div className="wrap">
           <ul className="proy-list">

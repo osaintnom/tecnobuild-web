@@ -13,10 +13,6 @@
 .tone-dark .sec-lead{color:var(--gris-claro)}
 @media (max-width:900px){.sec-head{grid-template-columns:1fr}.sec-head.split .h2,.sec-head.split .sec-lead{grid-column:1/-1}}
 
-/* Texto pendiente de aprobación: visible, nunca se publica así */
-.pend{display:inline-block;padding:.1em .45em;border:1.5px dashed var(--naranja);color:var(--naranja-osc);font:500 .8rem/1.4 var(--mono);letter-spacing:.02em;text-transform:none;font-stretch:100%;background:rgba(209,107,33,.06);vertical-align:middle}
-.tone-dark .pend{color:var(--naranja-txt)}
-h2 .pend,h3 .pend{font-size:.9rem;line-height:1.4}
 
 /* Fotos reales con rótulo */
 .foto{position:relative;margin:0;overflow:hidden;background:var(--hueso-line)}
@@ -67,11 +63,6 @@ h2 .pend,h3 .pend{font-size:.9rem;line-height:1.4}
 /* 5 · Reunión: el formulario reutiliza .quote / .q-grid */
 .offices{grid-template-columns:repeat(2,minmax(0,1fr))}
 
-/* Propuesta de Negocio sin aprobar: se distingue del «pendiente» por el fondo */
-.pend.prop{border-color:var(--gris-linea);color:inherit;background:rgba(173,173,168,.14);font:inherit;letter-spacing:inherit;padding:.02em .3em}
-.tone-dark .pend.prop{color:inherit}
-h2 .pend.prop,h3 .pend.prop{font-size:inherit;line-height:inherit}
-.sec-lead .pend.prop{display:inline}
 /* Pasos de la ruta: 7 paradas */
 /* Gráfico calidad / costo */
 /* Con una sola columna (Argentina sin publicar): foto a la izquierda, pasos a la derecha, sobre la misma grilla */
@@ -131,28 +122,28 @@ h2 .pend.prop,h3 .pend.prop{font-size:inherit;line-height:inherit}
 .also-more{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline}
 .also-tag{font:500 var(--mono-xs)/1 var(--mono);letter-spacing:.06em;color:var(--gris-osc)}
 
-/* ---- Hero con edificio ---- */
-.sec-hero{align-items:stretch}
-.sh-split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:end}
-.sh-text{display:flex;flex-direction:column;align-items:flex-start}
-.sh-split .sh-title{font-size:clamp(2.5rem,5.6vw,5.6rem);max-width:14ch}
-.sh-building{height:clamp(480px,82vh,800px);align-self:end;margin-bottom:-24px}
-.sh-bg{object-position:center 60%}
-@media (max-width:899px){
-  .sh-split{grid-template-columns:1fr;gap:28px}
-  .sh-building{height:min(64vw,270px);justify-self:center;width:min(100%,300px);margin-bottom:-12px}
-  .sec-hero{padding-block:calc(var(--hdr) + 32px) 36px}
-  .sec-hero{align-items:flex-end}
-}
-/* ---- Marcadores: «pendiente» como etiqueta chica; «propuesta» como subrayado, sin cajas ---- */
-.pend{display:inline-block;padding:.12em .55em;border:0;border-radius:2px;background:rgba(209,107,33,.14);color:var(--naranja-osc);font:500 .74rem/1.4 var(--mono);letter-spacing:.02em;text-transform:none;font-stretch:100%;vertical-align:middle}
-.tone-dark .pend{background:rgba(209,107,33,.22);color:var(--naranja-txt)}
-h2 .pend,h3 .pend{font-size:.78rem}
-.pend.prop{display:inline;padding:0 .1em;border:0;border-bottom:1px dotted var(--naranja);border-radius:0;background:rgba(209,107,33,.07);color:inherit;font:inherit;letter-spacing:inherit;vertical-align:baseline;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.tone-dark .pend.prop{background:rgba(209,107,33,.14);color:inherit}
-h2 .pend.prop,h3 .pend.prop{font-size:inherit;line-height:inherit}
-.sec-lead .pend.prop,.sh-lead .pend.prop{display:inline}
+/* ---- Marcadores de revisión ----
+   Por defecto el sitio se ve limpio: la «propuesta» se ve como texto normal y lo «pendiente» no se ve (y tampoco el bloque
+   que quedaría vacío). Con ?revision=1 (RevisionMode.tsx, html[data-revision]) se ven las marcas. */
+.pend{display:none}
+.pend.prop{display:inline}
+html:not([data-revision]) :has(> .pend:not(.prop):only-child){display:none}
+html[data-revision] .pend{display:inline-block;padding:.12em .55em;border-radius:2px;background:rgba(209,107,33,.14);color:var(--naranja-osc);font:500 .74rem/1.4 var(--mono);letter-spacing:.02em;text-transform:none;font-stretch:100%;vertical-align:middle}
+html[data-revision] .tone-dark .pend{background:rgba(209,107,33,.22);color:var(--naranja-txt)}
+html[data-revision] .pend.prop{display:inline;padding:0 .1em;border-radius:0;border-bottom:1px dotted var(--naranja);background:rgba(209,107,33,.07);color:inherit;font:inherit;letter-spacing:inherit;vertical-align:baseline;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+html[data-revision] .tone-dark .pend.prop{background:rgba(209,107,33,.14)}
 /* «Lo que traemos»: el texto va pegado al nombre, sin hueco */
 .prod-body{justify-content:flex-start;gap:16px}
 .prod-head{gap:10px}
 .prod-desc{max-width:38ch}
+
+/* Cabecera sobria de las páginas de detalle */
+.page-hero{background:var(--hueso);padding-block:calc(var(--hdr) + clamp(48px,8vw,104px)) clamp(32px,5vw,64px);border-bottom:1px solid var(--hueso-line)}
+.page-title{margin:0;max-width:18ch;font-family:var(--display);font-stretch:115%;font-weight:600;font-size:clamp(2.4rem,6vw,5rem);line-height:.98;letter-spacing:-.03em;text-wrap:balance}
+.page-hero .sh-line{margin-top:clamp(18px,2.4vw,28px)}
+.page-lead{margin:clamp(16px,2vw,24px) 0 0;max-width:46ch;font-size:var(--t-lead);line-height:1.5;color:var(--gris-osc)}
+/* Argentina (Qué hacemos): tres ítems en la grilla */
+.arg-items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,5vw,80px)}
+.arg-items li{display:grid;gap:12px;align-content:start;padding-top:20px;border-top:2px solid var(--carbon)}
+.arg-items p{margin:0;line-height:1.5;color:var(--gris-osc)}
+@media (max-width:900px){.arg-items{grid-template-columns:1fr;gap:28px}}

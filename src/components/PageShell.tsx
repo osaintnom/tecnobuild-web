@@ -9,6 +9,7 @@ import { Recorrido } from '@/components/recorrido/Recorrido';
 import { SelectionSummary } from '@/components/SelectionSummary';
 import { Toast } from '@/components/Toast';
 import { Footer } from '@/components/Footer';
+import { RevisionMode } from '@/components/RevisionMode';
 import { StructuredData } from '@/components/StructuredData';
 
 /** Lo que comparten todas las páginas del sitio: idioma, selección, encabezado, pie y recorrido del catálogo. */
@@ -20,6 +21,7 @@ export function PageShell({ locale, page, children }: { locale: Locale; page: Pa
         <RecorridoProvider>
           <SmoothScroll />
           <Reveals />
+          <RevisionMode />
           <PageChrome page={page} />
           <main>{children}</main>
           <Footer />
