@@ -13,7 +13,7 @@ import './mapa.css';
 const X0 = 155; // corte en el Atlántico, a 25° O
 const MUNDO = 360;
 const ANCHO = { x: X0, y: 12, w: 360, h: 136 }; // de 78° N a 58° S
-const COMPACTO = { x: 228, y: 14, w: 282, h: 164 }; // mobile: de China a las Américas, con aire arriba y abajo para los rótulos
+const COMPACTO = { x: 228, y: 4, w: 282, h: 176 }; // mobile: de China a las Américas, con aire arriba (avatares) y abajo (rótulo)
 type Vista = typeof ANCHO;
 const MAX_COMPACTO = 720; // px de ancho del mapa por debajo de los cuales se usa la vista compacta
 
@@ -94,7 +94,7 @@ export function Mapa({ roles, aria, listAria, marcas = [] }: { roles: Record<str
           const [x, y] = pos(p.lat, p.lon), l = LADOS[compacto ? p.compact : p.label];
           const tx = l.gx + (l.a === 'start' ? 8 : -8);
           return (
-            <g className={`mp-pt${p.leg ? ' mp-leg' : ''}`} key={p.city} transform={`translate(${x} ${y})`}>
+            <g className={`mp-pt${p.leg ? ' mp-leg' : ''}`} data-ciudad={p.city} key={p.city} transform={`translate(${x} ${y})`}>
               <g className="mp-lb">
                 <path className="mp-guia" d={`M0 0L${l.gx} ${l.gy}`} />
                 <circle className="mp-dot" r={p.leg ? 4 : 5.5} />

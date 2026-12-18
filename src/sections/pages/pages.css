@@ -127,7 +127,7 @@ html[data-revision] .team-pend{display:inline-block;position:absolute;left:50%;b
 .mp-avatares li{display:grid;justify-items:center;gap:4px}
 .mp-av{display:grid;place-items:center;width:clamp(28px,3.4vw,44px);aspect-ratio:1/1;border-radius:50%;background:var(--carbon-2);color:var(--hueso);box-shadow:0 0 0 1.5px var(--hueso),0 0 0 3px var(--naranja);font:600 clamp(.7rem,1vw,.95rem)/1 var(--display);font-stretch:115%}
 .mp-av-n{font-size:.75rem;font-weight:600;color:var(--hueso);text-shadow:0 0 6px var(--carbon),0 0 2px var(--carbon)}
-@media (max-width:760px){.mp-avatares{gap:4px}.mp-av-n{font-size:.66rem}}
+@media (max-width:760px){.mp-avatares{gap:6px}.mp-av-n{font-size:.72rem}.mp-av{width:34px}}
 
 /* Por qué nació TECNO.BUILD (About.tsx): dos columnas a todo el ancho, sin huecos. El texto arranca en el margen del contenido
    (--gut) y la foto llega al borde derecho de la pantalla, a la altura completa del bloque. En angosto, la foto arriba y el texto abajo. */
