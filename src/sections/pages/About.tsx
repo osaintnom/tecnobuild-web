@@ -39,8 +39,8 @@ export function AboutBody() {
       <Section id="equipo" title={t.teamTitle} lead={t.teamLead} split>
         <ul className="team">
           {t.team.map((p) => (
-            <li key={p.name} className={p.big ? 'big' : 'small'}>
-              <div className="team-ph" role="img" aria-label={`${p.name}: ${pendingPhoto}`}>
+            <li key={p.label} className={p.big ? 'big' : 'small'}>
+              <div className="team-ph" role="img" aria-label={`${p.label}: ${pendingPhoto}`}>
                 <span className="team-ini">{p.initials}</span>
                 <span className="team-pend">{pendingPhoto}</span>
               </div>

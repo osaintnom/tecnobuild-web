@@ -1,7 +1,7 @@
 // Textos del sitio en español (rioplatense, con vos). Fuente de verdad del copy: ver CLAUDE.md.
 // en.tsx tiene que tener exactamente las mismas claves (lo controla el tipo Dict).
 import { EtgLink, PdLink } from '@/components/EtgLink';
-import { Prop } from '@/components/Txt';
+import { Prop, Txt } from '@/components/Txt';
 import { pend, prop } from '@/content/pendiente';
 import type { PasoId, RecId } from '@/content/pasos';
 
@@ -105,8 +105,8 @@ export const es = {
       lead: prop('Seguimos tu pedido en China y en la Argentina.'),
       routeAria: 'Los pasos del pedido, de la reunión a la instalación',
       steps: [
-        prop('Reunión'), prop('Contacto con la fábrica'), prop('Visita y muestras'), prop('Validación en Shenzhen'),
-        prop('Envío directo'), prop('Entrega en obra'), prop('Instalación, si la sumás'),
+        prop('Reunión'), prop('Cotización'), prop('Fábrica y muestras'), prop('Validación en Shenzhen'),
+        prop('Envío por mar'), prop('Entrega en obra'), prop('Instalación, si la sumás'),
       ],
       chinaK: 'Nuestro equipo está en China.',
       china: [
@@ -171,17 +171,17 @@ export const es = {
       teamTitle: prop('El equipo'),
       teamLead: prop('Las personas detrás de cada pedido.'),
       team: [
-        { name: 'Axel Saintnom', initials: 'AS', big: true, role: pend('cargo (sin confirmar)'), body: prop('Dirige TECNO.BUILD.') },
-        { name: 'Olivier Saint Nom', initials: 'OS', big: true, role: pend('cargo (sin confirmar)'), body: prop('Desarrollo y comunicación.') },
-        { name: 'Facundo Llamedo', initials: 'FL', big: true, role: pend('cargo (sin confirmar)'), body: prop('Ventas e investigación de mercado.') },
-        { name: 'David', initials: 'D', big: false, role: pend('cargo (sin confirmar)'), body: prop('Nos acompaña en Shenzhen.') },
-        { name: 'Jerry', initials: 'J', big: false, role: pend('cargo (sin confirmar)'), body: pend('1 línea (sin confirmar)') },
+        { name: 'Axel Saint-Nom', label: 'Axel Saint-Nom', initials: 'AS', big: true, role: prop('Director y fundador'), body: prop('Dirige TECNO.BUILD.') },
+        { name: <>Olivier <Txt>{pend('apellido')}</Txt></>, label: 'Olivier', initials: 'O', big: true, role: pend('cargo (sin confirmar)'), body: pend('qué hace (sin confirmar)') },
+        { name: 'Facundo Llamedo', label: 'Facundo Llamedo', initials: 'FL', big: true, role: pend('cargo (sin confirmar)'), body: pend('qué hace (sin confirmar)') },
+        { name: 'David', label: 'David', initials: 'D', big: false, role: prop('Perfect Display'), body: prop('Nos acompaña en Shenzhen.') },
+        { name: 'Jerry', label: 'Jerry', initials: 'J', big: false, role: prop('Búsqueda de fábricas'), body: pend('1 línea (sin confirmar)') },
       ],
       officesTitle: prop('Nuestras oficinas'),
       mapAria: 'Mapa: oficinas en Hong Kong y Buenos Aires, y la validación en Shenzhen junto a Perfect Display',
       offices: [
         { city: 'Hong Kong', role: 'Búsqueda de fábricas', body: prop('Desde acá buscamos fábricas en China.') },
-        { city: 'Buenos Aires', role: 'Venta e instalación', body: prop('Equipo operativo y administrativo para tu pedido.') },
+        { city: 'Buenos Aires', role: 'Venta e instalación', body: prop('Desde acá administramos y comunicamos la instalación, y coordinamos al personal.') },
       ],
     },
     what: {
@@ -193,11 +193,11 @@ export const es = {
       columnsTitle: prop('En China y en la Argentina'),
       // Títulos de las etapas: home.how.steps. Cada etapa: frase aprobada [A] plana + detalle [P] marcado.
       stages: [
-        { body: prop('Nos contás qué necesitás para tu obra. Con eso buscamos la fábrica adecuada.'), photo: '/fotos/obra-1.jpg', alt: 'Torres en construcción con grúas, al atardecer' },
-        { body: <>Nuestro equipo habla con la fábrica y está ahí, al servicio de tu pedido.</>, photo: '/fotos/taller-corte.jpg', alt: 'Corte de un perfil de ventana en un taller' },
-        { body: <>Viajamos, analizamos y traemos muestras antes de decidir. <Prop>Visitamos fábricas de todo tipo, sobre todo de ventanas y barandas.</Prop></>, photo: '/fotos/taller-muestra.jpg', alt: 'Muestra de un marco de aluminio negro' },
+        { body: prop('Nos contás qué necesitás para tu obra.'), photo: '/fotos/obra-1.jpg', alt: 'Torres en construcción con grúas, al atardecer' },
+        { body: prop('Después de la reunión, te pasamos la cotización.'), photo: '/fotos/ventana-fachada.jpg', alt: 'Fachada de un edificio con ventanas' },
+        { body: <>Nuestro equipo habla con la fábrica y está ahí, al servicio de tu pedido. Viajamos, analizamos y traemos muestras antes de decidir.</>, photo: '/fotos/taller-muestra.jpg', alt: 'Muestra de un marco de aluminio negro' },
         { body: <>Con tu pedido en firme, lo revisamos en Shenzhen, junto a <PdLink />. Verificamos materiales y embalaje, y volvemos a medir contra el plano.</>, photo: '/fotos/taller-marco.jpg', alt: 'Manos con la sección de un marco' },
-        { body: <>Recién cuando está en condiciones, sale hacia tu obra. <Prop>Viaja directo de la fábrica a la Argentina.</Prop></>, photo: '/fotos/logistica-puerto.jpg', alt: 'Terminal de contenedores vista desde arriba' },
+        { body: <>Recién cuando está en condiciones, sale hacia tu obra. <Prop>Viaja por mar, directo de la fábrica a la Argentina. Seguimos el envío durante todo el viaje y te avisamos en qué etapa está tu material.</Prop></>, photo: '/fotos/logistica-puerto.jpg', alt: 'Terminal de contenedores vista desde arriba' },
         { body: <>Contamos con los recursos para llevar el producto hasta tu obra, y nos adaptamos a lo que necesites. <Prop>Traemos un pequeño excedente para resolver problemas chicos durante la obra.</Prop></>, photo: '/fotos/obra-2.jpg', alt: 'Grúas de una obra al atardecer' },
         { body: 'Si la sumás, nos hacemos cargo de la instalación.', photo: '/fotos/baranda-escalera.jpg', alt: 'Baranda de vidrio en una escalera' },
       ],

@@ -3,7 +3,7 @@
 // no superlatives. Same claims and limits as the Spanish site (see CLAUDE.md).
 // Vocabulary: "fit-out" for "terminaciones"; "site" or "project" for "obra"; "Greater Buenos Aires" for AMBA.
 import { EtgLink, PdLink } from '@/components/EtgLink';
-import { Prop } from '@/components/Txt';
+import { Prop, Txt } from '@/components/Txt';
 import { pend, prop } from '@/content/pendiente';
 import type { Dict } from './es';
 
@@ -102,8 +102,8 @@ export const en: Dict = {
       lead: prop('We follow your order in China and in Argentina.'),
       routeAria: 'The steps of an order, from the first meeting to installation',
       steps: [
-        prop('Meeting'), prop('Direct factory contact'), prop('Visit and samples'), prop('Validation in Shenzhen'),
-        prop('Direct shipping'), prop('Delivery on site'), prop('Installation, if you add it'),
+        prop('Meeting'), prop('Quote'), prop('Factory and samples'), prop('Validation in Shenzhen'),
+        prop('Shipping by sea'), prop('Delivery on site'), prop('Installation, if you add it'),
       ],
       chinaK: prop('Our team is in China.'),
       china: [
@@ -163,17 +163,17 @@ export const en: Dict = {
       teamTitle: prop('The team'),
       teamLead: prop('The people behind every order.'),
       team: [
-        { name: 'Axel Saintnom', initials: 'AS', big: true, role: pend('EN: cargo (sin confirmar)'), body: prop('Leads TECNO.BUILD.') },
-        { name: 'Olivier Saint Nom', initials: 'OS', big: true, role: pend('EN: cargo (sin confirmar)'), body: prop('Development and communication.') },
-        { name: 'Facundo Llamedo', initials: 'FL', big: true, role: pend('EN: cargo (sin confirmar)'), body: prop('Sales and market research.') },
-        { name: 'David', initials: 'D', big: false, role: pend('EN: cargo (sin confirmar)'), body: prop('Works with us in Shenzhen.') },
-        { name: 'Jerry', initials: 'J', big: false, role: pend('EN: cargo (sin confirmar)'), body: pend('EN: 1 línea (sin confirmar)') },
+        { name: 'Axel Saint-Nom', label: 'Axel Saint-Nom', initials: 'AS', big: true, role: prop('Director and founder'), body: prop('Leads TECNO.BUILD.') },
+        { name: <>Olivier <Txt>{pend('EN: apellido')}</Txt></>, label: 'Olivier', initials: 'O', big: true, role: pend('EN: cargo (sin confirmar)'), body: pend('EN: qué hace (sin confirmar)') },
+        { name: 'Facundo Llamedo', label: 'Facundo Llamedo', initials: 'FL', big: true, role: pend('EN: cargo (sin confirmar)'), body: pend('EN: qué hace (sin confirmar)') },
+        { name: 'David', label: 'David', initials: 'D', big: false, role: prop('Perfect Display'), body: prop('Works with us in Shenzhen.') },
+        { name: 'Jerry', label: 'Jerry', initials: 'J', big: false, role: prop('Factory search'), body: pend('EN: 1 línea (sin confirmar)') },
       ],
       officesTitle: prop('Our offices'),
       mapAria: 'Map: offices in Hong Kong and Buenos Aires, and the validation in Shenzhen together with Perfect Display',
       offices: [
         { city: 'Hong Kong', role: 'Factory search', body: prop('From here we look for factories in China.') },
-        { city: 'Buenos Aires', role: 'Sales and installation', body: prop('An operations and administration team for your order.') },
+        { city: 'Buenos Aires', role: 'Sales and installation', body: prop('From here we administer and communicate the installation, and coordinate the staff.') },
       ],
     },
     what: {
@@ -184,11 +184,11 @@ export const en: Dict = {
       stagesTitle: prop('Step by step'),
       columnsTitle: prop('In China and in Argentina'),
       stages: [
-        { body: prop('You tell us what your project needs. With that, we look for the right factory.'), photo: '/fotos/obra-1.jpg', alt: 'Towers under construction with cranes at dusk' },
-        { body: prop('Our team talks to the factory and is there at the service of your order.'), photo: '/fotos/taller-corte.jpg', alt: 'Cutting a window profile in a workshop' },
-        { body: prop('We travel, analyze and bring samples before deciding. We visit factories of every kind, mostly windows and railings.'), photo: '/fotos/taller-muestra.jpg', alt: 'Sample of a black aluminium frame' },
+        { body: prop('You tell us what your project needs.'), photo: '/fotos/obra-1.jpg', alt: 'Towers under construction with cranes at dusk' },
+        { body: prop('After the meeting, we send you the quote.'), photo: '/fotos/ventana-fachada.jpg', alt: 'Building facade with windows' },
+        { body: prop('Our team talks to the factory and is there at the service of your order. We travel, analyze and bring samples before deciding.'), photo: '/fotos/taller-muestra.jpg', alt: 'Sample of a black aluminium frame' },
         { body: <Prop>Once your order is firm, we check it in Shenzhen, together with <PdLink />. We verify materials and packaging, and measure again against the plan.</Prop>, photo: '/fotos/taller-marco.jpg', alt: 'Hands holding a frame section' },
-        { body: prop('Only when it is in proper condition does it leave for your site. It travels straight from the factory to Argentina.'), photo: '/fotos/logistica-puerto.jpg', alt: 'Container terminal seen from above' },
+        { body: prop('Only when it is in proper condition does it leave for your site. It travels by sea, straight from the factory to Argentina. We follow the shipment throughout the journey and tell you which stage your material is in.'), photo: '/fotos/logistica-puerto.jpg', alt: 'Container terminal seen from above' },
         { body: prop('We have the resources to take the product all the way to your site, and we adapt to what you need. We bring a small surplus to solve minor problems during the project.'), photo: '/fotos/obra-2.jpg', alt: 'Construction cranes at dusk' },
         { body: prop('If you add it, we take care of the installation.'), photo: '/fotos/baranda-escalera.jpg', alt: 'Glass railing on a staircase' },
       ],
