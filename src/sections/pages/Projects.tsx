@@ -5,7 +5,7 @@ import { Txt } from '@/components/Txt';
 import { publicUrl } from '@/content/catalog';
 import { useI18n } from '@/i18n/I18nProvider';
 
-/** Proyectos: ¿qué hicieron? Una ficha por cliente (logo, qué trajimos, año, texto) y 4 fotos de su obra, pendientes hasta que las pasen. */
+/** Proyectos: ¿qué hicieron? Una ficha por cliente (logo, qué trajimos, año, texto) y las fotos de su obra; las que faltan, en cajas pendientes. */
 export function ProjectsBody() {
   const { t: { pages: { projects: t, pendingPhoto } } } = useI18n();
   return (
@@ -22,9 +22,17 @@ export function ProjectsBody() {
                   </a>
                   <p className="proy-body"><Txt>{p.body}</Txt></p>
                 </div>
-                <ul className="proy-fotos" aria-label={p.name}>
-                  {[0, 1, 2, 3].map((n) => <li key={n}><span>{pendingPhoto}</span></li>)}
-                </ul>
+                {p.fotos.length > 0 ? (
+                  <ul className="proy-fotos hay" aria-label={p.name}>
+                    {p.fotos.map((f) => (
+                      <li key={f.src}><img src={publicUrl(f.src)} alt={f.alt} width={f.w} height={f.h} loading="lazy" decoding="async" /></li>
+                    ))}
+                  </ul>
+                ) : (
+                  <ul className="proy-fotos" aria-label={p.name}>
+                    {[0, 1, 2, 3].map((n) => <li key={n}><span>{pendingPhoto}</span></li>)}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>

@@ -6,7 +6,7 @@ import { EtgLink, PdLink } from '@/components/EtgLink';
 import { Marca } from '@/components/Marca';
 import { Prop, Txt } from '@/components/Txt';
 import { pend, prop } from '@/content/pendiente';
-import type { Dict } from './es';
+import type { Dict, Foto } from './es';
 
 const pl = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
@@ -239,8 +239,11 @@ export const en: Dict = {
       heroLead: prop('What we did on each project.'),
       heroAlt: 'Building facade with windows',
       items: [
-        { name: 'Sentire', url: 'https://sentire.com.ar/', logo: '/clientes/sentire.svg', w: 284, h: 103, what: prop('Railings and doors'), year: '2026–2027', body: prop('We bring them railings and doors for their project, 2026–2027. We buy direct from the factory in China, validate in Shenzhen and deliver on site.') },
-        { name: 'Jofranja', url: 'http://jofranja.com.ar/', logo: '/clientes/jofranja.png', w: 446, h: 128, what: prop('Railings and windows'), year: '2026–2027', body: prop('We bring them railings and windows for their project, 2026–2027. We buy direct from the factory in China, validate in Shenzhen and deliver on site.') },
+        { name: 'Sentire', url: 'https://sentire.com.ar/', logo: '/clientes/sentire.svg', w: 284, h: 103, what: prop('Railings and doors'), year: '2026–2027', fotos: [
+          { src: '/proyectos/sentire/sentire-baranda-balcon.jpg', w: 1200, h: 1600, alt: 'Finished glass railing on a balcony of the Sentire project' },
+          { src: '/proyectos/sentire/sentire-vidrio-en-obra.jpg', w: 900, h: 1150, alt: 'Glass panels leaning against a wall at the Sentire site, before installation' },
+        ] as Foto[], body: prop('We bring them railings and doors for their project, 2026–2027. We buy direct from the factory in China, validate in Shenzhen and deliver on site.') },
+        { name: 'Jofranja', url: 'http://jofranja.com.ar/', logo: '/clientes/jofranja.png', w: 446, h: 128, what: prop('Railings and windows'), year: '2026–2027', fotos: [] as Foto[], body: prop('We bring them railings and windows for their project, 2026–2027. We buy direct from the factory in China, validate in Shenzhen and deliver on site.') },
       ],
     },
   },

@@ -8,6 +8,9 @@ import type { PasoId, RecId } from '@/content/pasos';
 
 const pl = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
+/** Foto de obra de un cliente (Proyectos): archivo en public/, tamaño real y descripción. */
+export type Foto = { src: string; w: number; h: number; alt: string };
+
 export const es = {
   meta: {
     pageTitles: { about: 'Nosotros · TECNO.BUILD', what: 'Qué hacemos · TECNO.BUILD', projects: 'Proyectos · TECNO.BUILD' },
@@ -267,8 +270,11 @@ export const es = {
       heroLead: prop('Qué hicimos en cada obra.'),
       heroAlt: 'Fachada de un edificio con ventanas',
       items: [
-        { name: 'Sentire', url: 'https://sentire.com.ar/', logo: '/clientes/sentire.svg', w: 284, h: 103, what: 'Barandas y puertas', year: '2026–2027', body: prop('Les traemos barandas y puertas para su obra, 2026–2027. Compramos directo a la fábrica en China, validamos en Shenzhen y entregamos en obra.') },
-        { name: 'Jofranja', url: 'http://jofranja.com.ar/', logo: '/clientes/jofranja.png', w: 446, h: 128, what: 'Barandas y ventanas', year: '2026–2027', body: prop('Les traemos barandas y ventanas para su obra, 2026–2027. Compramos directo a la fábrica en China, validamos en Shenzhen y entregamos en obra.') },
+        { name: 'Sentire', url: 'https://sentire.com.ar/', logo: '/clientes/sentire.svg', w: 284, h: 103, what: 'Barandas y puertas', year: '2026–2027', fotos: [
+          { src: '/proyectos/sentire/sentire-baranda-balcon.jpg', w: 1200, h: 1600, alt: 'Baranda de vidrio terminada en un balcón de la obra de Sentire' },
+          { src: '/proyectos/sentire/sentire-vidrio-en-obra.jpg', w: 900, h: 1150, alt: 'Paños de vidrio apoyados en la obra de Sentire, antes de instalarlos' },
+        ] as Foto[], body: prop('Les traemos barandas y puertas para su obra, 2026–2027. Compramos directo a la fábrica en China, validamos en Shenzhen y entregamos en obra.') },
+        { name: 'Jofranja', url: 'http://jofranja.com.ar/', logo: '/clientes/jofranja.png', w: 446, h: 128, what: 'Barandas y ventanas', year: '2026–2027', fotos: [] as Foto[], body: prop('Les traemos barandas y ventanas para su obra, 2026–2027. Compramos directo a la fábrica en China, validamos en Shenzhen y entregamos en obra.') },
       ],
     },
   },
