@@ -779,7 +779,8 @@ dialog.sheet::backdrop{background:rgba(28,28,28,.55)}
 }
 /* Tocables de al menos 44px de alto en pantallas táctiles */
 @media (pointer:coarse){
-  a.etg{display:inline-block;padding-block:12px;margin-block:-12px}
+  /* inline (no inline-block): el relleno agranda el toque sin mover renglones, y el punto que sigue no puede empezar línea */
+  a.etg{display:inline;padding-block:12px}
   .copy{min-height:44px}
   .contact a.link,.quote a.link{display:inline-flex;align-items:center;min-height:44px}
 }
