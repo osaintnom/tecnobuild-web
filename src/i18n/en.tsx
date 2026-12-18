@@ -81,6 +81,7 @@ export const en: Dict = {
       ],
       alsoK: prop('We also bring'),
       also: ['Doors', 'Flooring', 'Kitchens', 'Bathrooms'],
+      alsoMore: prop("If you need another fit-out, we'll find it."),
     },
     how: {
       title: prop('From order to site.'),
@@ -120,7 +121,7 @@ export const en: Dict = {
       chart: { legend: prop('We look for the best quality at the lowest possible cost.'), x: prop('Cost'), y: prop('Quality'), aria: 'Schematic without figures: we look for the point of highest quality at the lowest cost.' },
     },
     meeting: {
-      title: prop('Tell us about your project.'),
+      title: prop("Let's talk about your project."),
       lead: prop("Book a meeting and we'll work out what you need."),
       send: prop('Book a meeting'),
     },

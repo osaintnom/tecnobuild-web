@@ -30,6 +30,7 @@ export function Products() {
       <div className="also">
         <p className="also-k"><Txt>{t.alsoK}</Txt></p>
         <ul>{t.also.map((a) => <li key={a}>{a}</li>)}</ul>
+        <p className="also-more"><Txt>{t.alsoMore}</Txt></p>
       </div>
     </Section>
   );

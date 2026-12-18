@@ -82,6 +82,8 @@ export const es = {
       ],
       alsoK: prop('También traemos'),
       also: ['Puertas', 'Pisos', 'Cocinas', 'Baños'],
+      // Lista abierta (decisión del usuario, 18/12/2026): se suma la línea propuesta por Negocio.
+      alsoMore: prop('Si necesitás otra terminación, la buscamos.'),
     },
     // 3 · ¿Cómo lo hacen? Los 7 pasos y la bajada son propuesta; el recorrido de China está aprobado (18/12/2026).
     how: {
@@ -125,7 +127,7 @@ export const es = {
     },
     // 5 · Agendá una reunión
     meeting: {
-      title: prop('Contanos tu obra.'),
+      title: 'Hablemos de tu obra.',
       lead: prop('Agendá una reunión y vemos qué necesitás.'),
       send: 'Agendá una reunión',
     },

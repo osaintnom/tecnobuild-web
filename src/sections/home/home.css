@@ -113,3 +113,5 @@ h2 .pend.prop,h3 .pend.prop{font-size:inherit;line-height:inherit}
 .ch-txt{font:500 13px var(--mono);letter-spacing:.08em;fill:var(--gris-osc);text-transform:uppercase}
 .chart figcaption{font:600 var(--t-h3)/1.15 var(--display);font-stretch:108%;letter-spacing:-.015em;text-wrap:balance}
 @media (max-width:760px){.chart{grid-template-columns:1fr}}
+.also-more{grid-column:2;margin:14px 0 0;color:var(--gris-osc)}
+@media (max-width:900px){.also-more{grid-column:1}}
