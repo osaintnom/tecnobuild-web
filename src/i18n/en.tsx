@@ -148,8 +148,8 @@ export const en: Dict = {
     },
     trust: {
       title: prop('From technology to the building site.'),
-      lead: <Prop>After more than 20 years importing technology, in 2026 we opened a new branch: <Marca />, for building fit-out.</Prop>,
-      group: <>{prop('Part of')} <EtgLink />{prop('. A group importing from China since 2004.')}</>,
+      lead: <Prop>After more than 20 years exporting from China to Latin America, in 2026 we opened a new branch: <Marca />, for building fit-out.</Prop>,
+      group: <>{prop('Part of')} <EtgLink />. <Prop>A group exporting from China to Latin America since 2004.</Prop></>,
       clientsK: prop('Already working with'),
       clients: [
         { name: 'Sentire', url: 'https://sentire.com.ar/', logo: '/clientes/sentire.svg', w: 284, h: 103, what: prop('Railings and doors'), year: '2026–2027' },
@@ -179,11 +179,11 @@ export const en: Dict = {
       heroLead: prop('The people and offices behind every order.'),
       heroAlt: 'Construction cranes at dusk',
       timelineTitle: prop('How we got here.'),
-      timelineLead: prop('Over 20 years of importing, before reaching the building site.'),
+      timelineLead: prop('Over 20 years exporting from China to Latin America, before reaching the building site.'),
       timeline: [
-        { year: '2004', name: '', url: '', logo: '', title: prop('We start importing.'), body: <><EtgLink /> starts importing from China.</> },
-        { year: '', name: 'Eurocase', url: '', logo: '', title: '', body: 'Technology import: a leader in notebooks and tablets.' },
-        { year: '', name: 'T-GO', url: 'https://t-go.com.ar', logo: '/grupo/t-go.png', title: '', body: prop('Import of a variety of products, also part of the group.') },
+        { year: '2004', name: '', url: '', logo: '', title: prop('We start exporting.'), body: <Prop><EtgLink /> starts exporting from China to Latin America.</Prop> },
+        { year: '', name: 'Eurocase', url: '', logo: '', title: '', body: prop('A technology company, a leader in notebooks and tablets.') },
+        { year: '', name: 'T-GO', url: 'https://t-go.com.ar', logo: '/grupo/t-go.png', title: '', body: prop('A variety of products, also part of the group.') },
         { year: '2026', name: '', url: '', logo: '', title: prop('TECNO.BUILD begins.'), body: 'We open a new branch, for building fit-out.' },
       ],
       timelineFigures: pend('EN: cifras (sin confirmar)'),
@@ -194,12 +194,6 @@ export const en: Dict = {
         { title: prop('How we solve it.'), body: prop('We find the factory, validate the product and follow every order to your site. We put what we know at your service.') },
       ],
       whyAlt: 'Worker drilling an aluminium profile in a workshop',
-      groupTitle: prop('The group'),
-      group: [
-        { name: <EtgLink />, body: prop('A group importing from China since 2004.') },
-        { name: 'Eurocase', body: prop('A technology company, a leader in importing notebooks and tablets.') },
-        { name: <PdLink />, body: prop('We work alongside them in Shenzhen.') },
-      ],
       teamTitle: prop('The team'),
       teamLead: prop('The people behind every order.'),
       team: [

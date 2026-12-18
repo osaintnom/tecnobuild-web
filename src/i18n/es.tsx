@@ -157,8 +157,9 @@ export const es = {
     // 4 · ¿Por qué confiar?
     trust: {
       title: 'De la tecnología a la obra.',
-      lead: <>Después de más de 20 años importando tecnología, en 2026 abrimos una nueva rama: <Marca />, con terminaciones de obra.</>,
-      group: <>Parte de <EtgLink />. Un grupo que importa desde China desde 2004.</>,
+      // Hecho corregido por el usuario (18/12/2026): el grupo EXPORTA desde China a Latinoamérica. Redacción de Negocio, propuesta
+      lead: <Prop>Después de más de 20 años exportando desde China a Latinoamérica, en 2026 abrimos una nueva rama: <Marca />, con terminaciones de obra.</Prop>,
+      group: <>Parte de <EtgLink />. <Prop>Un grupo que exporta desde China a Latinoamérica desde 2004.</Prop></>,
       clientsK: prop('Ya trabajamos con'),
       clients: [
         { name: 'Sentire', url: 'https://sentire.com.ar/', logo: '/clientes/sentire.svg', w: 284, h: 103, what: 'Barandas y puertas', year: '2026–2027' },
@@ -196,11 +197,11 @@ export const es = {
       // Trayectoria (docs/textos-paginas.md, rehecha el 18/12/2026): 2004 → Eurocase → T-GO → 2026 (Tabi salió por decisión del usuario). Los hitos del medio
       // van sin año, solo en orden, con lugar para su logo (`logo`: ruta en public/, vacío mientras no haya) y el nombre en texto.
       timelineTitle: prop('Cómo llegamos hasta acá.'),
-      timelineLead: prop('Más de 20 años importando, antes de llegar a la obra.'),
+      timelineLead: prop('Más de 20 años exportando desde China a Latinoamérica, antes de llegar a la obra.'),
       timeline: [
-        { year: '2004', name: '', url: '', logo: '', title: prop('Empezamos a importar.'), body: <><EtgLink /> empieza a importar desde China.</> },
-        { year: '', name: 'Eurocase', url: '', logo: '', title: '', body: 'Importación de tecnología: empresa líder en notebooks y tablets.' },
-        { year: '', name: 'T-GO', url: 'https://t-go.com.ar', logo: '/grupo/t-go.png', title: '', body: prop('Importación de productos varios, también del grupo.') }, // pertenencia al grupo confirmada por el usuario (18/12)
+        { year: '2004', name: '', url: '', logo: '', title: prop('Empezamos a exportar.'), body: <Prop><EtgLink /> empieza a exportar desde China a Latinoamérica.</Prop> },
+        { year: '', name: 'Eurocase', url: '', logo: '', title: '', body: prop('Empresa de tecnología, líder en notebooks y tablets.') },
+        { year: '', name: 'T-GO', url: 'https://t-go.com.ar', logo: '/grupo/t-go.png', title: '', body: prop('Productos varios, también del grupo.') }, // pertenencia al grupo confirmada por el usuario (18/12)
         { year: '2026', name: '', url: '', logo: '', title: prop('Nace TECNO.BUILD.'), body: 'Abrimos una nueva rama, con terminaciones de obra.' },
       ],
       // Lugar reservado para cifras (cuánto se vendió e importó): sin confirmar, no se publica (solo se ve con ?revision=1)
@@ -214,12 +215,6 @@ export const es = {
         { title: prop('Cómo lo resolvemos.'), body: prop('Buscamos la fábrica, validamos el producto y seguimos cada pedido hasta tu obra. Ponemos lo que sabemos a tu servicio.') },
       ],
       whyAlt: 'Operario taladrando un perfil de aluminio en un taller',
-      groupTitle: prop('El grupo'),
-      group: [
-        { name: <EtgLink />, body: 'Un grupo que importa desde China desde 2004.' },
-        { name: 'Eurocase', body: 'Empresa de tecnología, líder en importación de notebooks y tablets.' },
-        { name: <PdLink />, body: 'Trabajamos junto a ellos en Shenzhen.' },
-      ],
       teamTitle: prop('El equipo'),
       teamLead: prop('Las personas detrás de cada pedido.'),
       team: [
