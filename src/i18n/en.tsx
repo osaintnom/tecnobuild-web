@@ -222,9 +222,9 @@ export const en: Dict = {
       stagesTitle: prop('Step by step'),
       columnsTitle: prop('In China and in Argentina'),
       stages: [
-        { body: prop('It is the starting point: you tell us about your project and what you need, and with that our team starts looking for the factory.'), photo: '', alt: '' },
+        { body: prop('It is the starting point: you tell us about your project and what you need, and with that our team starts looking for the factory.'), photo: '/fotos/reunion-plano.jpg', alt: 'Hands marking up a floor plan on a table' },
         { body: prop('We have an office in Hong Kong for factory search. We visit factories of every kind, mostly windows and railings.'), photo: '/fotos/perfect-display-aerea.jpg', alt: 'Aerial view of the Perfect Display factory in China (rendering)' },
-        { body: prop('With the factory and samples settled, we prepare the quote for your order. It is a stage of its own, before the purchase is confirmed.'), photo: '', alt: '' },
+        { body: prop('With the factory and samples settled, we prepare the quote for your order. It is a stage of its own, before the purchase is confirmed.'), photo: '/fotos/muestras-piedra.jpg', alt: 'Hands holding three stone samples, up close' },
         { body: <Prop>Once your order is firm, we check it in Shenzhen together with <PdLink />: the materials, how it will be shipped and the measurements against your plan. Only then does it ship.</Prop>, photo: '/fotos/validacion-muestra.jpg', alt: 'Checking an aluminium frame sample, up close' },
         { body: prop('Orders travel by sea, straight from the factory to Argentina.'), photo: '/fotos/envio-barco.jpg', alt: 'Ship loaded with containers on the open sea' },
         { body: prop('From the Buenos Aires office, an operations and administration team handles administration, communication and staff management.'), photo: '/fotos/obra-2.jpg', alt: 'Construction cranes at dusk' },
