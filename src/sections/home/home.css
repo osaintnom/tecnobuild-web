@@ -53,6 +53,7 @@
 
 /* 3 · Cómo lo hacen */
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--col-gap);align-items:start}
+.duo-sel{display:none}
 .duo-col{display:grid;gap:22px}
 .duo-k{margin:0;padding-bottom:14px;border-bottom:2px solid var(--carbon);font:600 var(--t-h3)/1 var(--display);font-stretch:108%;letter-spacing:-.015em}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:18px}

@@ -1,5 +1,5 @@
 'use client';
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import Link from 'next/link';
 import { Foto } from '@/components/Section';
 import { Txt } from '@/components/Txt';
@@ -9,28 +9,12 @@ import { publicUrl } from '@/content/catalog';
 import { esPend } from '@/content/pendiente';
 import { useI18n } from '@/i18n/I18nProvider';
 
-/** Pasos de cada columna. En desktop, número, título y texto a la vista; en celular y tablet, renglones que se abren al tocarlos. */
+/** Pasos de cada columna: número, título y texto, siempre a la vista. */
 function Pasos({ items, orden }: { items: { title: ReactNode; body: ReactNode }[]; orden: boolean }) {
-  const [plegable, setPlegable] = useState(false);
-  const [abierto, setAbierto] = useState<number | null>(null);
-  useEffect(() => {
-    const mq = matchMedia('(max-width: 900px)');
-    const sync = () => setPlegable(mq.matches);
-    sync();
-    mq.addEventListener('change', sync);
-    return () => mq.removeEventListener('change', sync);
-  }, []);
   const Lista = orden ? 'ol' : 'ul';
   return (
-    <Lista className={`steps${plegable ? ' plegable' : ''}`}>
-      {items.map((s, i) => plegable ? (
-        <li key={i} className={abierto === i ? 'on' : undefined}>
-          <button type="button" aria-expanded={abierto === i} onClick={() => setAbierto(abierto === i ? null : i)}>
-            <Txt>{s.title}</Txt><span className="st-mas" aria-hidden="true" />
-          </button>
-          <div className="st-tx" inert={abierto !== i}><p><Txt>{s.body}</Txt></p></div>
-        </li>
-      ) : (
+    <Lista className="steps">
+      {items.map((s, i) => (
         <li key={i}>
           <span className="st-n" aria-hidden="true">{i + 1}</span>
           <div><b><Txt>{s.title}</Txt></b> <span><Txt>{s.body}</Txt></span></div>
@@ -74,13 +58,21 @@ export function ArgColumn() {
 export function How() {
   const { t: { home: { how: t, more } }, href } = useI18n();
   const showArg = t.arg.some((a) => !esPend(a.title));
+  // Celular y tablet: se ve un lugar por vez y se elige con el selector (mobile.css). En desktop, las dos columnas.
+  const [lugar, setLugar] = useState<'china' | 'arg'>('china');
   return (
     <>
       <Recorrido />
       <section className="sec sec-alt sec-duo" data-tone="light" aria-label={t.routeAria}>
         <div className="wrap">
-          <h2 className="h2 duo-title"><Txt>{t.duoTitle}</Txt></h2>
-          <div className={`duo${showArg ? '' : ' solo'}`}>
+          <h2 className="h2 duo-title" id="duo-title"><Txt>{t.duoTitle}</Txt></h2>
+          {showArg && (
+            <div className="duo-sel" role="group" aria-labelledby="duo-title">
+              <button type="button" aria-pressed={lugar === 'china'} onClick={() => setLugar('china')}><Txt>{t.chinaK}</Txt></button>
+              <button type="button" aria-pressed={lugar === 'arg'} onClick={() => setLugar('arg')}><Txt>{t.argK}</Txt></button>
+            </div>
+          )}
+          <div className={`duo${showArg ? '' : ' solo'}`} data-lugar={lugar}>
             <ChinaColumn />
             {showArg && <ArgColumn />}
           </div>

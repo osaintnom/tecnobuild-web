@@ -73,7 +73,7 @@ El sitio completo está en español e inglés.
 - Con `prefers-reduced-motion`: sin secciones fijadas ni animaciones sincronizadas; todo estático y legible.
 - Carrusel en mobile (`src/lib/carousel.ts`): solo la franja de productos (≤900px, cada 3 s) pasa sola y en bucle, mientras está a la vista; se pausa al tocarla y debajo una barra se llena hasta el siguiente paso. Pasa también con `prefers-reduced-motion` (excepción pedida el 09/12/2026).
 - «De la fábrica a tu obra» en celular y tablet (<900px; pedido del usuario, 22/12/2026): una lista vertical, sin deslizar de costado. La línea baja con el scroll y enciende cada etapa al llegar.
-- Inicio en celular y tablet (`src/sections/home/mobile.css`; 22/12/2026, para que no parezca un newsletter): fotos grandes con el título encima, tipografía grande, pasos de China y Argentina en renglones que se abren, clientes y formulario sin recuadros y menos botones repetidos.
+- Inicio en celular y tablet (`src/sections/home/mobile.css`; 22/12/2026, para que no parezca un newsletter): fotos grandes con el título encima, tipografía grande, clientes y formulario sin recuadros y menos botones repetidos. Títulos en tres tamaños (`--m1` portada y cierre, `--m2` sección, `--m3` producto, etapa o frase): no sumar intermedios. China y Argentina se eligen con un selector, un lugar por vez, con los pasos siempre a la vista; en desktop siguen las dos columnas.
 - Mobile: sin scroll horizontal de la página (sí filas deslizables dentro de una sección); portada de ~7.200px; formularios compactos con mail y WhatsApp después; pie compacto; en el catálogo, edificio como miniatura fija arriba y recorrido como hoja inferior.
 - Sin WebGL ni video.
 
