@@ -241,6 +241,7 @@ export const en: Dict = {
       items: [
         { name: 'Sentire', url: 'https://sentire.com.ar/', logo: '/clientes/sentire.svg', w: 284, h: 103, what: prop('Railings and doors'), year: '2026–2027', fotos: [
           { src: '/proyectos/sentire/sentire-baranda-balcon.jpg', w: 1200, h: 1600, alt: 'Finished glass railing on a balcony of the Sentire project' },
+          { src: '/proyectos/sentire/sentire-ventana-cuarto.jpg', w: 1186, h: 1101, alt: 'Sliding window opening onto the balcony in a bedroom at the Sentire site' },
           { src: '/proyectos/sentire/sentire-baranda-vidrio.jpg', w: 927, h: 1597, alt: 'The glass railing seen along the balcony at the Sentire site' },
           { src: '/proyectos/sentire/sentire-vidrio-en-obra.jpg', w: 900, h: 1150, alt: 'Glass panels leaning against a wall at the Sentire site, before installation' },
           { src: '/proyectos/sentire/sentire-cantos-vidrio.jpg', w: 650, h: 473, alt: 'Edges of the glass panels before installation, at the Sentire site' },
