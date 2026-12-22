@@ -1,5 +1,5 @@
 'use client';
-import { type RefObject, useEffect, useState } from 'react';
+import { type RefObject, useEffect, useRef, useState } from 'react';
 
 /**
  * Carrusel que pasa solo en pantallas angostas: avanza una tarjeta cada `seconds`, solo mientras
@@ -8,9 +8,13 @@ import { type RefObject, useEffect, useState } from 'react';
  * Pasa también con "reducir movimiento" activado (pedido para estas tres filas, 09/12/2026).
  * Debajo de la fila agrega una barra que se llena hasta el siguiente paso.
  * Cada elemento de la fila lleva `data-slide`.
+ * Con `onStep`, la fila es un recorrido con orden: la barra tiene un tramo por paso (los hechos quedan llenos y el actual se
+ * llena) y se avisa el paso actual cada vez que cambia.
  */
-export function useAutoCarousel(ref: RefObject<HTMLElement | null>, maxWidth: number, seconds: number) {
+export function useAutoCarousel(ref: RefObject<HTMLElement | null>, maxWidth: number, seconds: number, onStep?: (paso: number) => void) {
   const [loop, setLoop] = useState(false);
+  const avisar = useRef(onStep);
+  avisar.current = onStep;
 
   useEffect(() => {
     const mq = matchMedia(`(max-width: ${maxWidth}px)`);
@@ -32,8 +36,6 @@ export function useAutoCarousel(ref: RefObject<HTMLElement | null>, maxWidth: nu
     bar.className = 'car-bar';
     bar.setAttribute('aria-hidden', 'true');
     bar.style.setProperty('--dur', `${seconds}s`);
-    bar.append(document.createElement('i'));
-    el.after(bar);
     // Detiene el tiempo y vacía la barra.
     const stop = () => {
       clearTimeout(next);
@@ -42,6 +44,29 @@ export function useAutoCarousel(ref: RefObject<HTMLElement | null>, maxWidth: nu
 
     const slides = () => [...el.querySelectorAll<HTMLElement>(':scope > [data-slide]')];
     const offset = (s: HTMLElement[], i: number) => s[i].offsetLeft - s[0].offsetLeft;
+
+    const total = slides().length / 2;
+    const porPasos = !!avisar.current;
+    const tramos = Array.from({ length: porPasos ? total : 1 }, () => {
+      const tramo = document.createElement('span');
+      tramo.append(document.createElement('i'));
+      return tramo;
+    });
+    bar.append(...tramos);
+    el.after(bar);
+    let paso = -1;
+    // El paso actual es la tarjeta más cerca del borde izquierdo (la copia cuenta como su original).
+    const medir = () => {
+      const s = slides();
+      let cerca = 0;
+      s.forEach((_, i) => { if (Math.abs(offset(s, i) - el.scrollLeft) < Math.abs(offset(s, cerca) - el.scrollLeft)) cerca = i; });
+      const actual = porPasos ? cerca % total : 0;
+      if (actual === paso) return;
+      paso = actual;
+      tramos.forEach((t, i) => { t.className = i < paso ? 'hecho' : i === paso ? 'actual' : ''; });
+      avisar.current?.(paso);
+    };
+    medir();
     // Si ya está sobre la copia, salta al mismo lugar del original.
     const rewind = () => {
       const s = slides();
@@ -65,6 +90,7 @@ export function useAutoCarousel(ref: RefObject<HTMLElement | null>, maxWidth: nu
 
     // Cualquier movimiento reinicia el tiempo de lectura.
     const onScroll = () => {
+      medir();
       stop();
       clearTimeout(settle);
       settle = window.setTimeout(() => { if (!touching) { rewind(); schedule(); } }, 150);

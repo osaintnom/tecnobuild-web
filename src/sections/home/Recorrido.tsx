@@ -1,22 +1,28 @@
 'use client';
-import { useRef } from 'react';
-import { ScrollTrigger, useGSAP, gsap, MQ_PIN, MQ_ANIM, clamp } from '@/lib/motion';
+import { useCallback, useRef } from 'react';
+import { ScrollTrigger, useGSAP, gsap, MQ_PIN, clamp } from '@/lib/motion';
 import { useI18n } from '@/i18n/I18nProvider';
 import { Txt } from '@/components/Txt';
 import { StageIcon } from '@/components/StageIcon';
 import { useAutoCarousel } from '@/lib/carousel';
 
+/** Tablet: lista vertical con la línea que baja. */
+const MQ_LISTA = '(min-width: 701px) and (max-width: 899.98px) and (prefers-reduced-motion: no-preference)';
+
 /**
  * Bloque 3 · «De la fábrica a tu obra» (traído del sitio publicado, pedido del usuario): sección fijada en desktop donde la
  * línea avanza etapa por etapa con ícono, lugar, título y estado. Las 7 etapas son las de Negocio (docs/textos-portada.md,
- * 3a-bis). Mobile o «reducir movimiento»: fila que se desliza, todas encendidas. Sin el tramo «Llegamos a tu obra» (repetía la etapa 7).
+ * 3a-bis). Mobile: fila que se desliza, encendida hasta la etapa actual. Tablet: lista vertical
+ * y la línea baja con el scroll. «Reducir movimiento» en pantallas anchas: todas encendidas. Sin el tramo «Llegamos a tu obra» (repetía la etapa 7).
  */
 export function Recorrido() {
   const scope = useRef<HTMLDivElement>(null);
   const { t: { home: { route: t } } } = useI18n();
   const STOPS = t.stops.map((s, i) => ({ ...s, n: String(i + 1).padStart(2, '0') }));
   const row = useRef<HTMLDivElement>(null);
-  const loop = useAutoCarousel(row, 700, 5);
+  const loop = useAutoCarousel(row, 700, 5, useCallback((paso: number) => {
+    row.current?.querySelectorAll<HTMLElement>('.o-stop').forEach((s) => s.classList.toggle('on', Number(s.dataset.slide) <= paso));
+  }, []));
 
   useGSAP(() => {
     const root = scope.current!;
@@ -53,8 +59,24 @@ export function Recorrido() {
       });
       return () => { st.kill(); track.style.transform = ''; fill.style.width = ''; };
     });
-    // Mobile o sin movimiento: lista vertical con todas las paradas encendidas.
-    mm.add(`not all and ${MQ_PIN}`, () => { stops.forEach((s) => s.classList.add('on')); });
+    // Sin movimiento en pantallas anchas: todas las paradas encendidas.
+    mm.add('(min-width: 701px) and (prefers-reduced-motion: reduce)', () => { stops.forEach((s) => s.classList.add('on')); });
+    // Tablet: la línea baja con el scroll y enciende cada parada al llegar.
+    mm.add(MQ_LISTA, () => {
+      const update = (progress: number) => {
+        fill.style.transform = `scaleY(${progress})`;
+        const y = route.offsetTop + route.offsetHeight * progress;
+        stops.forEach((s) => s.classList.toggle('on', s.offsetTop <= y));
+      };
+      const st = ScrollTrigger.create({
+        trigger: oStops,
+        start: 'top 65%',
+        end: 'bottom 65%',
+        onUpdate: ({ progress }) => update(progress),
+        onRefresh: ({ progress }) => update(progress),
+      });
+      return () => { st.kill(); fill.style.transform = ''; };
+    });
 
   }, { scope });
 
@@ -74,7 +96,7 @@ export function Recorrido() {
                 const i = j % STOPS.length;
                 const copy = j >= STOPS.length;
                 return (
-                <article className={copy ? 'o-stop on' : 'o-stop'} key={j} data-slide={i} aria-hidden={copy || undefined}>
+                <article className="o-stop" key={j} data-slide={i} aria-hidden={copy || undefined}>
                   <span className="o-dot" aria-hidden="true" />
                   <StageIcon i={i} />
                   <p className="coord"><b>{s.n}</b> &nbsp;<Txt>{s.place}</Txt>{s.coord && <> &nbsp;·&nbsp; {s.coord}</>}</p>

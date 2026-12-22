@@ -12,6 +12,9 @@ import { useI18n } from '@/i18n/I18nProvider';
 
 const SCROLL_VH = 3.2; // el tramo fijo entero: 320 vh (como en la rama rediseno)
 
+/** Encuadre de la foto por etapa, cuando el centro corta lo que importa (07: la baranda de vidrio, no solo los escalones). */
+const ENCUADRE: Record<number, string> = { 6: 'center 30%' };
+
 /**
  * Qué hacemos · construcción: la misma animación del tramo «Lo que ofrecemos» de la rama rediseno (pedido del usuario).
  * Un tramo fijo con UN edificio a la derecha, en vista explotada con los rótulos PB…AZ; cada etapa lo hace avanzar:
@@ -105,7 +108,7 @@ export function Construccion() {
                 <span className="prod-n" aria-hidden="true">{String(e.i + 1).padStart(2, '0')}</span>
                 <h3 className="h3"><Txt>{how.steps[e.i]}</Txt></h3>
                 <p><Txt>{e.body}</Txt></p>
-                {e.photo && <Foto src={publicUrl(e.photo)} alt={e.alt} ratio="16 / 9" />}
+                {e.photo && <Foto src={publicUrl(e.photo)} alt={e.alt} ratio="16 / 9" pos={ENCUADRE[e.i]} />}
               </li>
             ))}
           </ol>

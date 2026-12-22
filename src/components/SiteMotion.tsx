@@ -11,7 +11,9 @@ import { useGSAP, gsap, MQ_ANIM } from '@/lib/motion';
  * Sin movimiento o sin JS todo queda visible y quieto.
  */
 const TANDAS = '.pe-item, .also-tiles li, .pasos li, .logos li, .duo-col, .team li, .tl li, .oficinas li, .etapas li, .proy, .trust-col, .panel-cc';
+// En la fila deslizable (≤700px) entra la fila entera: tarjeta por tarjeta llegaban vacías al deslizar.
 const TANDAS_MOVIL = '.cs-st, .o-stop';
+const TANDAS_FILA = '.cs-st, .o-stops';
 const MQ_MOVIL = '(max-width: 899px) and (prefers-reduced-motion: no-preference)';
 
 /** Observa `els` y, cuando entran en pantalla, corre `entrar` con los que llegaron juntos (una vez cada uno). */
@@ -43,7 +45,7 @@ export function SiteMotion() {
       return () => { soltar(); gsap.set([...items, ...cabecera, '.sh-media'], { clearProps: 'all' }); };
     });
     mm.add(MQ_MOVIL, () => {
-      const items = gsap.utils.toArray<HTMLElement>(TANDAS_MOVIL);
+      const items = gsap.utils.toArray<HTMLElement>(matchMedia('(max-width: 700px)').matches ? TANDAS_FILA : TANDAS_MOVIL);
       gsap.set(items, { autoAlpha: 0, y: 28 });
       const soltarItems = alLlegar(items, subir);
       // Fotos: un asentado leve dentro de su marco (.foto tiene overflow:hidden), sin máscaras ni fundidos extra.
