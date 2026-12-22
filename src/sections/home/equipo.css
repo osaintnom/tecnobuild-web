@@ -18,7 +18,8 @@
 .eq-placa svg{overflow:visible;filter:drop-shadow(0 1px 2px rgb(0 0 0 / .55))}
 .eq-placa :is(path,circle){fill:none;stroke:var(--hueso);stroke-width:var(--sw);stroke-linecap:round;stroke-linejoin:round}
 .eq-placa .na,.eq-placa .punteada{stroke:var(--naranja-txt)}
-.eq-placa .fina path{stroke-width:calc(var(--sw)*.55);opacity:.42}
+.eq-placa .fina path{stroke-width:calc(var(--sw)*.6);opacity:.62}
+.eq-placa .pto{fill:var(--naranja-txt);stroke:none}
 .eq-placa .punteada{stroke-dasharray:14 11}
 
 .eq-sub{position:absolute;inset:auto 0 0;padding:20px;display:grid;gap:8px;text-shadow:0 1px 12px rgb(0 0 0 / .5)}
