@@ -40,7 +40,7 @@
 @media (max-width:899px){.eg-lb text{font-size:19px}}
 
 /* Detalle del edificio terminado (Edificio detalle): luz en las caras, vidrio con reflejo, parantes y pasamanos */
-.eg{--eg-l1:#F4F2EA;--eg-l2:#D9D7CB;--eg-r1:#CFCDC0;--eg-r2:#ABA99C;--eg-v1:#1F2729;--eg-v2:#3B4A4F;--eg-v3:#5E7278;--eg-b1:rgb(170 196 199 / .55);--eg-b2:rgb(120 150 154 / .3)}
+.eg,.dm{--eg-l1:#F4F2EA;--eg-l2:#D9D7CB;--eg-r1:#CFCDC0;--eg-r2:#ABA99C;--eg-v1:#1F2729;--eg-v2:#3B4A4F;--eg-v3:#5E7278;--eg-b1:rgb(170 196 199 / .55);--eg-b2:rgb(120 150 154 / .3)}
 .eg-det path{stroke:var(--gris-osc);stroke-width:1.1;opacity:.9}
 .eg-hand path{stroke:var(--gris-osc);stroke-width:1.8}
 .eg-lit path{opacity:.85}

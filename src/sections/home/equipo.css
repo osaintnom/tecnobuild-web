@@ -1,4 +1,4 @@
-/* China y la Argentina en celular y tablet: la ventana dibujada que se transforma con cada paso (EquipoMovil.tsx) */
+/* China y la Argentina en celular y tablet: el diorama isométrico fijo arriba (components/diorama) (EquipoMovil.tsx) */
 .eq{display:none}
 @media (max-width:900px){
   .sec-duo .duo{display:none}
@@ -7,7 +7,12 @@
   .eq-sel{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .eq-sel button{min-height:46px;padding:0;background:none;border:0;border-bottom:2px solid var(--carbon-line);text-align:left;font:600 1.0625rem/1.1 var(--display);font-stretch:108%;color:var(--gris);cursor:pointer;transition:color .3s var(--ease),border-color .3s var(--ease)}
   .eq-sel button[aria-pressed="true"]{color:var(--hueso);border-color:var(--naranja)}
-  .eq-dib{display:block;width:100%;height:clamp(180px,34svh,340px);margin-top:12px}
+  .eq-mundo{height:clamp(210px,35svh,460px);margin:8px calc(var(--gut-r) * -1) 0 calc(var(--gut) * -1)}
+  .dm-vivo{height:100%}
+  .eq-ruta{position:absolute;inset:auto var(--gut-r) 12px var(--gut);display:grid;grid-template-columns:5fr 3fr;gap:14px;pointer-events:none}
+  .eq-ruta span{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+  .eq-ruta i{height:2px;background:rgb(250 250 245 / .28);transition:background .3s}
+  .eq-ruta i.on{background:var(--naranja)}
   .eq-k{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
   .eq-lead{margin:0;padding:32px 0 4px;max-width:34ch;font-size:1.125rem;line-height:1.45;color:var(--gris-osc)}
   .eq-lugar ol{list-style:none;margin:0;padding:0}
@@ -16,53 +21,7 @@
   .eq-paso b::before{content:"";display:block;width:28px;height:3px;margin-bottom:14px;background:var(--hueso-line);transition:width .5s var(--ease),background .3s}
   .eq-paso.on b::before{width:64px;background:var(--naranja)}
   .eq-paso p{margin:8px 0 0;max-width:36ch;line-height:1.5;color:var(--gris-osc)}
-
-  /* Trazo común */
-  .eq-dib :is(path,rect,circle){fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
-  .eq-dib g,.eq-barrido{opacity:0;transition:opacity .45s var(--ease),transform .8s var(--ease)}
-  .eq-dib :is(.eq-fabrica,.eq-plano,.eq-barco,.eq-edificio){color:var(--gris)}
-  .eq-dib .eq-ventana{opacity:1;transform:translate(180px,130px)}
-  .eq-dib .eq-vidrio{fill:#7FA9BD;stroke:none;opacity:0;transition:opacity .6s var(--ease)}
-  .eq-dib .eq-reflejo{opacity:0;transition:opacity .6s var(--ease)}
-  .eq-dib .eq-marco{stroke-width:3}
-  .eq-dib .eq-manija{stroke:var(--naranja);stroke-width:3}
-  .eq-dib :is(.eq-lupa,.eq-cotas,.eq-cajon,.eq-ok,.eq-mas) :is(path,circle),.eq-dib .eq-espera,.eq-dib .eq-barrido,.eq-dib .eq-mas{stroke:var(--naranja);stroke-width:2.2}
-  .eq-dib .eq-ok circle{fill:var(--naranja)}
-  .eq-dib .eq-ok path{stroke:var(--hueso);stroke-width:2.6}
-
-  /* 1 · Contacto directo: la ventana, todavía en línea de puntos, dentro de la fábrica */
-  .eq-dib[data-paso="1"] :is(.eq-fabrica){opacity:1}
-  .eq-dib[data-paso="1"] .eq-ventana{transform:translate(180px,158px) scale(.62)}
-  .eq-dib[data-paso="1"] :is(.eq-marco,.eq-hoja){stroke-dasharray:5 5}
-  /* 2 · Visita y muestras: la esquina del perfil bajo la lupa */
-  .eq-dib[data-paso="2"] .eq-ventana{transform:translate(296px,-4px) scale(2)}
-  .eq-dib[data-paso="2"] .eq-lupa{opacity:1}
-  /* 3 · Validación: con vidrio, recorrida de lado a lado y aprobada */
-  .eq-dib:is([data-paso="3"],[data-paso="4"],[data-paso="5"],[data-paso="7"],[data-paso="8"]) .eq-vidrio{opacity:.42}
-  .eq-dib:is([data-paso="3"],[data-paso="4"]) .eq-reflejo{opacity:.7}
-  .eq-dib[data-paso="3"] .eq-ok{opacity:1;transition-delay:.7s}
-  .eq-dib[data-paso="3"] .eq-barrido{animation:eqBarrido 1.3s var(--ease) both}
-  /* 4 · Control contra el plano: la hoja del plano y las cotas */
-  .eq-dib[data-paso="4"] :is(.eq-plano,.eq-cotas){opacity:1}
-  /* 5 · Envío: embalada, en el barco */
-  .eq-dib[data-paso="5"] :is(.eq-barco,.eq-cajon){opacity:1}
-  .eq-dib[data-paso="5"] .eq-ventana{transform:translate(180px,125px) scale(.72)}
-  .eq-dib[data-paso="5"] .eq-ola{animation:eqOla 2.4s linear infinite}
-  /* 6 · Equipo local: el edificio, con un vano que espera */
-  .eq-dib:is([data-paso="6"],[data-paso="7"],[data-paso="8"]) .eq-edificio{opacity:1}
-  .eq-dib[data-paso="6"] .eq-edificio{transform:translate(-176.4px,-44px) scale(1.35)}
-  .eq-dib[data-paso="6"] .eq-ventana{opacity:0;transform:translate(-60px,146px) scale(.6)}
-  .eq-dib .eq-espera{stroke-dasharray:4 4}
-  /* 7 · Importación y despacho: en el camión, hacia la obra */
-  .eq-dib .eq-camion{transform:translate(-120px,0)}
-  .eq-dib[data-paso="7"] .eq-camion{opacity:1;transform:none}
-  .eq-dib[data-paso="7"] .eq-ventana{transform:translate(70px,148px) scale(.6)}
-  /* 8 · Respaldo: puesta en su vano, con repuesto a mano */
-  .eq-dib[data-paso="8"] .eq-ventana{transform:translate(222px,122px) scale(.284)}
-  .eq-dib[data-paso="8"] .eq-edificio{transform:translate(-134.4px,-44px) scale(1.35)}
-  .eq-dib[data-paso="8"] .eq-vano{fill:rgba(127,169,189,.28)}
-  .eq-dib[data-paso="8"] .eq-repuesto{opacity:1;transform:translate(-28px,36px)}
 }
-@keyframes eqBarrido{0%{opacity:0;transform:none}15%,80%{opacity:1}100%{opacity:0;transform:translateX(192px)}}
-@keyframes eqOla{to{transform:translateX(-56px)}}
-@media (prefers-reduced-motion:reduce){.eq-dib *{transition:none!important;animation:none!important}.eq-paso b::before,.eq-sel button{transition:none}}
+@media (prefers-reduced-motion:reduce){.eq-paso b::before,.eq-sel button{transition:none}}
+/* Sin JS no hay diorama: quedan los pasos, sin el escenario vacío */
+@media (scripting:none){.eq-escena{display:none}}

@@ -1,0 +1,64 @@
+/* Diorama de China y la Argentina (Diorama.tsx): sólidos con tres tonos de luz, como el edificio. */
+.dm{display:block;width:100%;height:100%;overflow:hidden}
+.dm path,.dm circle,.dm ellipse{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.dm ellipse{stroke:none}
+
+/* Materiales: arriba (t), izquierda (l) y derecha (r) */
+.dm-alu path{stroke:#8E8D87;stroke-width:.7}
+.dm-alu .t{fill:#FAFAF5}.dm-alu .l{fill:#DEDCD1}.dm-alu .r{fill:#AEACA0}
+.dm-claro path{stroke:#77766F;stroke-width:.7}
+.dm-claro .t{fill:#D2D1CA}.dm-claro .l{fill:#ADACA3}.dm-claro .r{fill:#8A8980}
+.dm-gris path{stroke:#83827B;stroke-width:.7}
+.dm-gris .t{fill:#75746D}.dm-gris .l{fill:#5C5B55}.dm-gris .r{fill:#474641}
+.dm-oscuro path{stroke:#5E5D57;stroke-width:.7}
+.dm-oscuro .t{fill:#4A4944}.dm-oscuro .l{fill:#393834}.dm-oscuro .r{fill:#2D2D2A}
+.dm-madera path{stroke:#6E5636;stroke-width:.7}
+.dm-madera .t{fill:#D3B589}.dm-madera .l{fill:#B7956A}.dm-madera .r{fill:#8E704B}
+.dm-naranja path{stroke:none}
+.dm-naranja .t{fill:#E8843C}.dm-naranja .l{fill:var(--naranja)}.dm-naranja .r{fill:var(--naranja-osc)}
+
+.dm-vidrio path{stroke:#9FBAC0;stroke-width:.6}
+.dm-vidrio .brillo{fill:rgb(250 250 245 / .28);stroke:none}
+.dm-marca{fill:none;stroke:var(--naranja-txt);stroke-width:1.6;stroke-dasharray:5 4}
+.dm-guias path{stroke:var(--gris-linea);stroke-width:1;stroke-dasharray:2 4;fill:none}
+.dm-diagonal{stroke:#B7956A;stroke-width:4;fill:none}
+
+/* Solado, paredes y mar */
+.dm-piso path{stroke:var(--carbon-line);stroke-width:1}
+.dm-piso .t{fill:#282826}.dm-piso .l{fill:#333330}.dm-piso .r{fill:#2E2E2B}
+.dm-piso .junta{stroke-width:.8;opacity:.7;fill:none}
+.dm-hilo{fill:none;stroke:var(--naranja);stroke-width:1.8}
+.dm-pared path{stroke:#4B4A45;stroke-width:1}
+.dm-pared .l{fill:#2B2B29}.dm-pared .r{fill:#242422}.dm-pared .diente{fill:#3A3A36}
+.dm-pared .ventanal{fill:#43535A;stroke:#77766F}
+.dm-pared .parante{stroke:#77766F}
+.dm-mar{fill:#20282B;stroke:#34444A;stroke-width:1}
+.dm-olas path{stroke:#4A626A;stroke-width:1.4;fill:none}
+
+.dm-cabeza{fill:#C7C5B8}
+.dm-casco{fill:var(--naranja)}
+.dm-chaleco{fill:var(--naranja);stroke:none}
+.dm-luz{fill:var(--luz);stroke:none}
+.dm-foco{fill:var(--carbon);stroke:none}
+.dm-plano path{fill:none;stroke:var(--gris-osc);stroke-width:1.2}
+.dm-plano .grilla{stroke:#8A8980;stroke-width:.6;opacity:.45}
+.dm-cotas path{fill:none;stroke:var(--naranja-txt);stroke-width:1.6}
+.dm-haz{fill:rgb(232 132 60 / .3);stroke:var(--naranja-txt);stroke-width:1.6}
+.dm-ok-canto{fill:var(--naranja-osc)}
+.dm-ok{fill:var(--naranja)}
+.dm-tilde{fill:none;stroke:var(--hueso);stroke-width:3}
+
+.dm-casco-barco path{stroke:#77766F;stroke-width:.8}
+.dm-casco-barco .t{fill:#6A6962}.dm-casco-barco .l{fill:#4C4B46}.dm-casco-barco .r{fill:#3B3A36}
+.dm-casco-barco .franja{fill:none;stroke:var(--naranja);stroke-width:2}
+.dm-nervio{stroke:rgb(28 28 28 / .35);stroke-width:1.2;fill:none}
+.dm-ventanal-barco{fill:#3B4A4F;stroke:#9FBAC0;stroke-width:.7}
+
+.dm-vano{fill:#141413;stroke:#8E8D87;stroke-width:1}
+.dm-vano-jamba{fill:#4A4944;stroke:none}
+.dm-espera{fill:none;stroke:var(--naranja-txt);stroke-width:2;stroke-dasharray:5 4}
+.dm-goma{fill:#151515;stroke:#6B6A64;stroke-width:1}
+.dm-goma-canto{fill:#262624}
+.dm-llanta{fill:#ADADA8}
+.dm-brazo-canto{fill:none;stroke:#D2D1CA;stroke-width:5}
+.dm-cable{fill:none;stroke:#D2D1CA;stroke-width:1}

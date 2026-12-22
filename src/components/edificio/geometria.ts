@@ -1,3 +1,5 @@
+import { proyector, poly, line, carasDe } from './iso';
+
 // Geometría del edificio en axonometría (isométrica 30°): todo son puntos de un SVG 2D, sin CSS 3D.
 // Un punto del espacio (x a lo largo de la fachada izquierda, y a lo largo de la derecha, z hacia arriba) cae en
 // pantalla en iso(x, y, z). Las capas se dibujan de abajo hacia arriba: la de arriba tapa a la de abajo (pintor).
@@ -6,8 +8,6 @@
 /** y0: el borde de arriba del viewBox. En la vista explotada el dibujo ocupa de 58 a 601; con y0 = 24 queda centrado en el alto (34 de aire arriba y 33 abajo). */
 export const VB = { w: 400, h: 610, y0: 24 };
 const U = 38; // píxeles del SVG por unidad
-const C = U * Math.cos(Math.PI / 6);
-const S = U / 2;
 const OX = 175, OY = 430; // esquina de atrás, a nivel del suelo, con el edificio armado
 const ZK = 1.7; // estiramiento vertical: los pisos de la isométrica pura quedan bajos y el edificio se ve achatado
 /** Cuánto se sube todo el dibujo al armarse: el edificio queda centrado y no abajo con aire arriba (translate del grupo .eg-all). */
@@ -26,17 +26,12 @@ export const LAYERS: { h: number; z: number; kind: Kind }[] = (() => {
   return hs.map(([h, kind]) => { const l = { h, z, kind }; z += h; return l; });
 })();
 
-const r1 = (n: number) => Math.round(n * 10) / 10;
-const iso = (x: number, y: number, z = 0): [number, number] => [r1(OX + (x - y) * C), r1(OY + (x + y) * S - z * ZK)];
-const poly = (pts: [number, number][], close = true) => `M${pts.map((p) => p.join(' ')).join('L')}${close ? 'Z' : ''}`;
-const line = (a: [number, number], b: [number, number]) => `M${a.join(' ')}L${b.join(' ')}`;
+export const iso = proyector(U, OX, OY, ZK);
+/** Lo que el diorama necesita para ubicar el edificio en su mundo. */
+export const PROY = { u: U, ox: OX, oy: OY, zk: ZK };
 
 /** Las tres caras visibles de una caja entre z0 y z1, con una holgura e alrededor de la planta. */
-const faces = (z0: number, z1: number, e = 0, x0 = -e, x1 = W + e, y0 = -e, y1 = D + e) => ({
-  t: poly([iso(x0, y0, z1), iso(x1, y0, z1), iso(x1, y1, z1), iso(x0, y1, z1)]),
-  l: poly([iso(x0, y1, z0), iso(x1, y1, z0), iso(x1, y1, z1), iso(x0, y1, z1)]),
-  r: poly([iso(x1, y0, z0), iso(x1, y1, z0), iso(x1, y1, z1), iso(x1, y0, z1)]),
-});
+const faces = (z0: number, z1: number, e = 0, x0 = -e, x1 = W + e, y0 = -e, y1 = D + e) => carasDe(iso, x0, x1, y0, y1, z0, z1);
 const rectL = (x0: number, x1: number, y: number, z0: number, z1: number) => poly([iso(x0, y, z0), iso(x1, y, z0), iso(x1, y, z1), iso(x0, y, z1)]);
 const rectR = (x: number, y0: number, y1: number, z0: number, z1: number) => poly([iso(x, y0, z0), iso(x, y1, z0), iso(x, y1, z1), iso(x, y0, z1)]);
 
