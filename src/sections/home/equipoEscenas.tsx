@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 
 /**
- * Las 8 fotos de «Un equipo en China y en la Argentina», una por paso, con lo que se dibuja encima. Son de stock, aprobadas
- * (fuentes en docs/sitio.md), con el mismo tratamiento de color. Cada escena usa las coordenadas de su foto (`w` × `h`): los
+ * Las 8 fotos de «Un equipo en China y en la Argentina», una por paso, con lo que se dibuja encima. Son de stock, aprobadas,
+ * salvo la planta de Perfect Display (fuentes en docs/sitio.md), con el mismo tratamiento de color. Cada escena usa las coordenadas de su foto (`w` × `h`): los
  * trazos quedan anclados al objeto en cualquier pantalla. `foco` = lo que queda al centro del cuadro; `zoom` = [paneles, celular].
  * `recorte` = lo que está adelante en la foto y tapa los trazos de `atras`. `na` es naranja. Sin palabras ni cifras.
  */
@@ -75,20 +75,20 @@ export const escenas = (url: (foto: string) => string): Escena[] => [
       </>
     ),
   },
-  // 3 · Validación en Shenzhen: se señala el detalle y se da por bueno
+  // 3 · Validación en Shenzhen: la planta de Perfect Display (foto que pasó el usuario), ubicada y con el control hecho
   {
-    foto: 'revision', w: 1100, h: 734, foco: [650, 285], zoom: [1, 1],
+    foto: 'fabrica', w: 1000, h: 750, foco: [400, 330], zoom: [1, 1],
     adelante: (
       <>
-        <T o={0} d="M301 452L560 312L595 351L315 521" />
-        <C o={1} x={616} y={292} r={56} />
-        <T na o={2} d="M650 247L690 196" />
-        <C o={3} x={709} y={171} r={31} />
-        <T na o={4} d="M695 172L705 182L724 160" />
+        <T na o={0} d="M55 374L376 166Q386 162 396 167L880 446" />
+        <T na o={1} d="M393 261L461 291V326L393 300Z" />
+        <T na o={2} d="M461 291L520 178V128" />
+        <C o={3} x={520} y={100} r={28} />
+        <T na o={4} d="M507 101L516 110L534 90" />
         <g className="fina">
-          <T o={1} d={regla(301, 452, 560, 312, 25, -15)} />
-          <T o={2} d="M616 222V236M616 348V362M546 292H560M672 292H686" />
-          <T o={3} d="M315 521L330 545M595 351L610 375M325 537L605 367" />
+          <T o={1} d="M382 170V645" />
+          <T o={2} d="M40 462L372 312Q380 309 388 312L880 478M34 512L372 393Q380 390 388 393L880 540M28 566L372 487Q380 484 388 487L880 592" />
+          <T o={3} d="M212 262V600M206 262H218M206 600H218" /><T o={3} d={regla(212, 262, 212, 600, 20, 10)} />
         </g>
       </>
     ),

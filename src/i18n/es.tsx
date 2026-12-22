@@ -252,10 +252,10 @@ export const es = {
         // 01, 03 y 04: textos de Negocio (docs/textos-paginas.md, Qué hacemos), propuesta. Ninguna foto se repite en el sitio (pedido del
         // usuario, 22/12/2026): Reunión y Cotización esperan foto nueva. Las de Perfect Display las pasó el usuario.
         { body: prop('Es el punto de partida: nos contás cómo es tu obra y qué necesitás, y con eso nuestro equipo empieza a buscar la fábrica.'), photo: '', alt: '' },
-        { body: prop('Tenemos una oficina en Hong Kong para la búsqueda de fábricas. Visitamos fábricas de todo tipo, sobre todo de ventanas y barandas.'), photo: '/fotos/perfect-display-fabrica.jpg', alt: 'Fábrica de Perfect Display, en China' },
+        { body: prop('Tenemos una oficina en Hong Kong para la búsqueda de fábricas. Visitamos fábricas de todo tipo, sobre todo de ventanas y barandas.'), photo: '/fotos/perfect-display-aerea.jpg', alt: 'Vista aérea de la fábrica de Perfect Display, en China (render)' },
         // Cotización: misma línea que en Inicio (propuesta de Negocio).
         { body: prop('Con la fábrica y las muestras definidas, preparamos la cotización de tu pedido. Es una etapa propia, antes de confirmar la compra.'), photo: '', alt: '' },
-        { body: <Prop>Con tu pedido en firme, lo revisamos en Shenzhen junto a <PdLink />: los materiales, cómo se va a enviar y las medidas contra tu plano. Recién después sale el envío.</Prop>, photo: '/fotos/perfect-display-aerea.jpg', alt: 'Render de la planta de Perfect Display, vista desde arriba' },
+        { body: <Prop>Con tu pedido en firme, lo revisamos en Shenzhen junto a <PdLink />: los materiales, cómo se va a enviar y las medidas contra tu plano. Recién después sale el envío.</Prop>, photo: '/fotos/validacion-muestra.jpg', alt: 'Revisión de una muestra de marco de aluminio, de cerca' },
         { body: prop('Los pedidos viajan por vía marítima, directo de la fábrica a la Argentina.'), photo: '/fotos/envio-barco.jpg', alt: 'Barco cargado de contenedores en alta mar' },
         { body: prop('Desde la oficina de Buenos Aires, un equipo operativo y administrativo se ocupa de la administración, la comunicación y el manejo del personal.'), photo: '/fotos/obra-2.jpg', alt: 'Grúas de una obra al atardecer' },
         { body: prop('La hacen especialistas en el AMBA. La oficina de Buenos Aires administra y comunica el trabajo.'), photo: '/fotos/baranda-escalera.jpg', alt: 'Baranda de vidrio en una escalera' },
