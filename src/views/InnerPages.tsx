@@ -9,6 +9,7 @@ import { AboutBody } from '@/sections/pages/About';
 import { WhatBody } from '@/sections/pages/What';
 import { ProjectsBody } from '@/sections/pages/Projects';
 import '@/sections/home/home.css';
+import '@/sections/home/mobile.css';
 import '@/sections/pages/pages.css';
 
 type Inner = 'about' | 'what' | 'projects';

@@ -1,28 +1,24 @@
 'use client';
-import { useCallback, useRef } from 'react';
+import { useRef } from 'react';
 import { ScrollTrigger, useGSAP, gsap, MQ_PIN, clamp } from '@/lib/motion';
 import { useI18n } from '@/i18n/I18nProvider';
 import { Txt } from '@/components/Txt';
 import { StageIcon } from '@/components/StageIcon';
-import { useAutoCarousel } from '@/lib/carousel';
 
-/** Tablet: lista vertical con la línea que baja. */
-const MQ_LISTA = '(min-width: 701px) and (max-width: 899.98px) and (prefers-reduced-motion: no-preference)';
+/** Celular y tablet: lista vertical con la línea que baja. */
+const MQ_LISTA = '(max-width: 899.98px) and (prefers-reduced-motion: no-preference)';
 
 /**
  * Bloque 3 · «De la fábrica a tu obra» (traído del sitio publicado, pedido del usuario): sección fijada en desktop donde la
  * línea avanza etapa por etapa con ícono, lugar, título y estado. Las 7 etapas son las de Negocio (docs/textos-portada.md,
- * 3a-bis). Mobile: fila que se desliza, encendida hasta la etapa actual. Tablet: lista vertical
- * y la línea baja con el scroll. «Reducir movimiento» en pantallas anchas: todas encendidas. Sin el tramo «Llegamos a tu obra» (repetía la etapa 7).
+ * 3a-bis). Celular y tablet (pedido del usuario, 22/12/2026): una lista
+ * vertical, sin deslizar de costado; la línea baja con el scroll y enciende cada etapa al llegar. «Reducir movimiento»:
+ * todas encendidas. Sin el tramo «Llegamos a tu obra» (repetía la etapa 7).
  */
 export function Recorrido() {
   const scope = useRef<HTMLDivElement>(null);
   const { t: { home: { route: t } } } = useI18n();
   const STOPS = t.stops.map((s, i) => ({ ...s, n: String(i + 1).padStart(2, '0') }));
-  const row = useRef<HTMLDivElement>(null);
-  const loop = useAutoCarousel(row, 700, 5, useCallback((paso: number) => {
-    row.current?.querySelectorAll<HTMLElement>('.o-stop').forEach((s) => s.classList.toggle('on', Number(s.dataset.slide) <= paso));
-  }, []));
 
   useGSAP(() => {
     const root = scope.current!;
@@ -59,9 +55,9 @@ export function Recorrido() {
       });
       return () => { st.kill(); track.style.transform = ''; fill.style.width = ''; };
     });
-    // Sin movimiento en pantallas anchas: todas las paradas encendidas.
-    mm.add('(min-width: 701px) and (prefers-reduced-motion: reduce)', () => { stops.forEach((s) => s.classList.add('on')); });
-    // Tablet: la línea baja con el scroll y enciende cada parada al llegar.
+    // Sin movimiento todas las paradas encendidas.
+    mm.add('(prefers-reduced-motion: reduce)', () => { stops.forEach((s) => s.classList.add('on')); });
+    // Celular y tablet: la línea baja con el scroll y enciende cada parada al llegar.
     mm.add(MQ_LISTA, () => {
       const update = (progress: number) => {
         fill.style.transform = `scaleY(${progress})`;
@@ -90,13 +86,10 @@ export function Recorrido() {
               <p className="lead"><Txt>{t.lead}</Txt></p>
               <p className="o-sign"><b><Txt>{t.signK}</Txt></b><Txt>{t.sign}</Txt></p>
             </div>
-            <div className="o-stops" ref={row}>
+            <div className="o-stops">
               <div className="route" aria-hidden="true"><div className="route-fill" /></div>
-              {(loop ? [...STOPS, ...STOPS] : STOPS).map((s, j) => {
-                const i = j % STOPS.length;
-                const copy = j >= STOPS.length;
-                return (
-                <article className="o-stop" key={j} data-slide={i} aria-hidden={copy || undefined}>
+              {STOPS.map((s, i) => (
+                <article className="o-stop" key={s.n}>
                   <span className="o-dot" aria-hidden="true" />
                   <StageIcon i={i} />
                   <p className="coord"><b>{s.n}</b> &nbsp;<Txt>{s.place}</Txt>{s.coord && <> &nbsp;·&nbsp; {s.coord}</>}</p>
@@ -104,8 +97,7 @@ export function Recorrido() {
                   <p><Txt>{s.body}</Txt></p>
                   <p className="o-state"><i aria-hidden="true" /><span><Txt>{t.notice}</Txt> · <b><Txt>{s.estado}</Txt></b></span></p>
                 </article>
-                );
-              })}
+              ))}
             </div>
           </div>
         </div>

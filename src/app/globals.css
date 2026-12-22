@@ -271,12 +271,9 @@ dialog.menu-sheet[open]::backdrop{animation:fadeIn .32s linear}
 .hero-sign{margin:clamp(40px,6vh,64px) 0 0;font:400 var(--mono-s)/1.6 var(--mono);letter-spacing:.06em;color:var(--gris)}
 
 /* Carruseles de mobile: la barra se llena hasta el siguiente paso (src/lib/carousel.ts) */
-.car-bar{display:flex;gap:6px;height:3px;margin-top:14px}
-.car-bar span{flex:1;background:var(--carbon-line);overflow:hidden}
+.car-bar{height:3px;margin-top:14px;background:var(--carbon-line);overflow:hidden}
 .car-bar i{display:block;height:100%;background:var(--naranja);transform:scaleX(0);transform-origin:left}
-/* Recorrido por pasos: los hechos quedan llenos */
-.car-bar .hecho i{transform:none}
-.car-bar.run .actual i{animation:carFill var(--dur) linear both}
+.car-bar.run i{animation:carFill var(--dur) linear both}
 @keyframes carFill{to{transform:scaleX(1)}}
 
 /* Tramos fijados */
@@ -320,23 +317,9 @@ dialog.menu-sheet[open]::backdrop{animation:fadeIn .32s linear}
 :root:not(.pin-on) .o-dot{left:-36px;top:0}
 /* Lista vertical (mobile o sin movimiento): ícono más chico al lado del rótulo */
 :root:not(.pin-on) .o-ic{width:44px;height:44px}
-/* Mobile: las cinco etapas como tarjetas que se deslizan, igual que el recorrido horizontal de desktop.
-   La línea naranja va arriba de cada tarjeta. */
-@media (max-width:700px){
-  :root:not(.pin-on) .origin .pin-stick{padding-block:64px 56px}
-  :root:not(.pin-on) .o-intro{padding-bottom:32px;gap:18px}
-  :root:not(.pin-on) .o-stops{flex-direction:row;gap:10px;padding:8px var(--gut-r) 4px var(--gut);margin-left:calc(var(--gut) * -1);margin-right:calc(var(--gut-r) * -1);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gut);scrollbar-width:none}
-  :root:not(.pin-on) .o-stops::-webkit-scrollbar{display:none}
-  :root:not(.pin-on) .route{display:none}
-  :root:not(.pin-on) .o-stop{flex:none;width:80vw;max-width:330px;scroll-snap-align:start;padding:22px 18px 20px;gap:10px;background:var(--carbon-2);border:1px solid var(--carbon-line);border-top:2px solid var(--carbon-line);transition:border-color .4s}
-  /* La línea llega hasta la etapa actual */
-  :root:not(.pin-on) .o-stop.on{border-top-color:var(--naranja)}
-  :root:not(.pin-on) .o-dot{left:14px;top:-8px}
-  :root:not(.pin-on) .o-ic{width:40px;height:40px}
-  :root:not(.pin-on) .o-stop .h3{font-size:1.35rem}
-  :root:not(.pin-on) .o-stop p:not(.coord):not(.o-state){font-size:.95rem}
-  :root:not(.pin-on) .o-state{font-size:var(--mono-xs);letter-spacing:0}
-}
+/* Las etapas que faltan quedan apagadas hasta que llega la línea */
+.anim:not(.pin-on) .o-stop>:not(.o-dot){transition:opacity .5s var(--ease)}
+.anim:not(.pin-on) .o-stop:not(.on)>:not(.o-dot){opacity:.32}
 
 
 /* Transición: llegada a la obra (más baja: antes era una franja vacía de casi una pantalla) */

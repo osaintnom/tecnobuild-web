@@ -10,6 +10,7 @@ import { Trust } from '@/sections/home/Trust';
 import { Contact } from '@/sections/Contact';
 import { Closing } from '@/sections/home/Closing';
 import '@/sections/home/home.css';
+import '@/sections/home/mobile.css';
 
 export const homeMetadata = (locale: Locale): Metadata => {
   const t = (locale === 'en' ? en : es).meta;
