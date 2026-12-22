@@ -10,7 +10,7 @@ import { useGSAP, gsap, MQ_ANIM } from '@/lib/motion';
  * de Inicio (en desktop las mueven sus tramos), y cada foto se asienta dentro de su marco al llegar.
  * Sin movimiento o sin JS todo queda visible y quieto.
  */
-const TANDAS = '.pe-item, .also-tiles li, .pasos li, .logos li, .duo-col, .team li, .tl li, .oficinas li, .etapas li, .proy, .trust-col, .panel-cc';
+const TANDAS = '.pe-item, .also-tiles li, .pasos li, .logos li, .team li, .tl li, .oficinas li, .etapas li, .proy, .trust-col, .panel-cc';
 // Las etapas de Inicio (.o-stop) no entran por tandas: las enciende la línea al llegar (Recorrido.tsx).
 const TANDAS_MOVIL = '.cs-st';
 const MQ_MOVIL = '(max-width: 899px) and (prefers-reduced-motion: no-preference)';

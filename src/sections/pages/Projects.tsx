@@ -5,7 +5,7 @@ import { Txt } from '@/components/Txt';
 import { publicUrl } from '@/content/catalog';
 import { useI18n } from '@/i18n/I18nProvider';
 
-/** Proyectos: ¿qué hicieron? Una ficha por cliente (logo, qué trajimos, año, texto) y las fotos de su obra; sin fotos, la ficha va a todo el ancho y las cajas «Foto pendiente» se ven solo con ?revision=1. */
+/** Proyectos: ¿qué hicieron? Una ficha por cliente (logo, qué trajimos, año, texto) y las fotos de su obra en mosaico (la primera, grande; la cuarta, apaisada); sin fotos, la ficha va a todo el ancho y las cajas «Foto pendiente» se ven solo con ?revision=1. */
 export function ProjectsBody() {
   const { t: { pages: { projects: t, pendingPhoto } } } = useI18n();
   return (
@@ -15,7 +15,7 @@ export function ProjectsBody() {
         <div className="wrap">
           <ul className="proy-list">
             {t.items.map((p) => (
-              <li className={p.fotos.length ? 'proy' : 'proy sin-fotos'} key={p.name}>
+              <li className={p.fotos.length ? 'proy con-fotos' : 'proy sin-fotos'} key={p.name}>
                 <div className="proy-info">
                   <a className="proy-logo" href={p.url} target="_blank" rel="noopener noreferrer">
                     <img src={publicUrl(p.logo)} alt={p.name} width={p.w} height={p.h} loading="lazy" />
