@@ -56,3 +56,16 @@ html[data-revision] .cat-prueba{display:inline-flex}
   .add-full{display:none}
   .add-short{display:inline}
 }
+
+/* Celular (pedido del usuario, 22/12/2026): el título manda sobre el producto y cada tarjeta tiene una sola acción a la vista */
+@media (max-width:760px){
+  .catalog{padding-top:var(--hdr)}
+  .cat-head{padding-inline:0}
+  .cat-head .feat{border-radius:0}
+  .cat-head>.lead{padding-inline:var(--gut) var(--gut-r)}
+  .feat .feat-left>h1{margin-top:8px;font-size:var(--m2);line-height:1}
+  .feat .feat-sl h2{font-size:var(--m3);line-height:1.12}
+}
+@media (max-width:560px){
+  .catalog .pcard:not(.in) .pcard-st{display:none}
+}

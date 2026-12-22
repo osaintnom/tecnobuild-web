@@ -1,9 +1,10 @@
 'use client';
-import { type ReactNode, useState } from 'react';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { Foto } from '@/components/Section';
 import { Txt } from '@/components/Txt';
 import { Recorrido } from './Recorrido';
+import { EquipoMovil } from './EquipoMovil';
 import { CtaReunion } from '@/components/CtaReunion';
 import { publicUrl } from '@/content/catalog';
 import { esPend } from '@/content/pendiente';
@@ -58,21 +59,14 @@ export function ArgColumn() {
 export function How() {
   const { t: { home: { how: t, more } }, href } = useI18n();
   const showArg = t.arg.some((a) => !esPend(a.title));
-  // Celular y tablet: se ve un lugar por vez y se elige con el selector (mobile.css). En desktop, las dos columnas.
-  const [lugar, setLugar] = useState<'china' | 'arg'>('china');
   return (
     <>
       <Recorrido />
       <section className="sec sec-alt sec-duo" data-tone="light" aria-label={t.routeAria}>
         <div className="wrap">
           <h2 className="h2 duo-title" id="duo-title"><Txt>{t.duoTitle}</Txt></h2>
-          {showArg && (
-            <div className="duo-sel" role="group" aria-labelledby="duo-title">
-              <button type="button" aria-pressed={lugar === 'china'} onClick={() => setLugar('china')}><Txt>{t.chinaK}</Txt></button>
-              <button type="button" aria-pressed={lugar === 'arg'} onClick={() => setLugar('arg')}><Txt>{t.argK}</Txt></button>
-            </div>
-          )}
-          <div className={`duo${showArg ? '' : ' solo'}`} data-lugar={lugar}>
+          {showArg && <EquipoMovil />}
+          <div className={`duo${showArg ? '' : ' solo'}`}>
             <ChinaColumn />
             {showArg && <ArgColumn />}
           </div>

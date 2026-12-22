@@ -153,3 +153,36 @@ html:not([data-revision]) .proy.sin-fotos .proy-info{grid-column:1/-1;grid-templ
   .why-ph{order:-1;aspect-ratio:4/3;min-height:0}
   .why-tx{padding:48px var(--gut-r) 56px var(--gut)}
 }
+
+/* Celular y tablet (pedido del usuario, 22/12/2026): misma jerarquía que Inicio y menos foto genérica */
+@media (max-width:900px){
+  .sec-tl .sec-head .h2,.why-tx .h2,.sec-head .h2,.cs-title{font-size:var(--m2);line-height:1}
+  .why-list .h3,.oficinas .h3,.team-mapa-k,.cs-st .h3{font-size:var(--m3);line-height:1.12}
+  /* Nosotros: el mapa va de borde a borde */
+  .team-mapa{margin-inline:calc(var(--gut) * -1) calc(var(--gut-r) * -1);padding:20px var(--gut-r) 48px var(--gut)}
+  .sec:has(.team-mapa){padding-bottom:0}
+  /* Proyectos: las fotos reales mandan; la primera, de borde a borde */
+  .proy-list{gap:72px}
+  .proy:not(.sin-fotos){gap:28px}
+  .proy:not(.sin-fotos) .proy-fotos{order:-1;gap:8px;margin-inline:calc(var(--gut) * -1) calc(var(--gut-r) * -1)}
+  .proy-fotos.hay li{border-radius:0}
+  .proy-fotos.hay li:first-child{grid-column:1/-1;aspect-ratio:4/5}
+  .proy-fotos.hay li:nth-child(2):last-child{grid-column:1/-1;aspect-ratio:4/3}
+  .proy-info{padding-top:0;border-top:0}
+  .proy.sin-fotos .proy-info{padding-top:40px;border-top:2px solid var(--carbon)}
+  .proy-logo{height:72px}
+  #proyectos{padding-top:0}
+  .page-hero:has(+#proyectos){border-bottom:0}
+}
+/* Qué hacemos: el edificio queda fijo arriba y se construye con cada etapa */
+@media (max-width:899.98px){
+  .anim .cs{padding-block:64px 24px}
+  .anim .cs-in{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .anim .cs-title{margin:0 0 20px}
+  .anim .cs-bld{position:sticky;top:var(--hdr);z-index:3;height:clamp(210px,40svh,400px)!important;margin-inline:calc(var(--gut) * -1) calc(var(--gut-r) * -1);padding:14px 20px 18px;background:var(--carbon);border-bottom:1px solid var(--carbon-line)}
+  .anim .cs-list{gap:0!important;padding-top:12px}
+  .anim .cs-st{padding:36px 0;border-left:0;gap:8px}
+  .anim .cs-st::before{content:"";width:28px;height:3px;margin-bottom:6px;background:var(--carbon-line);transition:width .5s var(--ease),background .3s}
+  .anim .cs-st.on::before{width:64px;background:var(--naranja)}
+  .anim .cs-st .foto{display:none}
+}

@@ -2,9 +2,6 @@
    El desktop no cambia. Criterios: fotos de borde a borde, letra grande, listas abiertas en lugar de recuadros,
    un solo sentido de scroll en las etapas y pocos botones (el del encabezado está siempre a la vista). */
 @media (max-width:900px){
-  /* Jerarquía (pedido del usuario, 22/12/2026): tres tamaños de título bien separados y ninguno intermedio.
-     --m1 portada y cierre · --m2 título de sección · --m3 lo que va adentro (producto, etapa, frase de cada lugar) */
-  :root{--m1:clamp(2.7rem,14vw,6rem);--m2:clamp(2.1rem,9.8vw,4rem);--m3:clamp(1.35rem,6vw,2rem)}
   /* Hero: el título ocupa el ancho */
   .sec-hero:not(.short){min-height:100svh;padding-bottom:36px}
   .sec-hero:not(.short) .sh-title{font-size:var(--m1);line-height:.92;max-width:none}
@@ -45,24 +42,9 @@
   #como .o-stop .h3{max-width:calc(9.5em + 62px);padding-top:4px;font-size:var(--m3);line-height:1.08}
   #como .o-stop p:not(.coord):not(.o-state){max-width:32ch}
 
-  /* China y Argentina: un selector y un lugar por vez; la foto lleva encima la frase del lugar y los pasos quedan a la vista */
-  .sec-duo .duo-title{margin-bottom:24px}
-  .duo-sel{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--hueso-line);border-radius:4px}
-  .duo-sel button{min-height:50px;padding:0 10px;background:none;border:0;border-radius:2px;font:600 1.0625rem/1.1 var(--display);font-stretch:108%;color:var(--gris-osc);cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease)}
-  .duo-sel button[aria-pressed="true"]{background:var(--carbon);color:var(--hueso)}
-  .sec-duo .duo[data-lugar="china"]:not(.solo) .duo-col:nth-child(2),.sec-duo .duo[data-lugar="arg"] .duo-col:nth-child(1){display:none}
-  .sec-duo .duo{margin-top:16px}
-  .sec-duo .duo-col{gap:0}
-  .sec-duo .duo-col>.foto{grid-area:1/1;margin-inline:calc(var(--gut) * -1) calc(var(--gut-r) * -1);aspect-ratio:auto!important;height:clamp(320px,100vw,560px)}
-  .sec-duo .duo-col>.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,var(--velo-82) 88%)}
-  /* El nombre del lugar ya está en el selector: acá queda solo para lectores de pantalla */
-  .sec-duo .duo:not(.solo) .duo-k{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);border:0}
-  .sec-duo .duo-lead{grid-area:1/1;z-index:1;align-self:end;max-width:20em;padding-bottom:24px;font:600 var(--m3)/1.12 var(--display);font-stretch:108%;letter-spacing:-.015em;color:var(--hueso);text-wrap:balance}
-  .sec-duo .steps{gap:24px;padding-top:30px}
-  .sec-duo .steps li{grid-template-columns:28px minmax(0,1fr);gap:16px;align-items:start}
-  .sec-duo .steps b{display:block;margin-bottom:3px;font:600 1.125rem/1.35 var(--display);font-stretch:106%;color:var(--carbon)}
-  .sec-duo .steps div>span{color:var(--gris-osc)}
-  .sec-duo .more{margin-top:32px}
+  /* China y Argentina: el dibujo y los pasos están en equipo.css */
+  .sec-duo .duo-title{margin-bottom:28px}
+  .sec-duo .more{margin-top:24px}
 
   /* Respaldo: clientes en renglones, sin tarjetas */
   #confianza .trust{gap:48px}
@@ -75,14 +57,9 @@
   #confianza .trust-col+.trust-col .more{margin-top:20px}
 
   /* Cierre y formulario: el título grande y los campos sobre el fondo, sin recuadro */
-  .close-title{font-size:var(--m1);line-height:.92}
+  .close-title,.page-title{font-size:var(--m1);line-height:.94}
   #confianza .trust-group,#reunion .q-bare .lead{font-size:var(--m3);line-height:1.15}
-  #reunion .form{padding:0;background:none;border:0;gap:20px}
-  #reunion .field input,#reunion .field textarea{padding:10px 0;background:none;border:0;border-bottom:1px solid var(--gris-linea);border-radius:0}
-  #reunion .field input:focus,#reunion .field textarea:focus{border-bottom-color:var(--naranja);box-shadow:0 1px 0 var(--naranja)}
-  #reunion .field [aria-invalid="true"]{border-bottom-color:#E06C5A}
 }
-@media (max-width:900px) and (prefers-reduced-motion:reduce){.duo-sel button{transition:none}}
 /* Teléfonos angostos: el ícono no toca el título ni el logo pisa el texto */
 @media (max-width:359.98px){
   :root:not(.pin-on) #como .o-ic{width:38px;height:38px}

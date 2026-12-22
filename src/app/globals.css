@@ -871,3 +871,20 @@ a.etg:hover{color:var(--naranja-osc)}
    para ese momento ya terminó y los valores coinciden, así que no se nota. Sin JS o con «reducir movimiento» no hay nada oculto. */
 @keyframes cabeceraVisible{to{opacity:1;visibility:visible;transform:none}}
 html.anim :is(.sh-title,.page-title,.sh-line,.sh-lead,.page-lead,.sh-cta){animation:cabeceraVisible 0s 2s forwards}
+
+/* Celular y tablet, todas las páginas (pedido del usuario, 22/12/2026) */
+@media (max-width:900px){
+  /* Jerarquía: tres tamaños de título bien separados y ninguno intermedio.
+     --m1 título de página y cierre · --m2 título de sección · --m3 lo que va adentro (producto, etapa, frase) */
+  :root{--m1:clamp(2.7rem,14vw,6rem);--m2:clamp(2.1rem,9.8vw,4rem);--m3:clamp(1.35rem,6vw,2rem)}
+  /* Formularios (reunión y cotización): los campos sobre el fondo, sin recuadro */
+  .quote .form{padding:0;background:none;border:0;gap:20px}
+  .quote .field input:not([type="checkbox"]),.quote .field textarea{padding:10px 0;background:none;border:0;border-bottom:1px solid var(--gris-linea);border-radius:0}
+  .quote .field :is(input,textarea):focus{border-bottom-color:var(--naranja);box-shadow:0 1px 0 var(--naranja)}
+  .quote .field [aria-invalid="true"]{border-bottom-color:#E06C5A}
+  .quote .q-side>.h2{font-size:var(--m2);line-height:1}
+  /* Cotizar */
+  .qp-sel .rc-entradas ul{flex-wrap:wrap;overflow:visible}
+  .qp-in .h2{font-size:var(--m1);line-height:.94}
+  .qp-sel h2{font:600 var(--m3)/1.15 var(--display);font-stretch:108%;letter-spacing:-.015em;text-transform:none;color:var(--carbon)}
+}

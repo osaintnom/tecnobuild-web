@@ -7,8 +7,11 @@ import { GAP, SHIFT } from '@/components/edificio/geometria';
 import { estadoExplotado, K0 } from '@/components/edificio/estados';
 import { publicUrl } from '@/content/catalog';
 import { esPend } from '@/content/pendiente';
-import { useGSAP, gsap, MQ_PIN, clamp } from '@/lib/motion';
+import { ScrollTrigger, useGSAP, gsap, MQ_PIN, clamp } from '@/lib/motion';
 import { useI18n } from '@/i18n/I18nProvider';
+
+/** Celular y tablet: el edificio queda fijo arriba y se construye con las etapas que pasan debajo (sticky, sin tramo fijado). */
+const MQ_LISTA = '(max-width: 899.98px) and (prefers-reduced-motion: no-preference)';
 
 const SCROLL_VH = 3.2; // el tramo fijo entero: 320 vh (como en la rama rediseno)
 
@@ -22,7 +25,8 @@ const ENCUADRE: Record<number, string> = { 6: 'center 30%' };
  *   3.ª → las capas bajan y encastran · última → el edificio queda terminado, con detalle (luz, vidrio con reflejo,
  *   parantes, pasamanos), sombra y ventanas encendidas.
  * A la izquierda, la etapa activa (título, texto y foto) y la barra de etapas. Solo entran las etapas con texto.
- * Mobile o «reducir movimiento»: el edificio terminado arriba y las etapas en lista, sin tramo fijo.
+ * Celular y tablet (pedido del usuario, 22/12/2026): el edificio queda fijo arriba y hace lo mismo con el scroll; sin fotos.
+ * «Reducir movimiento»: el edificio terminado arriba y las etapas en lista, con sus fotos.
  */
 export function Construccion() {
   const { t: { pages: { what: t }, home: { how, buildingAria } } } = useI18n();
@@ -32,7 +36,7 @@ export function Construccion() {
   useGSAP(() => {
     const root = ref.current!;
     const mm = gsap.matchMedia();
-    mm.add(MQ_PIN, () => {
+    const armar = (fijo: boolean) => {
       const q = <T extends Element = SVGElement>(sel: string) => gsap.utils.toArray<T>(sel, root);
       const layers = q('.eg-lay');
       const within = (i: number, sel: string) => q(`.eg-lay[data-i="${i}"] ${sel}`);
@@ -55,7 +59,8 @@ export function Construccion() {
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
         onUpdate: () => show(tl.time()),
-        scrollTrigger: { trigger: root, start: 'top top', end: () => `+=${Math.round(innerHeight * SCROLL_VH)}`, pin: true, scrub: 0.5, invalidateOnRefresh: true, anticipatePin: 1 },
+        paused: !fijo,
+        scrollTrigger: fijo ? { trigger: root, start: 'top top', end: () => `+=${Math.round(innerHeight * SCROLL_VH)}`, pin: true, scrub: 0.5, invalidateOnRefresh: true, anticipatePin: 1 } : undefined,
       });
       show(0);
       // 1 · la vista explotada se abre del todo, capa por capa
@@ -84,6 +89,24 @@ export function Construccion() {
         .set({}, {}, N);
       segs.forEach((sg, k) => tl.fromTo(sg, { scaleX: 0 }, { scaleX: 1, duration: 1 }, k));
 
+      if (!fijo) {
+        gsap.set(q('.eg'), { visibility: 'visible' });
+        const bld = root.querySelector<HTMLElement>('.cs-bld')!;
+        // Tiempo de la animación = etapa que cruza la línea de lectura (debajo del edificio) + cuánto se avanzó en ella.
+        const medir = () => {
+          const linea = bld.getBoundingClientRect().bottom + 110;
+          let time = 0;
+          items.forEach((el, k) => {
+            const r = el.getBoundingClientRect();
+            if (r.top <= linea) time = k + clamp((linea - r.top) / r.height, 0, 1);
+          });
+          // Termina a mitad de la última etapa: el edificio listo se ve antes de que la sección se vaya.
+          gsap.to(tl, { time: Math.min(N, (time * N) / (N - 0.55)), duration: 0.5, ease: 'power2.out', overwrite: true });
+        };
+        const st = ScrollTrigger.create({ trigger: root, start: 'top bottom', end: 'bottom top', onUpdate: medir, onRefresh: medir });
+        return () => { st.kill(); gsap.killTweensOf(tl); tl.kill(); items.forEach((el, j) => el.classList.toggle('on', j === 0)); };
+      }
+
       // Entrada: las capas aparecen una por una y el solado se dibuja (no lo toca el scroll)
       gsap.set(q('.eg'), { visibility: 'visible' });
       const entrada = gsap.timeline({ defaults: { ease: 'power3.out' }, scrollTrigger: { trigger: root, start: 'top 70%', once: true } });
@@ -92,7 +115,9 @@ export function Construccion() {
         .fromTo(q('.eg-ln path'), { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.7, stagger: 0.015 }, 0.4);
 
       return () => { entrada.kill(); tl.scrollTrigger?.kill(); tl.kill(); items.forEach((el, j) => el.classList.toggle('on', j === 0)); };
-    });
+    };
+    mm.add(MQ_PIN, () => armar(true));
+    mm.add(MQ_LISTA, () => armar(false));
     return () => mm.revert();
   }, { scope: ref });
 

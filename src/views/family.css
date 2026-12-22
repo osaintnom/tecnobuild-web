@@ -43,3 +43,11 @@
   .fam-table td::before{content:attr(data-label);font:500 .82rem/1.7 var(--body);color:var(--gris-osc)}
   .fam-table td.mono{white-space:normal}
 }
+/* Celular y tablet (22/12/2026): el botón de cotizar va antes de los datos y no se repite la categoría (ya está arriba) */
+@media (max-width:820px){
+  .fam-info>.eyebrow{display:none}
+  .fam-info>h1{font-size:var(--m2);line-height:1}
+  .fam-info>.fam-facts{order:1;margin-top:16px}
+  .fam-info>.fam-price{margin-top:4px}
+  .fam-models>.h3,.fam-rel>.h3{font-size:var(--m3)}
+}
