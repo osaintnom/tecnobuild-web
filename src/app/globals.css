@@ -283,7 +283,9 @@ dialog.menu-sheet[open]::backdrop{animation:fadeIn .32s linear}
 /* 2 · Prólogo: origen */
 .origin{--introw:min(46vw,660px);--stopw:min(38vw,520px);--route-y:clamp(118px,19vh,170px)}
 /* Sin los recuadros de imagen el bloque es más bajo: la línea baja un poco para que quede centrado */
-.pin-on .origin{--route-y:clamp(118px,25vh,230px)}
+.pin-on .origin{--route-y:clamp(96px,22vh,240px)}
+/* La línea nace en la primera parada: antes cruzaba el título */
+.pin-on .route{left:3.4vw}
 .pin-on .origin .pin-stick{padding-top:var(--hdr)}
 .origin-track{position:relative;display:flex;height:100%;will-change:transform}
 .pin-on .origin-track{width:max-content}
@@ -303,7 +305,8 @@ dialog.menu-sheet[open]::backdrop{animation:fadeIn .32s linear}
 .o-ic{width:56px;height:56px;margin-bottom:4px;fill:none;stroke:var(--gris);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .o-ic .ac{stroke:var(--gris-claro);transition:stroke .4s}
 .o-stop.on .o-ic .ac{stroke:var(--naranja-txt)}
-.pin-on .o-ic{width:76px;height:76px;margin-bottom:10px}
+.pin-on .o-ic{width:clamp(76px,12vh,112px);height:clamp(76px,12vh,112px);margin-bottom:clamp(10px,2vh,20px)}
+.pin-on .o-stop p:not(.coord):not(.o-state){font-size:1.0625rem}
 :root:not(.pin-on) .origin .pin-stick{padding-block:96px 72px}
 :root:not(.pin-on) .origin-track{flex-direction:column;padding-left:var(--gut);padding-right:var(--gut-r);max-width:1320px;margin-inline:auto;transform:none!important}
 :root:not(.pin-on) .o-intro{width:auto;padding:0 0 56px}

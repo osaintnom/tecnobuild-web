@@ -27,7 +27,7 @@ function alLlegar(els: Element[], entrar: (tanda: HTMLElement[]) => void) {
   return () => { io.disconnect(); cancelAnimationFrame(raf); };
 }
 
-const subir = (tanda: HTMLElement[]) => gsap.to(tanda, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.09, overwrite: true });
+const subir = (tanda: HTMLElement[]) => gsap.to(tanda, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.09, overwrite: true, clearProps: 'transform' });
 
 export function SiteMotion() {
   useGSAP(() => {

@@ -68,7 +68,7 @@ export function Featured() {
                   </ul>
                   <div className="feat-cta">
                     <button type="button" className="btn btn-primary" tabIndex={k === i ? 0 : -1} onClick={() => quote(f.codigo, f.modelo)}>{t.quote}</button>
-                    {enCatalogo && <Link className="btn-text" href={familyPath(locale, f.codigo)} tabIndex={k === i ? 0 : -1} prefetch={false}>{t.sheet} <span aria-hidden="true">→</span></Link>}
+                    {enCatalogo && <Link className="btn-text" href={familyPath(locale, f.codigo)} tabIndex={k === i ? 0 : -1} prefetch={false}>{t.sheet}</Link>}
                   </div>
                 </div>
               );

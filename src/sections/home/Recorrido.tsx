@@ -23,6 +23,7 @@ export function Recorrido() {
     const origin = root.querySelector<HTMLElement>('.origin')!;
     const track = root.querySelector<HTMLElement>('.origin-track')!;
     const oStops = root.querySelector<HTMLElement>('.o-stops')!;
+    const route = root.querySelector<HTMLElement>('.route')!;
     const fill = root.querySelector<HTMLElement>('.route-fill')!;
     const stops = [...root.querySelectorAll<HTMLElement>('.o-stop')];
     const mm = gsap.matchMedia();
@@ -38,7 +39,8 @@ export function Recorrido() {
         const last = stops[stops.length - 1];
         const lastDot = oStops.offsetLeft + last.offsetLeft + 40;
         const w = Math.min(track.scrollWidth, Math.max(-tx + vw * 0.6, clamp(progress / 0.85) * (lastDot + 24)));
-        fill.style.width = `${w}px`;
+        // La línea nace en la primera parada (no cruza el título): se descuenta lo que hay antes de ella.
+        fill.style.width = `${Math.max(0, w - oStops.offsetLeft - route.offsetLeft)}px`;
         stops.forEach((s) => s.classList.toggle('on', oStops.offsetLeft + s.offsetLeft + 40 <= w));
       };
       const st = ScrollTrigger.create({

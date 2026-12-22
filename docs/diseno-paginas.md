@@ -149,7 +149,7 @@ Esta sección reemplaza a las tablas de bloques de arriba donde haya diferencia.
 ## Modo de revisión
 - Por defecto el sitio se ve limpio: los textos «propuesta» se ven como texto normal y lo «pendiente» no se ve (tampoco el bloque que quedaría vacío).
 - `?revision=1` en cualquier URL muestra las marcas (propuesta: subrayado punteado; pendiente: etiqueta); queda guardado en el navegador. `?revision=0` lo apaga. Código: `RevisionMode.tsx` y el final de `home.css`.
-- «Foto pendiente» se ve siempre donde no hay foto (retratos del equipo y obras de Proyectos).
+- «Foto pendiente» (retratos del equipo y obras de Proyectos) se ve solo con `?revision=1`. Sin fotos, la ficha de Proyectos va a todo el ancho, con el logo a la izquierda y el texto a la derecha.
 
 ## Qué texto es qué (ES; el inglés es propuesta salvo los nombres propios)
 - **Aprobado (texto plano):** hero de Inicio (título, frase, botón) y título del cierre «Hablemos de tu obra.»; respaldo de Inicio («De la tecnología a la obra.» y su bajada); línea del grupo con `EtgLink`; clientes Sentire y Jofranja (qué trajimos y 2026–2027); roles de oficinas y rótulos del mapa; Eurocase y Perfect Display (Nosotros); frases de etapas «Fábrica y muestras», «Validación en Shenzhen», «Entrega en obra» (primera frase) e «Instalación» (primera frase).
