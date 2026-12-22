@@ -57,7 +57,7 @@ export function AboutBody() {
           </ol>
         </div>
         <div className="why-ph">
-          <img src={publicUrl('/fotos/taller-perfil.jpg')} alt={t.whyAlt} loading="lazy" decoding="async" />
+          <img src={publicUrl('/fotos/ventana-abierta.jpg')} alt={t.whyAlt} loading="lazy" decoding="async" />
         </div>
       </section>
 
