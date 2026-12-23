@@ -10,3 +10,6 @@
 - **Asistentes de IA:** `src/app/llms.txt/route.ts` genera `llms.txt` en el build desde «Tus dudas» y el catálogo. Los datos de la empresa están escritos ahí: si cambia un hecho, actualizarlo.
 - **Títulos de página:** llevan las palabras por las que se busca (importación, terminaciones, rubros), no la tagline. Las páginas de familia comparten su foto y el catálogo publica la lista de familias en el JSON-LD.
 - **Cotización** (`/cotizar/`, `/en/quote/`): indexada, con canonical y hreflang, en el sitemap (prioridad 0.5), en `llms.txt` y como `ContactPage` en el JSON-LD.
+- **Estado al 22/12/2026:** Google y Bing no tenían ninguna página indexada (`site:tecno.build` sin resultados); el dominio se registró el 19/10/2026 y nadie lo enlaza. El sitio no bloquea nada: falta pedir la indexación en Search Console, darlo de alta en Bing Webmaster Tools y conseguir enlaces (Eurotechnologie, LinkedIn, Instagram, perfil de empresa en Google).
+- **IndexNow (Bing, y por Bing ChatGPT, Copilot y DuckDuckGo):** la clave es el archivo `public/60b0410f563f0842dccd18e183ac6677.txt`. Después de publicar cambios grandes, avisar las URL del sitemap a `https://api.indexnow.org/indexnow`.
+- **Nombre de marca:** el título de la portada empieza con TECNO.BUILD y el JSON-LD declara «Tecno Build» y «TecnoBuild» como nombres alternativos, para las búsquedas con el nombre separado.

@@ -14,8 +14,8 @@ export type Foto = { src: string; w: number; h: number; alt: string };
 export const es = {
   meta: {
     pageTitles: { about: 'Nosotros · TECNO.BUILD', what: 'Qué hacemos · TECNO.BUILD', projects: 'Proyectos · TECNO.BUILD' },
-    homeTitle: 'Importación de terminaciones de obra en Argentina · TECNO.BUILD',
-    homeDesc: 'Importamos directo de fábrica terminaciones para desarrolladoras y constructoras: pisos y revestimientos, puertas, cocinas y baños. Instalación opcional en el AMBA.',
+    homeTitle: 'TECNO.BUILD · Importación de terminaciones de obra, especializados en vidrio y aluminio',
+    homeDesc: 'Importación directa de China para tu obra. Especializados en vidrio y aluminio: barandas, ventanas y mamparas para desarrolladoras y constructoras. Instalación opcional en el AMBA.',
     catalogTitle: 'Catálogo: ventanas, barandas, mamparas, bachas y herrajes · TECNO.BUILD',
     catalogDesc: 'Ventanas, barandas y mamparas, y también bachas, grifería y herrajes de cocina y vestidor, importados directo de fábrica. Configurá cada modelo y pedí tu cotización.',
     quoteTitle: 'Pedí tu cotización de terminaciones de obra · TECNO.BUILD',

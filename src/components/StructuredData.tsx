@@ -38,7 +38,7 @@ export function siteNodes(locale: Locale): object[] {
       '@type': 'Organization',
       '@id': ORG_ID,
       name: 'TECNO.BUILD',
-      alternateName: 'TECNO.BUILD by Eurotechnologie Group',
+      alternateName: ['Tecno Build', 'TecnoBuild', 'TECNO.BUILD by Eurotechnologie Group'],
       url: SITE_URL + '/',
       logo: `${SITE_URL}/marca/tb-512.png`,
       email: CONTACT.email,
@@ -50,9 +50,9 @@ export function siteNodes(locale: Locale): object[] {
       contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: CONTACT.email, availableLanguage: ['es', 'en'] },
       areaServed: { '@type': 'AdministrativeArea', name: locale === 'en' ? 'Greater Buenos Aires (AMBA), Argentina' : 'Área Metropolitana de Buenos Aires (AMBA), Argentina' },
       address: { '@type': 'PostalAddress', addressLocality: 'Buenos Aires', addressCountry: 'AR' },
-      parentOrganization: { '@type': 'Organization', name: 'Eurotechnologie Group', url: EUROTECHNOLOGIE_URL, foundingDate: '2001' },
+      parentOrganization: { '@type': 'Organization', name: 'Eurotechnologie Group', url: EUROTECHNOLOGIE_URL },
     },
-    { '@type': 'WebSite', '@id': SITE_ID, url: SITE_URL + '/', name: 'TECNO.BUILD', inLanguage: ['es-AR', 'en'], publisher: { '@id': ORG_ID } },
+    { '@type': 'WebSite', '@id': SITE_ID, url: SITE_URL + '/', name: 'TECNO.BUILD', alternateName: ['Tecno Build', 'TecnoBuild', 'tecno.build'], inLanguage: ['es-AR', 'en'], publisher: { '@id': ORG_ID } },
   ];
 }
 

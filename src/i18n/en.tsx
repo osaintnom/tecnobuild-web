@@ -13,8 +13,8 @@ const pl = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : man
 export const en: Dict = {
   meta: {
     pageTitles: { about: 'About us · TECNO.BUILD', what: 'What we do · TECNO.BUILD', projects: 'Projects · TECNO.BUILD' },
-    homeTitle: 'Imported building fit-out for Argentina · TECNO.BUILD',
-    homeDesc: 'Imported fit-out for developers and builders: flooring, doors, kitchens and bathrooms. Sourced at the factory and shipped direct. Optional installation across Greater Buenos Aires.',
+    homeTitle: 'TECNO.BUILD · Imported building fit-out, specialized in glass and aluminum',
+    homeDesc: 'Direct import from China for your project. Specialized in glass and aluminum: railings, windows and shower enclosures for developers and builders. Optional installation across Greater Buenos Aires.',
     catalogTitle: 'Catalog: windows, railings, shower enclosures, sinks and hardware · TECNO.BUILD',
     catalogDesc: 'Windows, railings and shower enclosures, plus sinks, faucets and kitchen and closet hardware, shipped direct from the factory. Configure each model and request a quote.',
     quoteTitle: 'Request a quote for building fit-out · TECNO.BUILD',
