@@ -89,7 +89,7 @@ export function Recorrido() {
 
   return (
     <div ref={scope}>
-      <section className="pin origin tone-dark" id="como" data-tone="dark" style={{ '--pin-h': '300vh' } as React.CSSProperties}>
+      <section className="pin origin tone-dark" id="como" data-tone="dark" style={{ '--pin-h': '350vh' } as React.CSSProperties}>
         <div className="pin-stick">
           <div className="origin-track">
             <div className="o-intro">
