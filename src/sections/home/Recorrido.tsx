@@ -3,7 +3,7 @@ import { useRef } from 'react';
 import { ScrollTrigger, useGSAP, gsap, MQ_PIN, clamp } from '@/lib/motion';
 import { useI18n } from '@/i18n/I18nProvider';
 import { Txt } from '@/components/Txt';
-import { StageIcon } from '@/components/StageIcon';
+import { StageIcon, RouteRider, RIDER_POR_ETAPAS } from '@/components/StageIcon';
 
 /** Celular y tablet: lista vertical con la línea que baja. */
 const MQ_LISTA = '(max-width: 899.98px) and (prefers-reduced-motion: no-preference)';
@@ -28,6 +28,14 @@ export function Recorrido() {
     const route = root.querySelector<HTMLElement>('.route')!;
     const fill = root.querySelector<HTMLElement>('.route-fill')!;
     const stops = [...root.querySelectorAll<HTMLElement>('.o-stop')];
+    const rider = root.querySelector<HTMLElement>('.o-rider')!;
+    // La figura viaja en la punta de la línea y cambia según las etapas encendidas.
+    const ride = (x: number, y: number, visible: boolean) => {
+      rider.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
+      rider.dataset.g = String(RIDER_POR_ETAPAS[stops.filter((s) => s.classList.contains('on')).length]);
+      rider.classList.toggle('show', visible);
+    };
+    const park = () => { rider.classList.remove('show'); rider.style.transform = ''; };
     const mm = gsap.matchMedia();
 
     // Desktop: el recorrido avanza en horizontal mientras la sección queda fijada.
@@ -42,8 +50,10 @@ export function Recorrido() {
         const lastDot = oStops.offsetLeft + last.offsetLeft + 40;
         const w = Math.min(track.scrollWidth, Math.max(-tx + vw * 0.6, clamp(progress / 0.85) * (lastDot + 24)));
         // La línea nace en la primera parada (no cruza el título): se descuenta lo que hay antes de ella.
-        fill.style.width = `${Math.max(0, w - oStops.offsetLeft - route.offsetLeft)}px`;
+        const fw = Math.max(0, w - oStops.offsetLeft - route.offsetLeft);
+        fill.style.width = `${fw}px`;
         stops.forEach((s) => s.classList.toggle('on', oStops.offsetLeft + s.offsetLeft + 40 <= w));
+        ride(route.offsetLeft + fw, route.offsetTop + 1, fw > 0);
       };
       const st = ScrollTrigger.create({
         trigger: origin,
@@ -53,7 +63,7 @@ export function Recorrido() {
         onUpdate: ({ progress }) => update(progress),
         onRefresh: ({ progress }) => update(progress),
       });
-      return () => { st.kill(); track.style.transform = ''; fill.style.width = ''; };
+      return () => { st.kill(); park(); track.style.transform = ''; fill.style.width = ''; };
     });
     // Sin movimiento todas las paradas encendidas.
     mm.add('(prefers-reduced-motion: reduce)', () => { stops.forEach((s) => s.classList.add('on')); });
@@ -63,6 +73,7 @@ export function Recorrido() {
         fill.style.transform = `scaleY(${progress})`;
         const y = route.offsetTop + route.offsetHeight * progress;
         stops.forEach((s) => s.classList.toggle('on', s.offsetTop <= y));
+        ride(route.offsetLeft + 1, y, progress > 0 && progress < 1);
       };
       const st = ScrollTrigger.create({
         trigger: oStops,
@@ -71,7 +82,7 @@ export function Recorrido() {
         onUpdate: ({ progress }) => update(progress),
         onRefresh: ({ progress }) => update(progress),
       });
-      return () => { st.kill(); fill.style.transform = ''; };
+      return () => { st.kill(); park(); fill.style.transform = ''; };
     });
 
   }, { scope });
@@ -98,6 +109,7 @@ export function Recorrido() {
                   <p className="o-state"><i aria-hidden="true" /><span><Txt>{t.notice}</Txt> · <b><Txt>{s.estado}</Txt></b></span></p>
                 </article>
               ))}
+              <RouteRider />
             </div>
           </div>
         </div>

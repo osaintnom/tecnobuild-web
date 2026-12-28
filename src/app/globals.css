@@ -305,6 +305,37 @@ dialog.menu-sheet[open]::backdrop{animation:fadeIn .32s linear}
 .o-ic{width:56px;height:56px;margin-bottom:4px;fill:none;stroke:var(--gris);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .o-ic .ac{stroke:var(--gris-claro);transition:stroke .4s}
 .o-stop.on .o-ic .ac{stroke:var(--naranja-txt)}
+/* Al encenderse la etapa, su ícono hace un gesto propio (pedido del usuario, 28/12/2026). Con «reducir movimiento», quieto */
+.o-ic .mv,.o-ic .mv2{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){
+  .o-stop.on .o-ic .dr{stroke-dasharray:1;animation:ic-draw .5s var(--ease) both}
+  .o-stop.on .o-ic .dr:nth-of-type(4){animation-delay:.15s}
+  .o-stop.on .o-ic .dr:nth-of-type(5){animation-delay:.3s}
+  .o-stop.on .o-ic .dr:nth-of-type(6){animation-delay:.5s}
+  .o-stop.on .ic-3 circle.dr{animation-delay:0s}
+  .o-stop.on .ic-3 path.dr{animation-delay:.4s}
+  .o-stop.on .ic-0 .mv{transform-origin:20% 100%;animation:ic-pop .55s var(--ease) both}
+  .o-stop.on .ic-1 .mv{animation:ic-lupa 1.4s var(--ease) both}
+  .o-stop.on .ic-4 .mv{animation:ic-mecer 2.8s ease-in-out infinite}
+  .o-stop.on .ic-4 .mv2{animation:ic-ola 2.8s ease-in-out infinite}
+  .o-stop.on .ic-5 .mv{animation:ic-llega .8s var(--ease) both}
+  .o-stop.on .ic-6 .mv{animation:ic-nivel 1.3s ease-out both}
+}
+@keyframes ic-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes ic-pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:none}}
+@keyframes ic-lupa{0%{transform:none}35%{transform:translate(-12px,10px)}70%{transform:translate(-4px,14px)}100%{transform:none}}
+@keyframes ic-mecer{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-2px) rotate(2deg)}}
+@keyframes ic-ola{0%,100%{transform:translateX(-2px)}50%{transform:translateX(2px)}}
+@keyframes ic-llega{0%{transform:translateX(-22px);opacity:0}75%{transform:translateX(2px);opacity:1}100%{transform:none}}
+@keyframes ic-nivel{0%{transform:translateX(-11px)}35%{transform:translateX(7px)}65%{transform:translateX(-3px)}100%{transform:none}}
+/* La figura que viaja en la punta de la línea: charla, lupa, hoja, buque y camión */
+.o-rider{position:absolute;left:0;top:0;z-index:2;width:46px;height:46px;border-radius:50%;background:var(--carbon);border:2px solid var(--naranja);box-shadow:0 0 14px rgba(209,107,33,.45);opacity:0;pointer-events:none;transition:opacity .3s;will-change:transform}
+.o-rider.show{opacity:1}
+.o-rider svg{position:absolute;inset:0;margin:auto;width:27px;height:27px;fill:none;stroke:var(--naranja-txt);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.5);transition:opacity .25s,transform .35s var(--ease)}
+.o-rider svg .w{fill:var(--carbon)}
+.o-rider[data-g="0"] svg:nth-child(1),.o-rider[data-g="1"] svg:nth-child(2),.o-rider[data-g="2"] svg:nth-child(3),.o-rider[data-g="3"] svg:nth-child(4),.o-rider[data-g="4"] svg:nth-child(5){opacity:1;transform:none}
+:root:not(.pin-on) .o-rider{width:30px;height:30px}
+:root:not(.pin-on) .o-rider svg{width:17px;height:17px}
 .pin-on .o-ic{width:clamp(76px,12vh,112px);height:clamp(76px,12vh,112px);margin-bottom:clamp(10px,2vh,20px)}
 .pin-on .o-stop p:not(.coord):not(.o-state){font-size:1.0625rem}
 :root:not(.pin-on) .origin .pin-stick{padding-block:96px 72px}
