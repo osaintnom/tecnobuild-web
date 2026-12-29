@@ -274,7 +274,6 @@ export const es = {
           { src: '/proyectos/sentire/sentire-ventana-cuarto.jpg', w: 1186, h: 1101, alt: 'Ventana corrediza con salida al balcón en un cuarto de la obra de Sentire' },
           { src: '/proyectos/sentire/sentire-baranda-vidrio.jpg', w: 927, h: 1597, alt: 'La baranda de vidrio vista a lo largo del balcón, en la obra de Sentire' },
           { src: '/proyectos/sentire/sentire-vidrio-en-obra.jpg', w: 900, h: 1150, alt: 'Paños de vidrio apoyados en la obra de Sentire, antes de instalarlos' },
-          { src: '/proyectos/sentire/sentire-cantos-vidrio.jpg', w: 650, h: 473, alt: 'Cantos de los paños de vidrio antes de instalarlos, en la obra de Sentire' },
         ] as Foto[], body: prop('Les traemos barandas y puertas para su obra, 2026–2027. Compramos directo a la fábrica en China, validamos en Shenzhen y entregamos en obra.') },
         { name: 'Jofranja', url: 'http://jofranja.com.ar/', logo: '/clientes/jofranja.png', w: 446, h: 128, what: 'Barandas y ventanas', year: '2026–2027', fotos: [] as Foto[], body: prop('Les traemos barandas y ventanas para su obra, 2026–2027. Compramos directo a la fábrica en China, validamos en Shenzhen y entregamos en obra.') },
       ],

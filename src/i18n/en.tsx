@@ -244,7 +244,6 @@ export const en: Dict = {
           { src: '/proyectos/sentire/sentire-ventana-cuarto.jpg', w: 1186, h: 1101, alt: 'Sliding window opening onto the balcony in a bedroom at the Sentire site' },
           { src: '/proyectos/sentire/sentire-baranda-vidrio.jpg', w: 927, h: 1597, alt: 'The glass railing seen along the balcony at the Sentire site' },
           { src: '/proyectos/sentire/sentire-vidrio-en-obra.jpg', w: 900, h: 1150, alt: 'Glass panels leaning against a wall at the Sentire site, before installation' },
-          { src: '/proyectos/sentire/sentire-cantos-vidrio.jpg', w: 650, h: 473, alt: 'Edges of the glass panels before installation, at the Sentire site' },
         ] as Foto[], body: prop('We bring them railings and doors for their project, 2026–2027. We buy direct from the factory in China, validate in Shenzhen and deliver on site.') },
         { name: 'Jofranja', url: 'http://jofranja.com.ar/', logo: '/clientes/jofranja.png', w: 446, h: 128, what: prop('Railings and windows'), year: '2026–2027', fotos: [] as Foto[], body: prop('We bring them railings and windows for their project, 2026–2027. We buy direct from the factory in China, validate in Shenzhen and deliver on site.') },
       ],
