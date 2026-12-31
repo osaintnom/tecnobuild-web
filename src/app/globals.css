@@ -119,9 +119,6 @@ dialog.menu-sheet[open]::backdrop{animation:fadeIn .32s linear}
 .marca{font-family:var(--display);font-weight:700;font-stretch:115%;letter-spacing:.03em;white-space:nowrap}
 .marca-dot{color:var(--naranja)}
 .logo::after{content:"";position:absolute;left:0;bottom:-7px;width:30px;height:2px;background:var(--naranja);box-shadow:0 0 10px rgba(209,107,33,.6)}
-.logo-tb{display:none;height:20px;width:auto}
-/* Mobile: el logo abreviado T.B; la línea naranja queda debajo de la T (02/12/2026) */
-@media (max-width:760px){.logo-full{display:none}.logo-tb{display:block}.logo::after{width:15px;bottom:-6px}}
 .hdr-nav{display:flex;gap:22px;font-size:.875rem}
 .hdr-nav a{text-decoration:none;opacity:.72;padding-block:6px}
 .hdr-nav a:hover{opacity:1}
@@ -146,6 +143,17 @@ dialog.menu-sheet[open]::backdrop{animation:fadeIn .32s linear}
   .sel-btn{padding:0 .5rem}
   .sel-btn:not(.has){display:none}
   .hdr .btn-sm{padding:0 .7rem;font-size:.8rem}
+  /* El logo completo también en mobile (31/12/2026): se achica con el ancho para entrar junto al botón y la hamburguesa */
+  .logo{font-size:clamp(.66rem,3.6vw,1.02rem)}
+  .logo::after{width:22px;bottom:-6px}
+}
+/* Teléfonos: con modelos en la selección no entran el logo, el contador y «Agendá una reunión»; el botón queda en el menú */
+@media (max-width:430px){.hdr-actions:has(.sel-btn.has) .btn-primary{display:none}}
+@media (max-width:350px){
+  .hdr-in{gap:8px}
+  .hdr-actions{gap:6px}
+  .hdr .btn-sm{padding:0 .5rem}
+  .logo{font-size:.66rem}
 }
 
 /* Índice de capítulos */

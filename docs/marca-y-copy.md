@@ -36,7 +36,7 @@ Escrito como copy en inglés, no traducido frase por frase. Inglés americano. M
 - **Tipografía:** Archivo expandida (títulos), Inter (texto), IBM Plex Mono (rótulos, códigos, cotas).
 - **Recurso de marca:** la barra naranja del logo es el hilo de toda la página.
 - **Sin coordenadas geográficas** en el sitio.
-- **Logo abreviado T.B:** vector en `public/marca/` (`tb.svg` con fondo carbón, `tb-carbon.svg` y `tb-hueso.svg` sin fondo, `tb-512.png` para el schema). Es el favicon (`src/app/icon.svg`, `apple-icon.png`). El encabezado muestra TECNO.BUILD en desktop y T.B en mobile (≤760px, SVG en `PageChrome.tsx`).
+- **Logo abreviado T.B:** vector en `public/marca/` (`tb.svg` con fondo carbón, `tb-carbon.svg` y `tb-hueso.svg` sin fondo, `tb-512.png` para el schema). Es el favicon (`src/app/icon.svg`, `apple-icon.png`). El encabezado muestra siempre TECNO.BUILD, también en mobile: el T.B no va en el encabezado (31/12/2026).
 
 ## Imágenes
 
